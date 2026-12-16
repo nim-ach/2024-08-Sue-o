@@ -6,6 +6,7 @@ date: today
 date-format: "D [de] MMMM, YYYY"
 lang: es
 format:
+  docx: default
   html:
     embed-resources: true
     toc: true
@@ -303,5 +304,3 @@ kable(tab_cor,
 grafico_cor(cm_puq, "Punta Arenas")
 grafico_cor(cm_scl, "Santiago")
 ```
-
-Para reproducir el reporte: correr `data-raw/prep-data.r` desde la raíz del proyecto y luego `quarto render docs/index.qmd`, con R en un locale UTF-8. writR se instala con `remotes::install_github("matcasti/writR")`.
