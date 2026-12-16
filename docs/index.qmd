@@ -1,224 +1,307 @@
 ---
-title: "Análisis Estadístico"
+title: "Sueño, cronotipo y estacionalidad en adolescentes de Punta Arenas y Santiago"
+subtitle: "Reporte de resultados para el manuscrito"
 author: "Matías Castillo-Aguilar"
-format: html
-editor: visual
-code-fold: true
-fig-width: 8
-fig-height: 4
-fig-format: svg
-execute: 
+date: today
+date-format: "D [de] MMMM, YYYY"
+lang: es
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+    code-tools:
+      source: true
+      toggle: false
+    fig-width: 7
+    fig-height: 4.5
+    fig-format: svg
+execute:
+  echo: false
   warning: false
-lang: "es"
-toc: true
+  message: false
 ---
 
 ```{r}
-#| include: false
-## Cargar librerias
-load(file = "../data/sleep.RData")
-
-## Cargar funciones
+#| label: setup
+invisible(Sys.setlocale("LC_ALL", "es_ES.UTF-8"))
 library(data.table)
 library(ggplot2)
-library(sjPlot)
-library(gtsummary)
+library(knitr)
+library(writR)
 
-## Estilo predeterminado de los gráficos
-theme_set(new = theme_classic())
+load(file = "../data/sleep.RData")
+d <- as.data.frame(sleep)
 
+etiquetas_es <- c(
+  comuna              = "Ciudad",
+  psqi_cat            = "Mal dormir (PSQI > 5)",
+  ho_score            = "Matutinidad (Horne-Östberg)",
+  munich_horas_semana = "Duración de sueño, días de clases (h)",
+  munich_horas_finde  = "Duración de sueño, fin de semana (h)",
+  munich_horas_diff   = "Diferencia fin de semana - clases (h)",
+  munich_msw          = "Punto medio, días de clases (MSW)",
+  munich_msfsc        = "Punto medio corregido, fin de semana (MSFsc)",
+  munich_sjl          = "Jetlag social (h)",
+  spaq_gss            = "Estacionalidad global (GSS)",
+  spaq_problema_cat   = "Estacionalidad percibida como problema",
+  spaq_sad_cat        = "Criterio SAD"
+)
+options(writR.labels = etiquetas_es)
+
+vars_comp <- c("psqi_cat", "ho_score", "munich_horas_semana", "munich_horas_finde",
+               "munich_horas_diff", "munich_msw", "munich_msfsc", "munich_sjl",
+               "spaq_gss", "spaq_problema_cat", "spaq_sad_cat")
+num <- c("ho_score", "munich_horas_semana", "munich_horas_finde", "munich_horas_diff",
+         "munich_msw", "munich_msfsc", "munich_sjl", "spaq_gss")
+
+## Resultados de writR como tabla simple
+plano <- function(x) { x <- copy(x); class(x) <- c("data.table", "data.frame"); x }
+
+## Formato APA: sin cero inicial para coeficientes acotados en [-1, 1]
+fr <- function(x) {
+  x <- round(x, 2)
+  x[x == 0] <- 0
+  sub("^(-?)0\\.", "\\1.", sprintf("%.2f", x))
+}
+f1 <- function(x) formatC(x, format = "f", digits = 1)
+
+## Hora decimal a reloj (4.5 = 04:30)
+reloj <- function(h) {
+  m <- round((h %% 24) * 60)
+  sprintf("%02d:%02d", (m %/% 60) %% 24, m %% 60)
+}
+mediana <- function(v, g) median(d[d$comuna == g, v], na.rm = TRUE)
+
+## Figuras: etiquetas cortas en las matrices, subtítulos en español y horas de reloj
+etiquetas_cortas <- c(ho_score = "Matutinidad", munich_horas_semana = "Sueño, clases",
+  munich_horas_finde = "Sueño, fin de semana", munich_horas_diff = "Diferencia de sueño",
+  munich_msw = "MSW", munich_msfsc = "MSFsc", munich_sjl = "Jetlag social", spaq_gss = "GSS")
+cortas <- setNames(etiquetas_cortas, etiquetas_es[names(etiquetas_cortas)])
+acortar <- function(z) unname(ifelse(z %in% names(etiquetas_cortas), etiquetas_cortas[z], cortas[z]))
+
+grafico_cor <- function(x, titulo) {
+  plot(x, title = titulo) +
+    scale_x_discrete(labels = acortar) +
+    scale_y_discrete(labels = acortar) +
+    labs(subtitle = "* p ajustado por Holm < .05") +
+    theme(axis.text.x = element_text(angle = 35, hjust = 1), axis.text = element_text(size = 11))
+}
+
+grafico_ciudad <- function(v, titulo, eje, hora = FALSE) {
+  g <- plot(res[[v]], title = titulo) +
+    labs(subtitle = paste0(gsub("\\*", "", efecto(v)), "; p ajustado ", padj(v)), y = eje) +
+    theme(axis.text = element_text(size = 11), axis.title = element_text(size = 12))
+  if (hora) g <- g + scale_y_continuous(labels = reloj, breaks = seq(0, 10, 2))
+  g
+}
 ```
-
-## Metodología
-
-Los análisis fueron realizados usando el lenguaje de programación estadística R (versión 4.4.1). Se implementaron estadísticos descriptivos, comparativos y correlacionales paramétricos sobre el conjunto de datos evaluados, posterior a la evaluación analítica y gráfica de las propiedades distribucionales de la muestra analizada, considerando del mismo modo el tamaño muestral final de 220 individuos.
-
-::: column-page-inset-left
-```{r}
-DT::datatable(sleep)
-```
-:::
-
-## Descripción de la muestra
-
-Los datos analizados consisten en 220 individuos, de los cuales 129 (58.6%) son de la región de Magallanes y Antártica Chilena y 91 (41.4%) de la región Metropolitana.
-
-De estos individuos, al evaluar los resultados de los instrumentos específicos, observamos en el índice de calidad de sueño de Pittsburgh que 149 (67.7%) sujetos presentan un mal dormir, entendido como un puntaje global mayor a 5, con un puntaje mayor indicando peor calidad de sueño. Por otro lado, solo 60 (27.3%) personas presentaron un buen dormir bajo los estándares del instrumento evaluado.
-
-```{r}
-plot_frq(sleep, psqi_cat, show.na = T) +
-  labs(x = NULL)
-```
-
-En relación al puntaje de matutinidad, observamos puntajes que oscilaron entre los 4 a los 24 puntos, con una mediana y media en 14 y 14.1 puntos respectivamente, con el 50% de la muestra entre los 12 a los 16 puntos.
-
-```{r}
-ggplot(sleep, aes(ho_score)) +
-  stat_density(outline.type = "full", fill = "#34689C") +
-  geom_histogram(mapping = aes(y = after_stat(density) / 2), 
-                 binwidth = 1, fill = "white", col = "#34689C") +
-  geom_vline(xintercept = mean(sleep$ho_score, na.rm = TRUE), 
-             linetype = 1, col = "darkorange") +
-  annotate(geom = "text", x = 15.25, y = 0.125, label = "Media") +
-  scale_y_continuous(expand = c(0,0,0,0.01)) +
-  labs(y = "Densidad", x = "Puntaje de Matutinidad")
-```
-
-En el caso del cuestionario de cronotipo de Munich, observamos que las horas de sueños de los participantes en los días de semana osciló entre los 49 minutos a las 14 horas de sueño, con el 50% de los participantes durmiendo entre 6 a 7.9 horas, con 6.9 horas de media. Por otor lado, durante el fin de semana las horas de sueño oscilaron entre 30 minutos y 16 horas, con el 50% de los participantes durmiendo entre 8 a 10.5 horas, con 9.3 horas de media durante el fin de semana. Al evaluar la diferencia de horas de sueño entre el dia de semana y el fin de semana, observamos que el 50% de los participantes duerme entre 1 a 3.5 horas más el fin de semana, con una media de 2.35 horas más de sueño comparado con los días de semana.
-
-```{r}
-melt(data = sleep, 
-     id.vars = "id", 
-     measure.vars = c("munich_horas_semana", 
-                      "munich_horas_finde", 
-                      "munich_horas_diff")) |> 
-  ggplot(aes(value, variable)) +
-  geom_vline(xintercept = seq(-7.5, 15, by = 5), alpha = .1, lwd = 0.5) +
-  geom_vline(xintercept = seq(-7.5, 15, by = 2.5), alpha = .05, lwd = 0.5) +
-  tidybayes::stat_halfeye(aes(fill = after_stat(x > 0)), show.legend = FALSE, density = "unbounded") +
-  scale_y_discrete(name = NULL,
-                   labels = c("Día de la semana", 
-                              "Fin de semana",
-                              "Diferencia"),
-                   expand = c(0,0.1)) +
-  labs(x = "Horas de sueño") +
-  scale_x_continuous(n.breaks = 10) +
-  scale_fill_brewer(type = "qual", palette = 7, direction = -1) +
-  annotate(geom = "text", x = -.2, y = 2.9, label = "Peor sueño el fin de semana", 
-           hjust = 1, col = "darkred") +
-  annotate(geom = "text", x = .2, y = 2.9, label = "Mejor sueño el fin de semana", 
-           hjust = 0, col = "darkgreen")
-```
-
-En relación a los resultados obtenidos del cuestionario de perfil estacional infanto-juvenil, observamos que los punatajes oscilaron entre los 0 a los 37 puntos, el 50% de la muestra puntuó entre 10 a 22 puntos y la puntuación media fue de 16.1 puntos. De la muestra evaluada, observamos que 116 (52.7%) participantes calificaron la estacionalidad y sus efectos como un problema, mientras que 88 (40%) participantes no lo percibieron como tal. Finalmente, observamos que solo 40 (18.2%) individuos del total de la muestra evaluada cumplen con los criterios del instrumento para desorden afectivo estacional (SAD), mientras que 180 (81.8%) participantes estarían catalogados con un puntaje típico.
-
-```{r}
-#| fig-height: 9
-a <- ggpubr::ggarrange(plotlist = plot_frq(sleep, spaq_problema_cat, spaq_sad_cat, show.na = TRUE, axis.title = c("")), widths = c(3,2))
-
-b <- ggplot(sleep, aes(spaq_gss)) +
-  stat_density(outline.type = "full", fill = "#34689C", ) +
-  geom_histogram(mapping = aes(y = after_stat(density) / 2), 
-                 binwidth = 2, fill = "white", col = "#34689C") +
-  geom_vline(xintercept = mean(sleep$spaq_gss, na.rm = TRUE), 
-             linetype = 1, col = "darkorange") +
-  annotate(geom = "text", x = 15.25, y = 0.05, label = "Media") +
-  scale_y_continuous(expand = c(0,0,0,0.01)) +
-  labs(y = NULL, x = "Índice de estacionalidad global (GSS)")
-
-ggpubr::ggarrange(a, b, nrow = 2, ncol = 1)
-```
-
-## Comparación por Regiones
-
-Al comparar los diferentes índices relacionados con el sueño entre regiones, observamos una diferencia estadísticamente significativa en el puntaje total de la escala de cronotipo, en donde la región de Magallanes puntuó 1.23 puntos menos que la región metropolitana (CI\~95%\~\[-2.22, -0.25\], p = 0.015).
 
 ```{r}
-t.test(ho_score ~ comuna, sleep, var.equal = F) # *
+#| label: analisis
+## Comparación entre ciudades: pruebas por rangos en todas las variables
+t1 <- table_one(d, "comuna", vars_comp, type = "np", p.adjust.method = "holm")
+pruebas <- plano(attr(t1, "tests"))
+res <- attr(attr(t1, "tests"), "results")
 
-ggplot(sleep, aes(ho_score, comuna)) +
-  ggdist::stat_halfeye(density = "unbounded", trim = FALSE, fill = "#34689C",
-                       point_interval = ggdist::mean_qi) +
-  labs(x = "Puntaje de cronotipo", y = NULL)
+simbolo <- function(v) ifelse(pruebas[variable == v, effectsize] == "Cramer's V", "*V*", "*r*")
+efecto <- function(v) {
+  p <- pruebas[variable == v]
+  sprintf("%s = %s, IC 95%% [%s, %s]", simbolo(v), fr(p$estimate), fr(p$conf.low), fr(p$conf.high))
+}
+padj <- function(v) style_p(pruebas[variable == v, p.adjusted])
+pcru <- function(v) style_p(pruebas[variable == v, p.value])
+
+## Correlaciones de Spearman
+cm <- corr_matrix(d, num, type = "np")
+par_cor <- function(a, b) plano(cm)[(x == a & y == b) | (x == b & y == a)]
+rho <- function(a, b) {
+  r <- par_cor(a, b)
+  sprintf("ρ = %s, IC 95%% [%s, %s]", fr(r$estimate), fr(r$conf.low), fr(r$conf.high))
+}
+
+## Sensibilidad
+tp <- test_many(d, "comuna", num, type = "p", p.adjust.method = "holm")
+pp <- function(v) style_p(plano(tp)[variable == v, p.adjusted])
+cp <- corr_matrix(d, num, type = "p")
+pearson <- function(a, b) {
+  r <- plano(cp)[(x == a & y == b) | (x == b & y == a)]
+  sprintf("r = %s", fr(r$estimate))
+}
+cm_puq <- corr_matrix(d[d$comuna == "Punta Arenas", ], num, type = "np")
+cm_scl <- corr_matrix(d[d$comuna == "Santiago", ], num, type = "np")
+rho_ciudad <- function(cmx, a, b) fr(plano(cmx)[(x == a & y == b) | (x == b & y == a), estimate])
+gss_sp <- two_sample(d[!d$spaq_gss_prorrateado, ], comuna, spaq_gss, type = "np")
+
+n_ciudad <- table(d$comuna)
+edad <- d$edad[d$comuna == "Punta Arenas"]
+excl <- plano(as.data.table(d)[, .(semana = sum(mctq_excl_semana), finde = sum(mctq_excl_finde)), by = comuna])
 ```
 
-Al comparar si las horas dormidas los días de la semana eran diferentes entre regiones, no observamos diferencias significativas.
+## Resumen
+
+Se analizaron `r sum(n_ciudad)` adolescentes de enseñanza media, `r n_ciudad[["Punta Arenas"]]` de Punta Arenas y `r n_ciudad[["Santiago"]]` de Santiago. Después de calcular el Cuestionario de Cronotipo de Munich (MCTQ) con las mismas fórmulas en ambas ciudades y de ajustar por comparaciones múltiples, las dos ciudades difieren solo en el horario de sueño. En días de clases, los adolescentes de Punta Arenas tienen el punto medio de sueño más temprano (`r reloj(mediana("munich_msw", "Punta Arenas"))` contra `r reloj(mediana("munich_msw", "Santiago"))`) y un jetlag social mayor (mediana de `r f1(mediana("munich_sjl", "Punta Arenas"))` h contra `r f1(mediana("munich_sjl", "Santiago"))` h). No difieren en duración del sueño, matutinidad, calidad de sueño ni estacionalidad. La matutinidad se asocia a dormir más en la semana y a un horario más temprano el fin de semana, mientras que la estacionalidad no se asocia con ninguna variable de sueño. El punto que más condiciona la interpretación es el horario de clases del liceo de Santiago, que aún hay que confirmar.
+
+## Datos
+
+Los participantes de Punta Arenas fueron evaluados entre marzo y junio de 2024 y tenían entre `r min(edad, na.rm = TRUE)` y `r max(edad, na.rm = TRUE)` años (media `r f1(mean(edad, na.rm = TRUE))`). Los de Santiago cursaban 3° y 4° medio en el Liceo Gabriela Mistral en 2022-2023; esa base no trae edad, sexo ni fecha de evaluación. Se midieron la calidad de sueño con el PSQI (mal dormir = puntaje global > 5), la matutinidad con la escala de Horne-Östberg, el horario de sueño con el MCTQ y la estacionalidad con el SPAQ infanto-juvenil.
+
+El MCTQ se calculó igual en ambas ciudades con las fórmulas de Roenneberg et al. (2003, 2012) y Wittmann et al. (2006): duración y punto medio de sueño en días de clases (MSW) y de fin de semana (MSF), punto medio del fin de semana corregido por deuda de sueño (MSFsc, el marcador de cronotipo) y jetlag social como la diferencia absoluta entre MSF y MSW, asumiendo cinco días de clases por semana. En Punta Arenas se partió de los horarios de acostarse y despertar. La planilla de Santiago no trae horarios, sino puntos medios a los que ya se había aplicado una corrección por deuda de sueño, incluso al de días de clases. Esa corrección se revirtió para recuperar MSF y MSW. La reconstrucción se puede verificar, porque el 92% a 95% de los puntos medios recuperados cae en la grilla de 5 minutos con que se reportan los horarios, contra el 22% de los valores originales. El jetlag social que traía la planilla no se usó, porque en 32 de 87 casos tenía el signo invertido o estaba expresado en fracción de día. Con el cálculo anterior, el jetlag social medio era de 3.00 h en Punta Arenas y 0.14 h en Santiago; buena parte de esa diferencia venía del cálculo y no de los datos.
+
+Las duraciones de sueño menores a 3 h o mayores a 15 h se consideraron errores de registro y se dejaron como faltantes junto con las variables que dependen de ellas, sin imputar horarios. Esto afectó a `r excl[comuna == "Punta Arenas", finde]` noches de fin de semana en Punta Arenas y a `r excl[comuna == "Santiago", semana + finde]` noches en Santiago. El índice global de estacionalidad (GSS, 11 ítems, rango 0 a 44) se prorrateó cuando faltaba un solo ítem, lo que recuperó `r sum(d$spaq_gss_prorrateado)` casos de Punta Arenas, y el criterio SAD (GSS > 18 con gravedad al menos moderada) quedó como faltante cuando faltaba el GSS, en vez de contarse como típico. Se eliminaron dos filas vacías de Santiago. Los faltantes que quedan son de origen y se concentran en Santiago (detalle en el [Anexo B](#anexo-b-tablas-complementarias)); cada análisis usa los casos completos de sus variables. El código está en `data-raw/prep-data.r`.
+
+## Análisis estadístico
+
+Varias variables continuas no siguen una distribución normal (prueba de Shapiro-Wilk), por lo que todos los análisis principales usan métodos basados en rangos y así todas las comparaciones se leen en la misma escala. Las ciudades se compararon con la prueba de Mann-Whitney y la correlación biserial por rangos (*r*) como tamaño del efecto, y las variables categóricas con χ² con corrección de Yates y la *V* de Cramér. Las asociaciones entre variables continuas se estimaron con la correlación de Spearman (ρ). Los valores *p* se ajustaron con el método de Holm dentro de cada familia de pruebas: las `r length(vars_comp)` comparaciones entre ciudades y los `r nrow(cm)` pares de correlaciones. Como análisis de sensibilidad se repitieron las comparaciones con la prueba *t* de Welch y la *g* de Hedges, las correlaciones con Pearson y las correlaciones por separado en cada ciudad. Todo se analizó en R `r as.character(getRversion())` con el paquete writR `r as.character(packageVersion("writR"))`.
+
+## Resultados
+
+### Diferencias entre ciudades
 
 ```{r}
-t.test(munich_horas_semana ~ comuna, sleep, var.equal = FALSE) # ns
-ggplot(sleep, aes(munich_horas_semana, comuna)) +
-  ggdist::stat_halfeye(density = "unbounded", trim = FALSE, 
-                       fill = "#34689C", point_interval = ggdist::mean_qi) +
-  labs(x = "Horas dormidas en la semana", y = NULL)
+#| label: tbl-ciudades
+#| tbl-cap: "Comparación entre ciudades. Variables continuas: mediana (RIC); categóricas: n (%) de la categoría nombrada. Puntos medios en horas desde la medianoche. p ajustado por Holm sobre las 11 comparaciones."
+focal <- c(psqi_cat = "Mal dormir", spaq_problema_cat = "Es un problema", spaq_sad_cat = "SAD")
+describir <- function(v, g) {
+  x <- d[d$comuna == g, v]
+  if (v %in% names(focal)) {
+    x <- x[!is.na(x)]
+    k <- sum(x == focal[[v]])
+    sprintf("%d (%.1f%%)", k, 100 * k / length(x))
+  } else {
+    sprintf("%s (%s)", f1(median(x, na.rm = TRUE)), f1(IQR(x, na.rm = TRUE)))
+  }
+}
+tabla <- data.frame(
+  Variable = etiquetas_es[vars_comp],
+  PUQ = sapply(vars_comp, describir, g = "Punta Arenas"),
+  SCL = sapply(vars_comp, describir, g = "Santiago"),
+  Efecto = sapply(vars_comp, function(v) gsub("\\*", "", efecto(v))),
+  p = sapply(vars_comp, function(v) sub("^= ", "", padj(v)))
+)
+kable(tabla, row.names = FALSE,
+      col.names = c("Variable", sprintf("Punta Arenas (n = %d)", n_ciudad[["Punta Arenas"]]),
+                    sprintf("Santiago (n = %d)", n_ciudad[["Santiago"]]),
+                    "Tamaño del efecto", "p ajustado"))
 ```
 
-La cantidad de horas dormidas los fin de semana tampoco mostraron diferencias significativas entre regiones.
+Lo que distingue a las dos ciudades es el horario de sueño y no su duración. En días de clases, el punto medio de sueño es más temprano en Punta Arenas que en Santiago (`r efecto("munich_msw")`; *p* ajustado `r padj("munich_msw")`). El fin de semana la diferencia se invierte y se achica: el punto medio corregido es de `r reloj(mediana("munich_msfsc", "Punta Arenas"))` en Punta Arenas y `r reloj(mediana("munich_msfsc", "Santiago"))` en Santiago, una diferencia que no se sostiene tras el ajuste (*p* ajustado `r padj("munich_msfsc")`). Como resultado, los adolescentes de Punta Arenas cambian mucho más su horario entre la semana y el fin de semana, y su jetlag social es claramente mayor (`r efecto("munich_sjl")`; *p* ajustado `r padj("munich_sjl")`). Las horas de sueño, en cambio, son similares en ambas ciudades tanto en días de clases como el fin de semana (@fig-horario).
+
+La proporción de mal dormir y la matutinidad mostraron diferencias sin ajustar (*p* = `r sub("^= ", "", pcru("psqi_cat"))` y *p* = `r sub("^= ", "", pcru("ho_score"))`) que desaparecen al corregir por comparaciones múltiples, por lo que conviene presentarlas como tendencias. La estacionalidad no difiere entre ciudades en ninguno de sus tres indicadores.
 
 ```{r}
-t.test(munich_horas_finde ~ comuna, sleep, var.equal = FALSE) # ns
-ggplot(sleep, aes(munich_horas_finde, comuna)) +
-  ggdist::stat_halfeye(density = "unbounded", trim = FALSE, fill = "#34689C",
-                       point_interval = ggdist::mean_qi) +
-  labs(x = "Horas dormidas el fin de semana", y = NULL)
+#| label: fig-horario
+#| fig-cap: "Horario de sueño por ciudad: punto medio en días de clases y jetlag social. El rombo marca la mediana."
+#| layout-ncol: 2
+#| fig-subcap: ["Punto medio, días de clases", "Jetlag social"]
+#| fig-width: 4.5
+#| fig-height: 4.5
+grafico_ciudad("munich_msw", "Punto medio de sueño, días de clases", "Hora", hora = TRUE)
+grafico_ciudad("munich_sjl", "Jetlag social", "Horas")
 ```
 
-Tampoco se observaron diferencias entre la difrencia de horas dormidas el fin de semana vs los días de la semana al comparar entre regiones.
+### Correlaciones
+
+La matutinidad es la variable que más se relaciona con el sueño (@fig-correlaciones). Los adolescentes más matutinos duermen más en días de clases (`r rho("ho_score", "munich_horas_semana")`), tienen un punto medio corregido del fin de semana más temprano (`r rho("ho_score", "munich_msfsc")`) y menos jetlag social (`r rho("ho_score", "munich_sjl")`), todas con *p* ajustado < .01. La estacionalidad, en cambio, no se correlaciona con ninguna variable de sueño ni con la matutinidad (*p* ajustado = 1 en todos los pares). Las correlaciones fuertes entre variables del MCTQ, como la de las horas del fin de semana con la diferencia de horas, se deben en buena parte a que unas se calculan a partir de otras.
 
 ```{r}
-t.test(munich_horas_diff ~ comuna, sleep, var.equal = FALSE) # ns
-ggplot(sleep, aes(munich_horas_diff, comuna)) +
-  ggdist::stat_halfeye(density = "unbounded", trim = FALSE, fill = "#34689C",
-                       point_interval = ggdist::mean_qi) +
-  labs(x = "Diferencia de horas dormidas en fin de\nsemana vs día de la semana",
-       y = NULL)
+#| label: fig-correlaciones
+#| fig-cap: "Correlaciones de Spearman entre las variables continuas. Sueño: duración de sueño (h); MSW: punto medio en días de clases; MSFsc: punto medio corregido del fin de semana; GSS: índice global de estacionalidad."
+#| fig-width: 6.5
+#| fig-height: 5.5
+grafico_cor(cm, "Correlaciones de Spearman")
 ```
 
-Al comparar el punto medio de sueño durante el fin de semana, observamos que aquellos en la región de Magallanes, experimentan un punto medio de sueño mucho más tarde comparado con sus contrapartes de la región metropolitana.
+### Análisis de sensibilidad
+
+Los resultados no dependen del método. Con la prueba *t* de Welch, las únicas diferencias entre ciudades que se sostienen siguen siendo el punto medio en días de clases y el jetlag social (ambas con *p* ajustado `r pp("munich_sjl")`), mientras que la matutinidad (*p* ajustado `r pp("ho_score")`) y el punto medio corregido del fin de semana (*p* ajustado `r pp("munich_msfsc")`) quedan sobre .05. Con Pearson, las correlaciones de la matutinidad mantienen su tamaño (`r pearson("ho_score", "munich_horas_semana")` con la duración en días de clases, `r pearson("ho_score", "munich_msfsc")` con MSFsc y `r pearson("ho_score", "munich_sjl")` con el jetlag social). Analizada cada ciudad por separado, la asociación entre matutinidad y MSFsc aparece en ambas (ρ = `r rho_ciudad(cm_puq, "ho_score", "munich_msfsc")` en Punta Arenas y ρ = `r rho_ciudad(cm_scl, "ho_score", "munich_msfsc")` en Santiago) y la estacionalidad sigue sin correlacionarse con el sueño. Excluir los casos con GSS prorrateado tampoco cambia la comparación de estacionalidad (*r* = `r fr(gss_sp$estimate)`, IC 95% [`r fr(gss_sp$conf.low)`, `r fr(gss_sp$conf.high)`], *p* `r style_p(gss_sp$p.value)`). Las tablas están en el [Anexo B](#anexo-b-tablas-complementarias).
+
+## Anexo A: texto para el manuscrito {#anexo-a-texto-para-el-manuscrito}
+
+Texto generado por writR a partir de los mismos análisis, en inglés y listo para adaptar.
 
 ```{r}
-t.test(munich_msfc ~ comuna, sleep, var.equal = FALSE) # ***
-ggplot(sleep, aes(munich_msfc, comuna)) +
-  ggdist::stat_halfeye(density = "unbounded", trim = FALSE, fill = "#34689C",
-                       point_interval = ggdist::mean_qi) +
-  labs(x = "Punto medio de sueño durante el fin de semana",
-       y = NULL)
+#| label: ingles
+d_en <- d
+d_en$psqi_cat <- factor(d_en$psqi_cat, labels = c("Good sleeper", "Poor sleeper"))
+d_en$spaq_problema_cat <- factor(d_en$spaq_problema_cat, labels = c("No", "Yes"))
+d_en$spaq_sad_cat <- factor(d_en$spaq_sad_cat, labels = c("No", "Yes"))
+
+etiquetas_en <- c(
+  comuna = "city", psqi_cat = "PSQI category", ho_score = "morningness (Horne-Östberg score)",
+  munich_horas_semana = "sleep duration on school days", munich_horas_finde = "sleep duration on free days",
+  munich_horas_diff = "free minus school-day sleep duration", munich_msw = "mid-sleep on school days",
+  munich_msfsc = "sleep-corrected mid-sleep on free days", munich_sjl = "social jetlag",
+  spaq_gss = "global seasonality score", spaq_problema_cat = "seasonal changes perceived as a problem",
+  spaq_sad_cat = "SAD criterion"
+)
+options(writR.labels = etiquetas_en)
+
+## methods_text() no aplica las etiquetas: se reemplazan los nombres
+## y se corrige una concordancia ("counts was checked") de writR 2.0.0
+etiquetar <- function(txt) {
+  for (v in names(etiquetas_en)[order(-nchar(names(etiquetas_en)))]) {
+    txt <- gsub(v, etiquetas_en[[v]], txt, fixed = TRUE)
+  }
+  gsub("expected cell counts was checked", "expected cell counts were checked", txt, fixed = TRUE)
+}
+sin_software <- function(txt) sub(" Analyses were run in R[^.]*\\.\\d[^.]*\\.\\d[^)]*\\)[^.]*\\.\\d[^.]*\\.\\d[^)]*\\)\\.", "", txt)
+
+t1_en <- table_one(d_en, "comuna", vars_comp, type = "np", p.adjust.method = "holm")
+cm_en <- corr_matrix(d_en, num, type = "np")
+res_en <- attr(attr(t1_en, "tests"), "results")
+mt_comp <- methods_text(t1_en)
+mt_cor <- methods_text(cm_en)
 ```
 
-Pese a lo anterior, al comparar el punto medio de sueño durante los días de semana entre regiones, observamos que aquellos en la región de Magallanes, experimentan un punto medio de sueño más temprano comparado con sus contrapartes de la región metropolitana.
+**Statistical analysis.** `r sin_software(etiquetar(mt_comp$text))` `r etiquetar(mt_cor$text)`
+
+**Results.** `r results_text(res_en[["munich_msw"]], markdown = TRUE)` `r results_text(res_en[["munich_sjl"]], markdown = TRUE)`
+
+**References.**
 
 ```{r}
-t.test(munich_mswc ~ comuna, sleep, var.equal = FALSE) # ***
-ggplot(sleep, aes(munich_mswc, comuna)) +
-  ggdist::stat_halfeye(density = "unbounded", trim = FALSE, fill = "#34689C",
-                       point_interval = ggdist::mean_qi) +
-  labs(x = "Punto medio de sueño durante la semana",
-       y = NULL)
+#| results: asis
+refs <- sort(unique(c(mt_comp$references, mt_cor$references)))
+cat(paste0("- ", refs), sep = "\n")
+options(writR.labels = etiquetas_es)
 ```
 
-Los hallazgos observados anteriormente no se limitan únicamente al punto de sueño medio, sino que al comparar el jetlag social, observamos que la región de Punta Arenas experimentó un puntaje más elevado en este dominio comparado con aquellos en la región metropolitana.
+## Anexo B: tablas complementarias {#anexo-b-tablas-complementarias}
 
 ```{r}
-t.test(munich_sjlc ~ comuna, sleep, var.equal = FALSE) # ***
-ggplot(sleep, aes(munich_sjlc, comuna)) +
-  ggdist::stat_halfeye(density = "unbounded", trim = FALSE, fill = "#34689C",
-                       point_interval = ggdist::mean_qi) +
-  labs(x = "Punto medio de sueño durante la semana",
-       y = NULL)
+#| label: tbl-completitud
+#| tbl-cap: "Casos con dato válido por variable y ciudad."
+compl <- as.data.table(d)[, lapply(.SD, function(x) sum(!is.na(x))), by = comuna, .SDcols = vars_comp]
+compl <- dcast(melt(compl, id.vars = "comuna"), variable ~ comuna)
+compl$variable <- etiquetas_es[as.character(compl$variable)]
+kable(compl, col.names = c("Variable", "Punta Arenas", "Santiago"))
 ```
-
-Finalmente, y al comparar entre regiones los puntajes obtenidos en el índice de estacionalidad global, tampoco observamos diferencias singificativas.
 
 ```{r}
-t.test(spaq_gss ~ comuna, sleep, var.equal = FALSE) # ns
-ggplot(sleep, aes(spaq_gss, comuna)) +
-  ggdist::stat_halfeye(density = "unbounded", trim = FALSE, fill = "#34689C",
-                       point_interval = ggdist::mean_qi) +
-  labs(x = "Índice de estacionalidad global (GSS)", y = NULL)
+#| label: tbl-welch
+#| tbl-cap: "Sensibilidad: comparación entre ciudades con la prueba t de Welch y g de Hedges (p ajustado por Holm)."
+kable(report_table(tp, markdown = TRUE)[, -2],
+      col.names = c("Variable", "Estadístico", "p ajustado", "Tamaño del efecto", "IC 95%"))
 ```
-
-En relación a la sensibilidad estacional, no se observó una asociación significativa entre el estado de severidad autopercibida de la sensibilidad estacional.
 
 ```{r}
-with(sleep, table(comuna, spaq_problema_cat)) |> chisq.test()
+#| label: tbl-spearman
+#| tbl-cap: "Correlaciones de Spearman, muestra completa (p ajustado por Holm)."
+tab_cor <- report_table(cm, markdown = TRUE)[, -2]
+tab_cor$Effect <- sub(" and ", " y ", tab_cor$Effect, fixed = TRUE)
+kable(tab_cor,
+      col.names = c("Par de variables", "Estadístico", "p ajustado", "Tamaño del efecto", "IC 95%"))
 ```
-
-Un efecto similar pudo observarse en relación al criterio de SAD entre comunas, en donde se destacó una falta de evidencia a favor de una asociación.
 
 ```{r}
-with(sleep, table(comuna, spaq_sad_cat)) |> chisq.test()
+#| label: fig-cor-ciudad
+#| fig-cap: "Sensibilidad: correlaciones de Spearman en cada ciudad (abreviaturas como en la Figura 2)."
+#| fig-subcap: ["Punta Arenas", "Santiago"]
+#| fig-width: 6.5
+#| fig-height: 5.5
+grafico_cor(cm_puq, "Punta Arenas")
+grafico_cor(cm_scl, "Santiago")
 ```
 
-Sin embargo, al examinar la categoría de calidad de sueño del índice de Pittsburgh, observamos una asociación entre la región y el mal dormir, lo que pareciera sugerir que las personas de la región de Magallanes experimentan un mal dormir en mayor proporción que aquellas personas de la región Metropolitana.
-
-```{r}
-with(sleep, table(comuna, psqi_cat)) |> chisq.test()
-plot_xtab(sleep$comuna, sleep$psqi_cat, bar.pos = "stack", margin = "row")
-```
-
-## Correlaciones
-
-En términos de correlaciones, observamos una correlación significativa entre el puntaje de cronotipo y las horas dormidas durante la semana (r = 0.29, p \< 0.001), pero no las horas dormidas durante el fin de semana (r = 0.08, p = 0.230). Se observa una correlación inversa entre el puntaje de cronotipo y los puntos medios de sueño, tanto durante la semana como el fin de semana, al igual que con el jetlag social. Se observan correlaciones entre los dominios de sueño de la escala de Munich. No se observaron correlaciones significativas entre ninguno de los dominios de sueño con variables de sensibilidad estacional.
-
-```{r}
-correlation::correlation(sleep[,-2L], p_adjust = "none", method = "pearson")
-```
+Para reproducir el reporte: correr `data-raw/prep-data.r` desde la raíz del proyecto y luego `quarto render docs/index.qmd`, con R en un locale UTF-8. writR se instala con `remotes::install_github("matcasti/writR")`.

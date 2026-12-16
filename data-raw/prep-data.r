@@ -1,153 +1,178 @@
 
-## Importar librerias
+## Preparación de datos ----------------------------------------------------
+##
+## Une las bases de Punta Arenas (REDCap, 2024) y Santiago (planilla del
+## Liceo Gabriela Mistral, 2022-2023) y calcula los índices del Cuestionario
+## de Cronotipo de Munich (MCTQ) con las mismas fórmulas en ambas ciudades.
+##
+## Reglas de depuración (se describen en docs/index.qmd):
+##
+## 1. MCTQ con fórmulas estándar (Roenneberg et al., 2003, 2012; Wittmann
+##    et al., 2006), asumiendo 5 días escolares por semana:
+##      SDweek = (5 * SDw + 2 * SDf) / 7
+##      MSFsc  = MSF - (SDf - SDweek) / 2   si SDf > SDw; si no, MSF
+##      SJL    = |MSF - MSW|                (jetlag social absoluto)
+##      SJLrel = MSF - MSW                  (con signo)
+##    Los puntos medios se expresan en horas desde la medianoche, en el
+##    rango [-6, 18) (por ejemplo, 23:30 = -0.5), para promediar sin saltos.
+## 2. Una duración de sueño menor a 3 h o mayor a 15 h se considera un error
+##    de registro: esa noche (semana o fin de semana) y todo lo que se
+##    calcula con ella queda como faltante. No se imputan horarios.
+## 3. Santiago no tiene horarios crudos. La planilla trae las duraciones y
+##    los puntos medios "corregidos" (MSF y MSW menos (SDf - SDweek) / 2,
+##    aplicado incluso cuando SDf < SDw). Se reconstruyen MSF y MSW sumando
+##    esa misma cantidad: el resultado cae en la grilla de 5 minutos de los
+##    horarios reportados, lo que confirma la fórmula. El jetlag social de
+##    la planilla no se usa: tiene el signo invertido y valores en fracción
+##    de día en parte de los casos.
+## 4. SPAQ: el GSS se prorratea (media de los ítems respondidos x 11) cuando
+##    falta un solo ítem de 11; con más faltantes queda como faltante. El
+##    criterio SAD queda faltante cuando el GSS falta (antes se codificaba
+##    como "Típico").
+## 5. Se eliminan las filas de Santiago sin ningún dato.
+
+## Importar librerías
 library(data.table)
 
-## Funciones
-calcular_indices_mctq <- function(SOw, SEw, SOf, SEf) {
+DIAS_ESCOLARES <- 5
+DURACION_MIN <- 3
+DURACION_MAX <- 15
 
-  # Convertir las horas a formato de 24 horas
-  SOw <- as.POSIXct(SOw, format="%H:%M")
-  SEw <- as.POSIXct(SEw, format="%H:%M")
-  SOf <- as.POSIXct(SOf, format="%H:%M")
-  SEf <- as.POSIXct(SEf, format="%H:%M")
+## Funciones ----------------------------------------------------------------
 
-  # Ajustar las horas si el tiempo de finalización es menor que el tiempo de inicio
-  SEw[SOw > SEw & complete.cases(SOw, SEw)] <- SEw[SOw > SEw & complete.cases(SOw, SEw)] + 86400
-  SEf[SOf > SEf & complete.cases(SOf, SEf)] <- SEf[SOf > SEf & complete.cases(SOf, SEf)] + 86400
+hora_a_num <- function(x) {
+  p <- tstrsplit(x, ":", fixed = TRUE)
+  as.numeric(p[[1]]) + as.numeric(p[[2]]) / 60
+}
 
-  # Calcular la duración del sueño en días laborales y libres
-  SDw <- as.numeric(difftime(SEw, SOw, units="hours"))
-  SDf <- as.numeric(difftime(SEf, SOf, units="hours"))
+## Horas desde la medianoche en el rango [-6, 18)
+envolver <- function(h) ((h + 6) %% 24) - 6
 
-  # Calcular el punto medio del sueño en días laborales (MSW)
-  MSW <- SOw + (SEw - SOw) / 2
-  MSWn <- as.numeric(format(MSW, format = "%H")) + as.numeric(format(MSW, format = "%M")) / 60
-  MSW <- format(MSW, "%H:%M")
+## Índices del MCTQ a partir de duraciones y puntos medios sin corregir
+indices_mctq <- function(SDw, SDf, MSW, MSF) {
+  valida_w <- !is.na(SDw) & SDw >= DURACION_MIN & SDw <= DURACION_MAX
+  valida_f <- !is.na(SDf) & SDf >= DURACION_MIN & SDf <= DURACION_MAX
 
-  # Calcular el punto medio del sueño en días libres (MSF)
-  MSF <- SOf + (SEf - SOf) / 2
-  MSFn <- as.numeric(format(MSF, format = "%H")) + as.numeric(format(MSF, format = "%M")) / 60
-  MSF <- format(MSF, "%H:%M")
+  excl_w <- !is.na(SDw) & !valida_w
+  excl_f <- !is.na(SDf) & !valida_f
 
-  # Calcular el punto medio del sueño en días libres corregido (MSFsc)
-  MSFsc <- ifelse(SDf <= SDw, MSF, format(as.POSIXct(MSF, format="%H:%M") - (SDf - SDw) / 2, "%H:%M"))
+  SDw[!valida_w] <- NA; MSW[!valida_w] <- NA
+  SDf[!valida_f] <- NA; MSF[!valida_f] <- NA
 
-  # Calcular el jetlag social
-  jetlag_social <- as.numeric(difftime(as.POSIXct(MSF, format="%H:%M"), as.POSIXct(MSW, format="%H:%M"), units="hours"))
+  SDweek <- (DIAS_ESCOLARES * SDw + (7 - DIAS_ESCOLARES) * SDf) / 7
+  MSFsc <- ifelse(SDf > SDw, MSF - (SDf - SDweek) / 2, MSF)
 
-  # Crear un data frame con los resultados
-  resultados <- data.frame(
-    sdwd = SDw,
-    sdfd = SDf,
-    sddiff = SDf - SDw,
-    msfc = MSFn,
-    mswc = MSWn,
-    sjlc = jetlag_social
+  data.table(
+    munich_horas_semana = SDw,
+    munich_horas_finde  = SDf,
+    munich_horas_diff   = SDf - SDw,
+    munich_msw          = MSW,
+    munich_msf          = MSF,
+    munich_msfsc        = MSFsc,
+    munich_sjl          = abs(MSF - MSW),
+    munich_sjl_rel      = MSF - MSW,
+    mctq_excl_semana    = excl_w,
+    mctq_excl_finde     = excl_f
   )
-
-  return(resultados)
 }
 
-spaq_to_num <- function(x) {
-  return(as.numeric(x) - 1L)
+## Índices del MCTQ a partir de horarios de acostarse y despertar
+mctq_desde_horarios <- function(SOw, SEw, SOf, SEf) {
+  sow <- hora_a_num(SOw); sew <- hora_a_num(SEw)
+  sof <- hora_a_num(SOf); sef <- hora_a_num(SEf)
+  SDw <- (sew - sow) %% 24
+  SDf <- (sef - sof) %% 24
+  indices_mctq(SDw = SDw, SDf = SDf,
+               MSW = envolver(sow + SDw / 2),
+               MSF = envolver(sof + SDf / 2))
 }
+
+spaq_a_num <- function(x) as.numeric(x) - 1
 
 # Datos de Punta Arenas ---------------------------------------------------
 
-## Importar datos
-data <- read.csv("data-raw/raw_puq.csv")
-data <- data[, grep("___|_q|_complete$", names(data), ignore.case = TRUE, value = TRUE, invert = TRUE)]
+puq <- fread("data-raw/raw_puq.csv", encoding = "UTF-8")
 
-## Crear variables
-mctq_data_puq <- with(data, {
-  calcular_indices_mctq(SOw = hora_de_dormir_1,
-                        SEw = hora_de_despertar_1,
-                        SOf = hora_de_dormir_2,
-                        SEf = hora_de_despertar_2)
-})
+mctq_puq <- with(puq, mctq_desde_horarios(SOw = hora_de_dormir_1,
+                                          SEw = hora_de_despertar_1,
+                                          SOf = hora_de_dormir_2,
+                                          SEf = hora_de_despertar_2))
 
-data$gss <- with(data, {
-  spaq_to_num(horas_de_sueno) +
-  spaq_to_num(meterse_en_problemas) +
-  spaq_to_num(actividad_social) +
-  spaq_to_num(abuso_de_sustancias) +
-  spaq_to_num(estado_de_animo) +
-  spaq_to_num(rendimiento_escolar) +
-  spaq_to_num(notas) +
-  spaq_to_num(peso_corporal) +
-  spaq_to_num(irritabilidad) +
-  spaq_to_num(nivel_de_energia) +
-  spaq_to_num(apetito)
-})
+items_spaq <- c("horas_de_sueno", "meterse_en_problemas", "actividad_social",
+                "abuso_de_sustancias", "estado_de_animo", "rendimiento_escolar",
+                "notas", "peso_corporal", "irritabilidad", "nivel_de_energia",
+                "apetito")
+spaq_items <- as.matrix(puq[, lapply(.SD, spaq_a_num), .SDcols = items_spaq])
+n_resp <- rowSums(!is.na(spaq_items))
+gss_puq <- ifelse(n_resp >= length(items_spaq) - 1,
+                  round(rowMeans(spaq_items, na.rm = TRUE) * length(items_spaq)),
+                  NA_real_)
 
-## Seleccionar variables
-data_puq <- data.frame(id = data$record_id,
-                       Pitcat = as.numeric(data$clasificacion_global > 5) + 1,
-                       HO = data$puntaje_total_matutinindadvespertinidad,
-                       sdwd = mctq_data_puq$sdwd,
-                       sdfd = mctq_data_puq$sdfd,
-                       sddiff = mctq_data_puq$sddiff,
-                       msfc = mctq_data_puq$msfc,
-                       mswc = mctq_data_puq$mswc,
-                       sjlc = mctq_data_puq$sjlc,
-                       GSS = data$gss,
-                       spaqprob = data$es_un_problema,
-                       sadcrit = as.numeric(data$gss > 18 & spaq_to_num(data$gravedad_problema) > 0))
+## Gravedad: 0 = sin problema; el ítem no se pregunta si no es un problema
+gravedad <- fifelse(puq$es_un_problema == 0, 0, spaq_a_num(puq$gravedad_problema))
 
+data_puq <- data.table(
+  comuna            = "Punta Arenas",
+  edad              = puq$age,
+  psqi_global       = puq$clasificacion_global,
+  psqi_cat          = as.numeric(puq$clasificacion_global > 5),
+  ho_score          = puq$puntaje_total_matutinindadvespertinidad,
+  mctq_puq,
+  spaq_gss          = gss_puq,
+  spaq_gss_prorrateado = n_resp == length(items_spaq) - 1,
+  spaq_problema_cat = puq$es_un_problema,
+  spaq_sad_cat      = as.numeric(gss_puq > 18 & gravedad > 0)
+)
 
 # Datos de Santiago -------------------------------------------------------
 
-## Importar datos
-data_scl <- readxl::read_excel(path = "data-raw/raw_scl.xlsx")
+scl <- suppressMessages(readxl::read_excel("data-raw/raw_scl.xlsx", col_names = FALSE))
+names(scl) <- as.character(unlist(scl[24, ]))
+scl <- as.data.table(scl[-(1:24), ])
+scl <- scl[, lapply(.SD, function(v) suppressWarnings(as.numeric(v)))]
 
-## Nombrar variables
-names(data_scl) <- data_scl[23,] |> as.character()
+## Remover filas sin ningún dato
+vars_scl <- c("Pitcat", "HO", "sdwd", "sdfd", "msfc", "mswc", "GSS", "spaqprob", "sadcrit")
+scl <- scl[rowSums(!is.na(scl[, ..vars_scl])) > 0]
 
-## Remover filas sin datos
-data_scl <- data_scl[-c(1:23), ]
+## Reconstruir MSF y MSW sin corregir (ver regla 3)
+correccion <- with(scl, (sdfd - (DIAS_ESCOLARES * sdwd + (7 - DIAS_ESCOLARES) * sdfd) / 7) / 2)
+mctq_scl <- indices_mctq(SDw = scl$sdwd, SDf = scl$sdfd,
+                         MSW = envolver(scl$mswc + correccion),
+                         MSF = envolver(scl$msfc + correccion))
 
-## Seleccionar variables
-data_scl <- data_scl[, c(2:13)]
-
-## Transformar variables a numérico
-data_scl |> str()
-data_scl <- within(data_scl, {
-  Pitcat <- as.numeric(Pitcat)
-  HO <- as.numeric(HO)
-  sdwd <- as.numeric(sdwd)
-  sdfd <- as.numeric(sdfd)
-  sddiff <- as.numeric(sddiff)
-  msfc <- as.numeric(msfc)
-  mswc <- as.numeric(mswc)
-  sjlc <- as.numeric(sjlc)
-  GSS <- as.numeric(GSS)
-  spaqprob <- as.numeric(spaqprob)
-  sadcrit <- as.numeric(sadcrit)
-})
-
-## Juntamos las filas
-data_full <- rbind(
-  cbind(comuna = "Punta Arenas", data_puq),
-  cbind(comuna = "Santiago", data_scl)
+data_scl <- data.table(
+  comuna            = "Santiago",
+  edad              = NA_real_,
+  psqi_global       = NA_real_,
+  psqi_cat          = scl$Pitcat - 1,
+  ho_score          = scl$HO,
+  mctq_scl,
+  spaq_gss          = scl$GSS,
+  spaq_gss_prorrateado = FALSE,
+  spaq_problema_cat = scl$spaqprob,
+  spaq_sad_cat      = fifelse(is.na(scl$GSS), NA_real_, fifelse(scl$sadcrit %in% 1, 1, 0))
 )
 
-names(data_full) <- c("comuna", "id", "psqi_cat", "ho_score",
-                      "munich_horas_semana", "munich_horas_finde",
-                      "munich_horas_diff", "munich_msfc",
-                      "munich_mswc", "munich_sjlc", "spaq_gss",
-                      "spaq_problema_cat", "spaq_sad_cat")
+# Base unida --------------------------------------------------------------
 
-data_full$psqi_cat <- factor(data_full$psqi_cat, levels = 1:2, labels = c("Buen dormir", "Mal dormir"))
-data_full$spaq_problema_cat <- factor(data_full$spaq_problema_cat, levels = 0:1, labels = c("No es un problema", "Es un problema"))
-data_full$spaq_sad_cat <- factor(data.table::fifelse(data_full$spaq_sad_cat == 1, 1, 0, na = 0), levels = 0:1, labels = c("Típico","SAD"))
+sleep <- rbind(data_puq, data_scl)
+sleep[, id := .I]
+setcolorder(sleep, c("id", "comuna"))
 
-data_full$id <- seq_len(nrow(data_full))
+sleep[, psqi_cat := factor(psqi_cat, levels = 0:1, labels = c("Buen dormir", "Mal dormir"))]
+sleep[, spaq_problema_cat := factor(spaq_problema_cat, levels = 0:1,
+                                    labels = c("No es un problema", "Es un problema"))]
+sleep[, spaq_sad_cat := factor(spaq_sad_cat, levels = 0:1, labels = c("Típico", "SAD"))]
 
-sleep <- as.data.table(data_full)
-rm(data_full)
+## Resumen de la depuración
+print(sleep[, .(n = .N,
+                noches_semana_excluidas = sum(mctq_excl_semana),
+                noches_finde_excluidas  = sum(mctq_excl_finde),
+                gss_prorrateado         = sum(spaq_gss_prorrateado)), by = comuna])
 
 save(sleep, file = "data/sleep.RData")
 
-data.table::fwrite(x = sleep, file = "data-raw/data_full.csv")
-data.table::fwrite(x = sleep[comuna == "Punta Arenas", -c("comuna")], file = "data-raw/data_puq.csv")
-data.table::fwrite(x = sleep[comuna == "Santiago", -c("comuna")], file = "data-raw/data_scl.csv")
+fwrite(x = sleep, file = "data-raw/data_full.csv")
+fwrite(x = sleep[comuna == "Punta Arenas", -c("comuna")], file = "data-raw/data_puq.csv")
+fwrite(x = sleep[comuna == "Santiago", -c("comuna")], file = "data-raw/data_scl.csv")

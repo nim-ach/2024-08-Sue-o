@@ -1,221 +1,219 @@
-comuna,id,psqi_cat,ho_score,munich_horas_semana,munich_horas_finde,munich_horas_diff,munich_msfc,munich_mswc,munich_sjlc,spaq_gss,spaq_problema_cat,spaq_sad_cat
-Punta Arenas,1,Mal dormir,15,8,9,1,6.5,2,4.5,3,No es un problema,Típico
-Punta Arenas,2,Buen dormir,14,9.5,12.5,3,5.75,2.75,3,10,Es un problema,Típico
-Punta Arenas,3,Buen dormir,18,8,11,3,6,2,4,,No es un problema,Típico
-Punta Arenas,4,Mal dormir,9,4.5,11,6.5,6,4.25,1.75,30,Es un problema,SAD
-Punta Arenas,5,Mal dormir,21,7.5,16,8.5,5.5,1.25,4.25,23,No es un problema,Típico
-Punta Arenas,6,Mal dormir,9,4.5,12,7.5,7,3.25,3.75,15,No es un problema,Típico
-Punta Arenas,7,Buen dormir,20,6.5,8.5,2,4.25,3.25,1,,Es un problema,Típico
-Punta Arenas,8,Mal dormir,15,6,8.5,2.5,4.75,3.5,1.25,23,No es un problema,Típico
-Punta Arenas,9,Buen dormir,14,9,8,-1,4,2,2,2,No es un problema,Típico
-Punta Arenas,10,Mal dormir,5,6.5,14.5,8,8.25,3.25,5,21,No es un problema,Típico
-Punta Arenas,11,Mal dormir,10,6,6.5,0.5,6.75,3.5,3.25,5,No es un problema,Típico
-Punta Arenas,12,Mal dormir,10,7,10.5,3.5,7.75,3,4.75,14,Es un problema,Típico
-Punta Arenas,13,Mal dormir,11,6,11,5,7.5,3,4.5,16,No es un problema,Típico
-Punta Arenas,14,Mal dormir,11,7.5,11,3.5,7.5,2.75,4.75,,Es un problema,Típico
-Punta Arenas,15,Mal dormir,13,6.5,9.75,3.25,5.61666666666667,3.25,2.36666666666667,23,Es un problema,SAD
-Punta Arenas,16,Buen dormir,24,7,8,1,4,2.5,1.5,20,No es un problema,Típico
-Punta Arenas,17,Mal dormir,7,5.5,10,4.5,10,2.75,7.25,21,No es un problema,Típico
-Punta Arenas,18,Mal dormir,9,5.5,8,2.5,5.5,3.75,1.75,,Es un problema,Típico
-Punta Arenas,19,Buen dormir,16,6.5,9,2.5,5.5,2.75,2.75,11,No es un problema,Típico
-Punta Arenas,20,Mal dormir,14,6,12,6,5.5,3,2.5,26,Es un problema,SAD
-Punta Arenas,21,Mal dormir,10,7,8.5,1.5,7.25,3.5,3.75,,Es un problema,Típico
-Punta Arenas,22,Mal dormir,14,8.5,11.5,3,5.75,1.75,4,20,Es un problema,SAD
-Punta Arenas,23,Mal dormir,9,6.5,8,1.5,8,3.75,4.25,30,No es un problema,Típico
-Punta Arenas,24,Mal dormir,16,6,18.5,12.5,19.25,1.5,17.75,,Es un problema,Típico
-Punta Arenas,25,Mal dormir,13,7,11.5,4.5,6.75,3.5,3.25,,Es un problema,Típico
-Punta Arenas,26,Mal dormir,12,7,12,5,5,2.5,2.5,13,No es un problema,Típico
-Punta Arenas,27,Mal dormir,16,8,12.8333333333333,4.83333333333333,3.91666666666667,1,2.91666666666667,4,No es un problema,Típico
-Punta Arenas,28,Buen dormir,16,7,6.5,-0.5,7.75,3,4.75,11,No es un problema,Típico
-Punta Arenas,29,Mal dormir,23,5.5,5.5,0,2.25,2.25,0,20,No es un problema,Típico
-Punta Arenas,30,Mal dormir,13,6.5,9.5,3,7.75,3.25,4.5,20,Es un problema,SAD
-Punta Arenas,31,Mal dormir,13,6.5,15,8.5,5.5,2.75,2.75,12,No es un problema,Típico
-Punta Arenas,32,Mal dormir,14,5.5,10.5,5,4.25,3.25,1,10,No es un problema,Típico
-Punta Arenas,33,Mal dormir,16,6.5,8,1.5,7.5,2.75,4.75,9,Es un problema,Típico
-Punta Arenas,34,Mal dormir,7,6,6,0,3.5,3,0.5,17,Es un problema,Típico
-Punta Arenas,35,Mal dormir,16,5,9,4,7,3,4,10,No es un problema,Típico
-Punta Arenas,36,Mal dormir,18,6.75,10.5,3.75,5.25,2.86666666666667,2.38333333333333,25,Es un problema,SAD
-Punta Arenas,37,Mal dormir,13,8.5,11.5,3,6.25,1.75,4.5,4,No es un problema,Típico
-Punta Arenas,38,Buen dormir,11,8,10.5,2.5,6.75,2,4.75,13,No es un problema,Típico
-Punta Arenas,39,Mal dormir,14,5.75,9.25,3.5,4.36666666666667,2.86666666666667,1.5,17,Es un problema,Típico
-Punta Arenas,40,Buen dormir,17,9,9,0,2.5,2.5,0,22,No es un problema,Típico
-Punta Arenas,41,Mal dormir,7,7,12,5,8,3.5,4.5,7,Es un problema,Típico
-Punta Arenas,42,Mal dormir,15,5.41666666666667,8,2.58333333333333,6.5,3.2,3.3,25,No es un problema,Típico
-Punta Arenas,43,Buen dormir,21,6.5,9,2.5,3.5,2.75,0.75,5,No es un problema,Típico
-Punta Arenas,44,Mal dormir,11,6.5,6.5,0,5.75,2.75,3,29,Es un problema,SAD
-Punta Arenas,45,Mal dormir,17,7,10,3,1,2.5,-1.5,22,Es un problema,Típico
-Punta Arenas,46,Mal dormir,15,8,8.5,0.5,6.25,2,4.25,29,Es un problema,Típico
-Punta Arenas,47,Mal dormir,10,6.5,9.5,3,6.25,3.25,3,32,No es un problema,Típico
-Punta Arenas,48,Mal dormir,15,5.5,7.5,2,6.25,3.75,2.5,30,Es un problema,SAD
-Punta Arenas,49,Mal dormir,16,8,9,1,4.5,2,2.5,0,No es un problema,Típico
-Punta Arenas,50,Mal dormir,14,5.5,10,4.5,8,4.25,3.75,7,Es un problema,Típico
-Punta Arenas,51,Buen dormir,12,9,2,-7,0,1.5,-1.5,9,Es un problema,Típico
-Punta Arenas,52,Mal dormir,19,8.5,10,1.5,2.5,1.75,0.75,24,Es un problema,SAD
-Punta Arenas,53,Mal dormir,16,14,9,-5,7.5,5,2.5,31,Es un problema,SAD
-Punta Arenas,54,Buen dormir,18,8.5,10.5,2,5.25,2.25,3,2,No es un problema,Típico
-Punta Arenas,55,Mal dormir,11,7,10.5,3.5,5.25,3,2.25,8,Es un problema,Típico
-Punta Arenas,56,Mal dormir,16,7,10.5,3.5,6.25,3,3.25,16,Es un problema,Típico
-Punta Arenas,57,Buen dormir,13,6.5,10,3.5,6,3.75,2.25,10,No es un problema,Típico
-Punta Arenas,58,Mal dormir,14,6,12,6,9,3.5,5.5,14,No es un problema,Típico
-Punta Arenas,59,Mal dormir,13,7.5,9.5,2,6.75,2.75,4,34,Es un problema,Típico
-Punta Arenas,60,Mal dormir,11,6,7,1,6,3.5,2.5,6,No es un problema,Típico
-Punta Arenas,61,Mal dormir,21,8.5,11.5,3,3.25,1.75,1.5,17,Es un problema,Típico
-Punta Arenas,62,Mal dormir,16,4.83333333333333,8,3.16666666666667,7,4.08333333333333,2.91666666666667,14,Es un problema,Típico
-Punta Arenas,63,Buen dormir,17,7.5,11.5,4,4.75,2.75,2,7,No es un problema,Típico
-Punta Arenas,64,Mal dormir,18,6.5,9,2.5,5.5,3.25,2.25,7,Es un problema,Típico
-Punta Arenas,65,Mal dormir,14,8,10,2,4.5,3,1.5,13,No es un problema,Típico
-Punta Arenas,66,Mal dormir,17,8,8.5,0.5,6.25,3,3.25,20,No es un problema,Típico
-Punta Arenas,67,Mal dormir,8,5.5,4.5,-1,8.75,4.75,4,4,No es un problema,Típico
-Punta Arenas,68,Mal dormir,6,6.5,8.5,2,7.75,3.25,4.5,15,No es un problema,Típico
-Punta Arenas,69,Mal dormir,5,3.5,12,8.5,9,2.75,6.25,25,Es un problema,SAD
-Punta Arenas,70,Mal dormir,17,7.5,11,3.5,4.5,3.25,1.25,5,No es un problema,Típico
-Punta Arenas,71,Mal dormir,8,4,10,6,8,4.5,3.5,6,No es un problema,Típico
-Punta Arenas,72,Mal dormir,9,6,10,4,8,4,4,33,No es un problema,Típico
-Punta Arenas,73,Mal dormir,8,6,,,,3.5,,19,Es un problema,SAD
-Punta Arenas,74,Mal dormir,11,7.5,10,2.5,5,3.25,1.75,34,Es un problema,SAD
-Punta Arenas,75,Mal dormir,18,8.5,9.5,1,6.25,2.25,4,21,Es un problema,SAD
-Punta Arenas,76,Buen dormir,14,4.5,7.5,3,7.25,3.75,3.5,12,No es un problema,Típico
-Punta Arenas,77,Mal dormir,19,6,8.5,2.5,6.25,0.5,5.75,8,Es un problema,Típico
-Punta Arenas,78,Buen dormir,19,8.5,10.5,2,3.75,1.75,2,15,Es un problema,Típico
-Punta Arenas,79,Mal dormir,14,10,10,0,1,1,0,10,Es un problema,Típico
-Punta Arenas,80,Mal dormir,15,6,10,4,6,3,3,,Es un problema,Típico
-Punta Arenas,81,Mal dormir,16,5.5,8,2.5,7,3.25,3.75,7,No es un problema,Típico
-Punta Arenas,82,Mal dormir,14,7,12,5,6,3.5,2.5,,Es un problema,Típico
-Punta Arenas,83,Mal dormir,14,6,10,4,5,3,2,32,Es un problema,SAD
-Punta Arenas,84,Buen dormir,13,8.5,7,-1.5,5.5,2.25,3.25,16,Es un problema,Típico
-Punta Arenas,85,Mal dormir,11,3.33333333333333,3.33333333333333,0,5.16666666666667,5.16666666666667,0,13,Es un problema,Típico
-Punta Arenas,86,Mal dormir,7,5.66666666666667,9.75,4.08333333333333,7.36666666666667,2.83333333333333,4.53333333333333,14,No es un problema,Típico
-Punta Arenas,87,Mal dormir,12,7,9,2,3.5,2.5,1,22,Es un problema,SAD
-Punta Arenas,88,Mal dormir,4,5.5,5,-0.5,5,4.75,0.25,9,Es un problema,Típico
-Punta Arenas,89,Buen dormir,12,9.5,11.5,2,3.75,1.75,2,7,No es un problema,Típico
-Punta Arenas,90,Mal dormir,15,6.5,6,-0.5,3.5,3.25,0.25,11,Es un problema,Típico
-Punta Arenas,91,Mal dormir,11,3.83333333333333,11,7.16666666666667,5.5,3.91666666666667,1.58333333333333,16,Es un problema,Típico
-Punta Arenas,92,Mal dormir,15,6,6.5,0.5,5.25,3,2.25,12,Es un problema,Típico
-Punta Arenas,93,Mal dormir,6,4,8,4,8,5,3,24,No es un problema,Típico
-Punta Arenas,94,Buen dormir,12,7.5,11,3.5,6.5,2.25,4.25,1,No es un problema,Típico
-Punta Arenas,95,Buen dormir,11,7.5,10.5,3,6.75,2.25,4.5,0,Es un problema,Típico
-Punta Arenas,96,Mal dormir,16,8,2,-6,5,2.5,2.5,17,Es un problema,Típico
-Punta Arenas,97,Mal dormir,9,7.16666666666667,8.5,1.33333333333333,5.75,2.58333333333333,3.16666666666667,12,No es un problema,Típico
-Punta Arenas,98,Buen dormir,14,6.5,7.5,1,7.25,3.25,4,,No es un problema,Típico
-Punta Arenas,99,Mal dormir,14,9.5,11,1.5,5.75,3.75,2,15,Es un problema,Típico
-Punta Arenas,100,Mal dormir,10,7,9.5,2.5,4.75,2.5,2.25,23,Es un problema,SAD
-Punta Arenas,101,Mal dormir,14,6,8.25,2.25,6.36666666666667,2.5,3.86666666666667,26,Es un problema,SAD
-Punta Arenas,102,Mal dormir,10,6.5,10,3.5,8,2.75,5.25,19,Es un problema,SAD
-Punta Arenas,103,Mal dormir,15,5,9.5,4.5,6.75,3,3.75,11,Es un problema,Típico
-Punta Arenas,104,Buen dormir,14,7.5,10,2.5,5,2.75,2.25,,Es un problema,Típico
-Punta Arenas,105,Buen dormir,14,7.5,8,0.5,3,3.25,-0.25,25,Es un problema,Típico
-Punta Arenas,106,Mal dormir,15,6.5,9,2.5,6,2.75,3.25,18,Es un problema,Típico
-Punta Arenas,107,Mal dormir,12,5.5,8.5,3,6.75,3.25,3.5,34,Es un problema,SAD
-Punta Arenas,108,Mal dormir,17,6,8.5,2.5,6.25,3,3.25,6,No es un problema,Típico
-Punta Arenas,109,Mal dormir,14,5.5,9,3.5,5.5,3.75,1.75,,Es un problema,Típico
-Punta Arenas,110,Mal dormir,11,7,9,2,5.5,3,2.5,3,No es un problema,Típico
-Punta Arenas,111,Mal dormir,16,5.5,10,4.5,5,2.25,2.75,13,Es un problema,Típico
-Punta Arenas,112,Mal dormir,17,5.5,9,3.5,10.5,3.75,6.75,6,Es un problema,Típico
-Punta Arenas,113,Mal dormir,15,7,12,5,6,2.5,3.5,12,No es un problema,Típico
-Punta Arenas,114,Mal dormir,14,7.5,9.5,2,2.75,2.75,0,25,No es un problema,Típico
-Punta Arenas,115,Mal dormir,14,7,9,2,6,2.5,3.5,18,Es un problema,Típico
-Punta Arenas,116,Mal dormir,16,5.5,22,16.5,14,3.75,10.25,10,Es un problema,Típico
-Punta Arenas,117,Mal dormir,14,6,6,0,4,4,0,22,Es un problema,SAD
-Punta Arenas,118,Mal dormir,11,12,10,-2,7,5,2,,No es un problema,Típico
-Punta Arenas,119,Mal dormir,21,9,10,1,4,2.5,1.5,12,No es un problema,Típico
-Punta Arenas,120,Buen dormir,16,7.5,9.5,2,4.25,2.25,2,15,No es un problema,Típico
-Punta Arenas,121,Mal dormir,11,5,7.5,2.5,6.75,5.5,1.25,23,Es un problema,SAD
-Punta Arenas,122,Buen dormir,14,7.5,8.5,1,3.75,2.75,1,20,Es un problema,SAD
-Punta Arenas,123,Buen dormir,13,8,10.5,2.5,8.25,2.5,5.75,0,No es un problema,Típico
-Punta Arenas,124,Mal dormir,17,6.5,8,1.5,5.5,2.75,2.75,20,Es un problema,Típico
-Punta Arenas,125,Buen dormir,19,10,10,0,5,1,4,7,No es un problema,Típico
-Punta Arenas,126,Mal dormir,18,10,7,-3,2.5,1,1.5,23,Es un problema,SAD
-Punta Arenas,127,Buen dormir,5,8.5,10,1.5,7,2.75,4.25,22,Es un problema,Típico
-Punta Arenas,128,Buen dormir,16,9,8.5,-0.5,3.75,2,1.75,22,Es un problema,SAD
-Punta Arenas,129,Mal dormir,9,6.5,11,4.5,7,3.25,3.75,8,No es un problema,Típico
-Santiago,130,Buen dormir,20,7,7.5,0.500000000000001,3.57142857142857,2.57142857142857,1,1,No es un problema,Típico
-Santiago,131,Mal dormir,19,8,9,1,3.64285714285714,2.64285714285714,1,18,Es un problema,Típico
-Santiago,132,Mal dormir,21,5.91666666666667,11,5.08333333333333,2.68452380952381,3.68452380952381,-1,20,Es un problema,SAD
-Santiago,133,Mal dormir,18,6.83333333333334,12,5.16666666666667,2.65476190476191,5.82142857142857,-3.16666666666667,24,No es un problema,Típico
-Santiago,134,Mal dormir,15,7,10,3,4.92857142857143,2.92857142857143,2,11,Es un problema,Típico
-Santiago,135,Buen dormir,13,7.75,8.5,0.75,4.48214285714286,3.81547619047619,0.666666666666669,24,Es un problema,Típico
-Santiago,136,Buen dormir,13,7,10,3,4.92857142857143,4.42857142857143,0.5,,,Típico
-Santiago,137,Mal dormir,13,6.25,10,3.75,3.66071428571429,3.91071428571428,-0.25,24,Es un problema,SAD
-Santiago,138,Buen dormir,20,8.83333333333333,8.75,-0.0833333333333339,3.6547619047619,2.4047619047619,1.25,13,No es un problema,Típico
-Santiago,139,Mal dormir,11,5.5,10.75,5.25,1.5,3.5,-2,37,Es un problema,SAD
-Santiago,140,Mal dormir,20,7.83333333333334,12,4.16666666666666,4.51190476190476,4.3452380952381,0.166666666666669,14,Es un problema,Típico
-Santiago,141,Buen dormir,15,7,9,2,4.78571428571429,3.78571428571429,1,13,No es un problema,Típico
-Santiago,142,Buen dormir,16,8,7,-1,4.85714285714286,2.85714285714286,2,,,Típico
-Santiago,143,Mal dormir,14,5.73333333333333,10,4.26666666666667,4.47619047619048,5.47619047619048,-1,18,No es un problema,Típico
-Santiago,144,Mal dormir,16,6.75,6,-0.75,3.26785714285714,1.26785714285714,2,14,No es un problema,Típico
-Santiago,145,Mal dormir,17,8,11,3,4.42857142857143,2.92857142857143,1.5,15,No es un problema,Típico
-Santiago,146,Buen dormir,20,9.5,13,3.5,3.75,3.75,0,20,Es un problema,Típico
-Santiago,147,Buen dormir,16,7.5,9,1.5,3.46428571428571,3.46428571428571,0,13,Es un problema,Típico
-Santiago,148,Mal dormir,10,7.5,7,-0.5,4.67857142857143,3.67857142857143,-1,7,No es un problema,Típico
-Santiago,149,Mal dormir,19,5.67,9.5,3.83,3.63214285714286,3.63214285714286,0,13,Es un problema,Típico
-Santiago,150,Mal dormir,19,5.5,8,2.5,2.10714285714286,2.60714285714286,-0.499999999999998,6,Es un problema,Típico
-Santiago,151,Mal dormir,12,5.75,9,3.25,5.33928571428571,4.33928571428572,1,8,Es un problema,Típico
-Santiago,152,Mal dormir,9,6,9,3,6.42857142857143,4.42857142857143,2,15,No es un problema,Típico
-Santiago,153,Mal dormir,22,8.5,9,0.500000000000002,2.32142857142857,1.82142857142857,0.499999999999998,21,Es un problema,SAD
-Santiago,154,Buen dormir,20,8.5,11,2.5,3.60714285714286,2.60714285714286,1,,,Típico
-Santiago,155,Buen dormir,15,7.66666666666667,11,3.33333333333334,6.30952380952381,3.97619047619048,2.33333333333333,20,Es un problema,Típico
-Santiago,156,Buen dormir,17,7,10.5,3.5,4.5,4,0.5,10,No es un problema,Típico
-Santiago,157,Mal dormir,13,5,9.5,4.5,6.64285714285714,5.64285714285714,1,16,Es un problema,Típico
-Santiago,158,Buen dormir,15,8.5,10,1.5,3.96428571428571,2.96428571428572,1,24,Es un problema,SAD
-Santiago,159,Mal dormir,9,4.75,8,3.25,6.83928571428572,5.33928571428572,1.5,28,Es un problema,SAD
-Santiago,160,,,7.5,7.5,0,3.75,3.25,0.500000000000001,25,Es un problema,Típico
-Santiago,161,,,6.33333333333333,7.5,1.16666666666667,3.5,4,-0.5,13,No es un problema,Típico
-Santiago,162,Buen dormir,17,7.33333333333334,9,1.66666666666667,4.90476190476191,3.4047619047619,1.5,16,Es un problema,Típico
-Santiago,163,Buen dormir,17,8.33333333333333,10,1.66666666666667,4.40476190476191,2.4047619047619,2,12,,Típico
-Santiago,164,Buen dormir,12,8.33333333333333,13,4.66666666666667,4.83333333333333,3.83333333333333,1,26,Es un problema,Típico
-Santiago,165,Buen dormir,17,11.75,11.25,-0.5,5.80357142857143,4.30357142857143,1.5,11,,Típico
-Santiago,166,Mal dormir,11,8.25,8,-0.25,4.08928571428571,3.08928571428572,1,34,Es un problema,SAD
-Santiago,167,Buen dormir,14,,,,,,,21,Es un problema,SAD
-Santiago,168,Mal dormir,12,7.75,9,1.25,4.05357142857143,3.55357142857143,-0.5,10,No es un problema,Típico
-Santiago,169,Mal dormir,14,7.83333333333333,9.58333333333333,1.75,6.08333333333333,3.16666666666667,2.91666666666667,27,Es un problema,SAD
-Santiago,170,Buen dormir,20,6.5,9.5,3,4.67857142857143,3.67857142857143,1,13,No es un problema,Típico
-Santiago,171,Buen dormir,16,7,9,2,3.78571428571429,3.78571428571429,0,14,No es un problema,Típico
-Santiago,172,Mal dormir,14,5.75,10,4.25,3.48214285714286,4.48214285714286,-1,,,Típico
-Santiago,173,Mal dormir,12,7,7,0,5.5,2.5,3,,,Típico
-Santiago,174,Buen dormir,16,7,10.1666666666667,3.16666666666667,5.78571428571429,3.95238095238095,1.83333333333333,,,Típico
-Santiago,175,Mal dormir,19,6.66666666666667,11,4.33333333333333,2.95238095238095,3.61904761904762,-0.666666666666667,3,Es un problema,Típico
-Santiago,176,Buen dormir,17,7,7,0,3.5,3.5,0,,,Típico
-Santiago,177,Mal dormir,11,,,,,,,13,Es un problema,Típico
-Santiago,178,,,6,8,2,4.28571428571429,4.28571428571429,0,10,No es un problema,Típico
-Santiago,179,,,3,4,1,4.64285714285714,4.64285714285714,0,18,No es un problema,Típico
-Santiago,180,Buen dormir,16,7.5,8,0.5,4.82142857142857,3.82142857142857,1,4,No es un problema,Típico
-Santiago,181,,,3.33333333333333,10,6.66666666666667,5.61904761904762,6.11904761904762,-0.5,,,Típico
-Santiago,182,Mal dormir,18,11,11,0,6,3.5,-2.5,1,No es un problema,Típico
-Santiago,183,,,,,,,,,,,Típico
-Santiago,184,Mal dormir,10,4.5,0.5,-4,5.42857142857143,2.92857142857143,-0.104166666666667,33,Es un problema,SAD
-Santiago,185,,,7.5,12,4.5,3.89285714285714,3.89285714285714,0,10,Es un problema,Típico
-Santiago,186,Mal dormir,11,7,9.5,2.5,4.85714285714286,3.60714285714286,-1.25,27,Es un problema,Típico
-Santiago,187,Buen dormir,13,8,9,1,5.14285714285714,4.14285714285714,1,,,Típico
-Santiago,188,Mal dormir,13,7,9,2,6.78571428571429,3.78571428571429,3,13,No es un problema,Típico
-Santiago,189,Buen dormir,14,8.41666666666667,9.16666666666667,0.75,4.14880952380952,2.64880952380952,1.5,12,No es un problema,Típico
-Santiago,190,Mal dormir,14,6,10,4,4.07142857142857,3.57142857142857,-0.5,27,Es un problema,Típico
-Santiago,191,Mal dormir,12,7.5,8,0.5,4.32142857142857,3.32142857142857,-1,25,Es un problema,SAD
-Santiago,192,,,,,,,,,,,Típico
-Santiago,193,Mal dormir,17,6.5,13,6.5,2.67857142857143,4.42857142857143,1.75,27,Es un problema,SAD
-Santiago,194,Mal dormir,14,2,10,8,3.14285714285714,3.14285714285714,0,29,Es un problema,SAD
-Santiago,195,Mal dormir,21,8,9,1,4.14285714285714,3.14285714285714,-1,14,No es un problema,Típico
-Santiago,196,Buen dormir,13,5,7,2,3.78571428571429,2.78571428571429,-1,29,No es un problema,Típico
-Santiago,197,Mal dormir,17,6,4.83,-1.17,2.83285714285714,2.33285714285714,-0.5,25,Es un problema,Típico
-Santiago,198,,,7,7,0,4,3.25,-0.75,16,Es un problema,Típico
-Santiago,199,Mal dormir,14,6.67,13.5,6.83,3.81071428571429,4.31071428571429,0.5,9,Es un problema,Típico
-Santiago,200,Mal dormir,10,7,8,1,5.14285714285714,3.89285714285714,-0.0520833333333333,29,Es un problema,SAD
-Santiago,201,Buen dormir,17,8.42,10.5,2.08,5.00714285714286,3.88214285714286,-1.125,22,No es un problema,Típico
-Santiago,202,Mal dormir,11,7.5,7,-0.5,4.67857142857143,3.67857142857143,-1,,,Típico
-Santiago,203,Mal dormir,14,7,13,6,4.35714285714286,3.85714285714286,-0.5,22,Es un problema,Típico
-Santiago,204,Mal dormir,14,6,8,2,4.78571428571429,3.78571428571429,-1,12,No es un problema,Típico
-Santiago,205,Mal dormir,10,7,9,2,5.78571428571429,4.03571428571429,-1.75,0,No es un problema,Típico
-Santiago,206,Mal dormir,16,7,13,6,4.35714285714286,4.35714285714286,0,26,No es un problema,Típico
-Santiago,207,Buen dormir,9,6.25,9.5,3.25,5.33928571428571,4.08928571428571,-1.25,1,No es un problema,Típico
-Santiago,208,,,7.67,11,3.33,4.06071428571429,3.81071428571429,-0.25,7,Es un problema,Típico
-Santiago,209,Mal dormir,13,7.5,10,2.5,4.60714285714286,3.60714285714286,-1,7,No es un problema,Típico
-Santiago,210,Mal dormir,13,7.17,10.5,3.33,4.81071428571429,3.97571428571428,-0.835000000000001,17,Es un problema,Típico
-Santiago,211,Mal dormir,18,8,8,0,4.5,4,-0.0208333333333333,,,Típico
-Santiago,212,,,8,9,1,5.14285714285714,3.14285714285714,-2,,,Típico
-Santiago,213,Buen dormir,18,8.5,13,4.5,4.39285714285714,4.14285714285714,-0.0104166666666667,17,No es un problema,Típico
-Santiago,214,Buen dormir,14,0.83,0.67,-0.16,4.14214285714286,4.14214285714286,0,19,Es un problema,Típico
-Santiago,215,Buen dormir,13,8.17,10,1.83,5.09642857142857,3.84642857142857,-1.25,3,No es un problema,Típico
-Santiago,216,Buen dormir,12,8,7,-1,3.85714285714286,3.60714285714286,-0.25,13,Es un problema,Típico
-Santiago,217,Mal dormir,15,7,7.5,0.5,3.82142857142857,3.07142857142857,-0.75,17,Es un problema,Típico
-Santiago,218,Mal dormir,12,4.92,9,4.08,4.29285714285714,2.91785714285714,-1.375,17,Es un problema,Típico
-Santiago,219,Mal dormir,12,7.17,9,1.83,4.34642857142857,3.34642857142857,-1,18,No es un problema,Típico
-Santiago,220,Mal dormir,11,7.44,10.74,3.3,4.65642857142857,4.05642857142857,-0.6,24,Es un problema,SAD
+id,comuna,edad,psqi_global,psqi_cat,ho_score,munich_horas_semana,munich_horas_finde,munich_horas_diff,munich_msw,munich_msf,munich_msfsc,munich_sjl,munich_sjl_rel,mctq_excl_semana,mctq_excl_finde,spaq_gss,spaq_gss_prorrateado,spaq_problema_cat,spaq_sad_cat
+1,Punta Arenas,14,6,Mal dormir,15,8,9,1,2,6.5,6.14285714285714,4.5,4.5,FALSE,FALSE,3,FALSE,No es un problema,Típico
+2,Punta Arenas,15,2,Buen dormir,14,9.5,12.5,3,2.75,5.75,4.67857142857143,3,3,FALSE,FALSE,10,FALSE,Es un problema,Típico
+3,Punta Arenas,15,4,Buen dormir,18,8,11,3,2,6,4.92857142857143,4,4,FALSE,FALSE,15,TRUE,No es un problema,Típico
+4,Punta Arenas,16,12,Mal dormir,9,4.5,11,6.5,4.25,6,3.67857142857143,1.75,1.75,FALSE,FALSE,30,FALSE,Es un problema,SAD
+5,Punta Arenas,,12,Mal dormir,21,7.5,,,1.25,,,,,FALSE,TRUE,23,FALSE,No es un problema,Típico
+6,Punta Arenas,16,13,Mal dormir,9,4.5,12,7.5,3.25,7,4.32142857142857,3.75,3.75,FALSE,FALSE,15,FALSE,No es un problema,Típico
+7,Punta Arenas,17,3,Buen dormir,20,6.5,8.5,2,3.25,4.25,3.53571428571429,1,1,FALSE,FALSE,10,TRUE,Es un problema,Típico
+8,Punta Arenas,15,16,Mal dormir,15,6,8.5,2.5,3.5,4.75,3.85714285714286,1.25,1.25,FALSE,FALSE,23,FALSE,No es un problema,Típico
+9,Punta Arenas,14,3,Buen dormir,14,9,8,-1,2,4,4,2,2,FALSE,FALSE,2,FALSE,No es un problema,Típico
+10,Punta Arenas,14,8,Mal dormir,5,6.5,14.5,8,3.25,8.25,5.39285714285714,5,5,FALSE,FALSE,21,FALSE,No es un problema,Típico
+11,Punta Arenas,16,6,Mal dormir,10,6,6.5,0.5,3.5,6.75,6.57142857142857,3.25,3.25,FALSE,FALSE,5,FALSE,No es un problema,Típico
+12,Punta Arenas,16,7,Mal dormir,10,7,10.5,3.5,3,7.75,6.5,4.75,4.75,FALSE,FALSE,14,FALSE,Es un problema,Típico
+13,Punta Arenas,15,7,Mal dormir,11,6,11,5,3,7.5,5.71428571428571,4.5,4.5,FALSE,FALSE,16,FALSE,No es un problema,Típico
+14,Punta Arenas,16,10,Mal dormir,11,7.5,11,3.5,2.75,7.5,6.25,4.75,4.75,FALSE,FALSE,11,TRUE,Es un problema,Típico
+15,Punta Arenas,15,6,Mal dormir,13,6.5,9.75,3.25,3.25,5.625,4.46428571428571,2.375,2.375,FALSE,FALSE,23,FALSE,Es un problema,SAD
+16,Punta Arenas,16,2,Buen dormir,24,7,8,1,2.5,4,3.64285714285714,1.5,1.5,FALSE,FALSE,20,FALSE,No es un problema,Típico
+17,Punta Arenas,15,6,Mal dormir,7,5.5,10,4.5,2.75,10,8.39285714285714,7.25,7.25,FALSE,FALSE,21,FALSE,No es un problema,Típico
+18,Punta Arenas,15,10,Mal dormir,9,5.5,8,2.5,3.75,5.5,4.60714285714286,1.75,1.75,FALSE,FALSE,24,TRUE,Es un problema,SAD
+19,Punta Arenas,15,5,Buen dormir,16,6.5,9,2.5,2.75,5.5,4.60714285714286,2.75,2.75,FALSE,FALSE,11,FALSE,No es un problema,Típico
+20,Punta Arenas,15,6,Mal dormir,14,6,12,6,3,5.5,3.35714285714286,2.5,2.5,FALSE,FALSE,26,FALSE,Es un problema,SAD
+21,Punta Arenas,16,14,Mal dormir,10,7,8.5,1.5,3.5,7.25,6.71428571428571,3.75,3.75,FALSE,FALSE,30,TRUE,Es un problema,SAD
+22,Punta Arenas,15,7,Mal dormir,14,8.5,11.5,3,1.75,5.75,4.67857142857143,4,4,FALSE,FALSE,20,FALSE,Es un problema,SAD
+23,Punta Arenas,15,7,Mal dormir,9,6.5,8,1.5,3.75,8,7.46428571428571,4.25,4.25,FALSE,FALSE,30,FALSE,No es un problema,Típico
+24,Punta Arenas,,12,Mal dormir,16,6,,,1.5,,,,,FALSE,TRUE,26,TRUE,Es un problema,SAD
+25,Punta Arenas,16,8,Mal dormir,13,7,11.5,4.5,3.5,6.75,5.14285714285714,3.25,3.25,FALSE,FALSE,18,TRUE,Es un problema,Típico
+26,Punta Arenas,16,10,Mal dormir,12,7,12,5,2.5,5,3.21428571428571,2.5,2.5,FALSE,FALSE,13,FALSE,No es un problema,Típico
+27,Punta Arenas,16,7,Mal dormir,16,8,12.8333333333333,4.83333333333333,1,3.91666666666667,2.1904761904762,2.91666666666667,2.91666666666667,FALSE,FALSE,4,FALSE,No es un problema,Típico
+28,Punta Arenas,16,5,Buen dormir,16,7,6.5,-0.5,3,7.75,7.75,4.75,4.75,FALSE,FALSE,11,FALSE,No es un problema,Típico
+29,Punta Arenas,17,6,Mal dormir,23,5.5,5.5,0,2.25,2.25,2.25,0,0,FALSE,FALSE,20,FALSE,No es un problema,Típico
+30,Punta Arenas,16,11,Mal dormir,13,6.5,9.5,3,3.25,7.75,6.67857142857143,4.5,4.5,FALSE,FALSE,20,FALSE,Es un problema,SAD
+31,Punta Arenas,16,16,Mal dormir,13,6.5,15,8.5,2.75,5.5,2.46428571428571,2.75,2.75,FALSE,FALSE,12,FALSE,No es un problema,Típico
+32,Punta Arenas,16,10,Mal dormir,14,5.5,10.5,5,3.25,4.25,2.46428571428571,1,1,FALSE,FALSE,10,FALSE,No es un problema,Típico
+33,Punta Arenas,17,6,Mal dormir,16,6.5,8,1.5,2.75,7.5,6.96428571428571,4.75,4.75,FALSE,FALSE,9,FALSE,Es un problema,Típico
+34,Punta Arenas,18,12,Mal dormir,7,6,6,0,3,3.5,3.5,0.5,0.5,FALSE,FALSE,17,FALSE,Es un problema,Típico
+35,Punta Arenas,17,11,Mal dormir,16,5,9,4,3,7,5.57142857142857,4,4,FALSE,FALSE,10,FALSE,No es un problema,Típico
+36,Punta Arenas,17,13,Mal dormir,18,6.75,10.5,3.75,2.875,5.25,3.91071428571429,2.375,2.375,FALSE,FALSE,25,FALSE,Es un problema,SAD
+37,Punta Arenas,17,11,Mal dormir,13,8.5,11.5,3,1.75,6.25,5.17857142857143,4.5,4.5,FALSE,FALSE,4,FALSE,No es un problema,Típico
+38,Punta Arenas,18,4,Buen dormir,11,8,10.5,2.5,2,6.75,5.85714285714286,4.75,4.75,FALSE,FALSE,13,FALSE,No es un problema,Típico
+39,Punta Arenas,17,13,Mal dormir,14,5.75,9.25,3.5,2.875,4.375,3.125,1.5,1.5,FALSE,FALSE,17,FALSE,Es un problema,Típico
+40,Punta Arenas,17,5,Buen dormir,17,9,9,0,2.5,2.5,2.5,0,0,FALSE,FALSE,22,FALSE,No es un problema,Típico
+41,Punta Arenas,17,7,Mal dormir,7,7,12,5,3.5,8,6.21428571428571,4.5,4.5,FALSE,FALSE,7,FALSE,Es un problema,Típico
+42,Punta Arenas,17,8,Mal dormir,15,5.41666666666667,8,2.58333333333333,3.20833333333333,6.5,5.57738095238095,3.29166666666667,3.29166666666667,FALSE,FALSE,25,FALSE,No es un problema,Típico
+43,Punta Arenas,17,5,Buen dormir,21,6.5,9,2.5,2.75,3.5,2.60714285714286,0.75,0.75,FALSE,FALSE,5,FALSE,No es un problema,Típico
+44,Punta Arenas,17,8,Mal dormir,11,6.5,6.5,0,2.75,5.75,5.75,3,3,FALSE,FALSE,29,FALSE,Es un problema,SAD
+45,Punta Arenas,16,12,Mal dormir,17,7,10,3,2.5,1,-0.0714285714285716,1.5,-1.5,FALSE,FALSE,22,FALSE,Es un problema,Típico
+46,Punta Arenas,16,11,Mal dormir,15,8,8.5,0.5,2,6.25,6.07142857142857,4.25,4.25,FALSE,FALSE,29,FALSE,Es un problema,Típico
+47,Punta Arenas,15,7,Mal dormir,10,6.5,9.5,3,3.25,6.25,5.17857142857143,3,3,FALSE,FALSE,32,FALSE,No es un problema,Típico
+48,Punta Arenas,16,15,Mal dormir,15,5.5,7.5,2,3.75,6.25,5.53571428571429,2.5,2.5,FALSE,FALSE,30,FALSE,Es un problema,SAD
+49,Punta Arenas,17,6,Mal dormir,16,8,9,1,2,4.5,4.14285714285714,2.5,2.5,FALSE,FALSE,0,FALSE,No es un problema,Típico
+50,Punta Arenas,15,10,Mal dormir,14,5.5,10,4.5,4.25,8,6.39285714285714,3.75,3.75,FALSE,FALSE,7,FALSE,Es un problema,Típico
+51,Punta Arenas,16,5,Buen dormir,12,9,,,1.5,,,,,FALSE,TRUE,9,FALSE,Es un problema,Típico
+52,Punta Arenas,17,7,Mal dormir,19,8.5,10,1.5,1.75,2.5,1.96428571428571,0.75,0.75,FALSE,FALSE,24,FALSE,Es un problema,SAD
+53,Punta Arenas,17,9,Mal dormir,16,14,9,-5,5,7.5,7.5,2.5,2.5,FALSE,FALSE,31,FALSE,Es un problema,SAD
+54,Punta Arenas,17,3,Buen dormir,18,8.5,10.5,2,2.25,5.25,4.53571428571429,3,3,FALSE,FALSE,2,FALSE,No es un problema,Típico
+55,Punta Arenas,17,14,Mal dormir,11,7,10.5,3.5,3,5.25,4,2.25,2.25,FALSE,FALSE,8,FALSE,Es un problema,Típico
+56,Punta Arenas,17,9,Mal dormir,16,7,10.5,3.5,3,6.25,5,3.25,3.25,FALSE,FALSE,16,FALSE,Es un problema,Típico
+57,Punta Arenas,17,5,Buen dormir,13,6.5,10,3.5,3.75,6,4.75,2.25,2.25,FALSE,FALSE,10,FALSE,No es un problema,Típico
+58,Punta Arenas,17,8,Mal dormir,14,6,12,6,3.5,9,6.85714285714286,5.5,5.5,FALSE,FALSE,14,FALSE,No es un problema,Típico
+59,Punta Arenas,17,10,Mal dormir,13,7.5,9.5,2,2.75,6.75,6.03571428571429,4,4,FALSE,FALSE,34,FALSE,Es un problema,Típico
+60,Punta Arenas,17,10,Mal dormir,11,6,7,1,3.5,6,5.64285714285714,2.5,2.5,FALSE,FALSE,6,FALSE,No es un problema,Típico
+61,Punta Arenas,18,12,Mal dormir,21,8.5,11.5,3,1.75,3.25,2.17857142857143,1.5,1.5,FALSE,FALSE,17,FALSE,Es un problema,Típico
+62,Punta Arenas,17,10,Mal dormir,16,4.83333333333333,8,3.16666666666667,4.08333333333333,7,5.86904761904762,2.91666666666667,2.91666666666667,FALSE,FALSE,14,FALSE,Es un problema,Típico
+63,Punta Arenas,17,3,Buen dormir,17,7.5,11.5,4,2.75,4.75,3.32142857142857,2,2,FALSE,FALSE,7,FALSE,No es un problema,Típico
+64,Punta Arenas,17,8,Mal dormir,18,6.5,9,2.5,3.25,5.5,4.60714285714286,2.25,2.25,FALSE,FALSE,7,FALSE,Es un problema,Típico
+65,Punta Arenas,18,12,Mal dormir,14,8,10,2,3,4.5,3.78571428571429,1.5,1.5,FALSE,FALSE,13,FALSE,No es un problema,Típico
+66,Punta Arenas,17,8,Mal dormir,17,8,8.5,0.5,3,6.25,6.07142857142857,3.25,3.25,FALSE,FALSE,20,FALSE,No es un problema,Típico
+67,Punta Arenas,,16,Mal dormir,8,5.5,4.5,-1,4.75,8.75,8.75,4,4,FALSE,FALSE,4,FALSE,No es un problema,Típico
+68,Punta Arenas,18,10,Mal dormir,6,6.5,8.5,2,3.25,7.75,7.03571428571429,4.5,4.5,FALSE,FALSE,15,FALSE,No es un problema,Típico
+69,Punta Arenas,16,21,Mal dormir,5,3.5,12,8.5,2.75,9,5.96428571428571,6.25,6.25,FALSE,FALSE,25,FALSE,Es un problema,SAD
+70,Punta Arenas,16,6,Mal dormir,17,7.5,11,3.5,3.25,4.5,3.25,1.25,1.25,FALSE,FALSE,5,FALSE,No es un problema,Típico
+71,Punta Arenas,16,15,Mal dormir,8,4,10,6,4.5,8,5.85714285714286,3.5,3.5,FALSE,FALSE,6,FALSE,No es un problema,Típico
+72,Punta Arenas,16,6,Mal dormir,9,6,10,4,4,8,6.57142857142857,4,4,FALSE,FALSE,33,FALSE,No es un problema,Típico
+73,Punta Arenas,17,10,Mal dormir,8,6,,,3.5,,,,,FALSE,FALSE,19,FALSE,Es un problema,SAD
+74,Punta Arenas,17,9,Mal dormir,11,7.5,10,2.5,3.25,5,4.10714285714286,1.75,1.75,FALSE,FALSE,34,FALSE,Es un problema,SAD
+75,Punta Arenas,16,11,Mal dormir,18,8.5,9.5,1,2.25,6.25,5.89285714285714,4,4,FALSE,FALSE,21,FALSE,Es un problema,SAD
+76,Punta Arenas,17,2,Buen dormir,14,4.5,7.5,3,3.75,7.25,6.17857142857143,3.5,3.5,FALSE,FALSE,12,FALSE,No es un problema,Típico
+77,Punta Arenas,16,7,Mal dormir,19,6,8.5,2.5,0.5,6.25,5.35714285714286,5.75,5.75,FALSE,FALSE,8,FALSE,Es un problema,Típico
+78,Punta Arenas,16,5,Buen dormir,19,8.5,10.5,2,1.75,3.75,3.03571428571429,2,2,FALSE,FALSE,15,FALSE,Es un problema,Típico
+79,Punta Arenas,16,6,Mal dormir,14,10,10,0,1,1,1,0,0,FALSE,FALSE,10,FALSE,Es un problema,Típico
+80,Punta Arenas,16,9,Mal dormir,15,6,10,4,3,6,4.57142857142857,3,3,FALSE,FALSE,35,TRUE,Es un problema,SAD
+81,Punta Arenas,17,7,Mal dormir,16,5.5,8,2.5,3.25,7,6.10714285714286,3.75,3.75,FALSE,FALSE,7,FALSE,No es un problema,Típico
+82,Punta Arenas,17,10,Mal dormir,14,7,12,5,3.5,6,4.21428571428571,2.5,2.5,FALSE,FALSE,19,TRUE,Es un problema,SAD
+83,Punta Arenas,17,11,Mal dormir,14,6,10,4,3,5,3.57142857142857,2,2,FALSE,FALSE,32,FALSE,Es un problema,SAD
+84,Punta Arenas,16,3,Buen dormir,13,8.5,7,-1.5,2.25,5.5,5.5,3.25,3.25,FALSE,FALSE,16,FALSE,Es un problema,Típico
+85,Punta Arenas,16,12,Mal dormir,11,3.33333333333333,3.33333333333333,0,5.16666666666667,5.16666666666667,5.16666666666667,0,0,FALSE,FALSE,13,FALSE,Es un problema,Típico
+86,Punta Arenas,16,9,Mal dormir,7,5.66666666666667,9.75,4.08333333333333,2.83333333333333,7.375,5.91666666666667,4.54166666666667,4.54166666666667,FALSE,FALSE,14,FALSE,No es un problema,Típico
+87,Punta Arenas,16,9,Mal dormir,12,7,9,2,2.5,3.5,2.78571428571429,1,1,FALSE,FALSE,22,FALSE,Es un problema,SAD
+88,Punta Arenas,16,10,Mal dormir,4,5.5,5,-0.5,4.75,5,5,0.25,0.25,FALSE,FALSE,9,FALSE,Es un problema,Típico
+89,Punta Arenas,16,5,Buen dormir,12,9.5,11.5,2,1.75,3.75,3.03571428571429,2,2,FALSE,FALSE,7,FALSE,No es un problema,Típico
+90,Punta Arenas,17,11,Mal dormir,15,6.5,6,-0.5,3.25,3.5,3.5,0.25,0.25,FALSE,FALSE,11,FALSE,Es un problema,Típico
+91,Punta Arenas,16,12,Mal dormir,11,3.83333333333333,11,7.16666666666667,3.91666666666667,5.5,2.94047619047619,1.58333333333333,1.58333333333333,FALSE,FALSE,16,FALSE,Es un problema,Típico
+92,Punta Arenas,17,11,Mal dormir,15,6,6.5,0.5,3,5.25,5.07142857142857,2.25,2.25,FALSE,FALSE,12,FALSE,Es un problema,Típico
+93,Punta Arenas,17,8,Mal dormir,6,4,8,4,5,8,6.57142857142857,3,3,FALSE,FALSE,24,FALSE,No es un problema,Típico
+94,Punta Arenas,16,5,Buen dormir,12,7.5,11,3.5,2.25,6.5,5.25,4.25,4.25,FALSE,FALSE,1,FALSE,No es un problema,Típico
+95,Punta Arenas,15,5,Buen dormir,11,7.5,10.5,3,2.25,6.75,5.67857142857143,4.5,4.5,FALSE,FALSE,0,FALSE,Es un problema,Típico
+96,Punta Arenas,14,16,Mal dormir,16,8,,,2.5,,,,,FALSE,TRUE,17,FALSE,Es un problema,Típico
+97,Punta Arenas,15,7,Mal dormir,9,7.16666666666667,8.5,1.33333333333333,2.58333333333334,5.75,5.27380952380953,3.16666666666666,3.16666666666666,FALSE,FALSE,12,FALSE,No es un problema,Típico
+98,Punta Arenas,16,5,Buen dormir,14,6.5,7.5,1,3.25,7.25,6.89285714285714,4,4,FALSE,FALSE,6,TRUE,No es un problema,Típico
+99,Punta Arenas,14,11,Mal dormir,14,9.5,11,1.5,3.75,5.75,5.21428571428571,2,2,FALSE,FALSE,15,FALSE,Es un problema,Típico
+100,Punta Arenas,18,8,Mal dormir,10,7,9.5,2.5,2.5,4.75,3.85714285714286,2.25,2.25,FALSE,FALSE,23,FALSE,Es un problema,SAD
+101,Punta Arenas,14,10,Mal dormir,14,6,8.25,2.25,2.5,6.375,5.57142857142857,3.875,3.875,FALSE,FALSE,26,FALSE,Es un problema,SAD
+102,Punta Arenas,15,14,Mal dormir,10,6.5,10,3.5,2.75,8,6.75,5.25,5.25,FALSE,FALSE,19,FALSE,Es un problema,SAD
+103,Punta Arenas,15,8,Mal dormir,15,5,9.5,4.5,3,6.75,5.14285714285714,3.75,3.75,FALSE,FALSE,11,FALSE,Es un problema,Típico
+104,Punta Arenas,16,4,Buen dormir,14,7.5,10,2.5,2.75,5,4.10714285714286,2.25,2.25,FALSE,FALSE,24,TRUE,Es un problema,SAD
+105,Punta Arenas,16,5,Buen dormir,14,7.5,8,0.5,3.25,3,2.82142857142857,0.25,-0.25,FALSE,FALSE,25,FALSE,Es un problema,Típico
+106,Punta Arenas,16,10,Mal dormir,15,6.5,9,2.5,2.75,6,5.10714285714286,3.25,3.25,FALSE,FALSE,18,FALSE,Es un problema,Típico
+107,Punta Arenas,17,11,Mal dormir,12,5.5,8.5,3,3.25,6.75,5.67857142857143,3.5,3.5,FALSE,FALSE,34,FALSE,Es un problema,SAD
+108,Punta Arenas,17,7,Mal dormir,17,6,8.5,2.5,3,6.25,5.35714285714286,3.25,3.25,FALSE,FALSE,6,FALSE,No es un problema,Típico
+109,Punta Arenas,17,10,Mal dormir,14,5.5,9,3.5,3.75,5.5,4.25,1.75,1.75,FALSE,FALSE,23,TRUE,Es un problema,SAD
+110,Punta Arenas,17,7,Mal dormir,11,7,9,2,3,5.5,4.78571428571429,2.5,2.5,FALSE,FALSE,3,FALSE,No es un problema,Típico
+111,Punta Arenas,17,13,Mal dormir,16,5.5,10,4.5,2.25,5,3.39285714285714,2.75,2.75,FALSE,FALSE,13,FALSE,Es un problema,Típico
+112,Punta Arenas,17,15,Mal dormir,17,5.5,9,3.5,3.75,10.5,9.25,6.75,6.75,FALSE,FALSE,6,FALSE,Es un problema,Típico
+113,Punta Arenas,17,10,Mal dormir,15,7,12,5,2.5,6,4.21428571428571,3.5,3.5,FALSE,FALSE,12,FALSE,No es un problema,Típico
+114,Punta Arenas,17,6,Mal dormir,14,7.5,9.5,2,2.75,2.75,2.03571428571429,0,0,FALSE,FALSE,25,FALSE,No es un problema,Típico
+115,Punta Arenas,17,9,Mal dormir,14,7,9,2,2.5,6,5.28571428571429,3.5,3.5,FALSE,FALSE,18,FALSE,Es un problema,Típico
+116,Punta Arenas,17,6,Mal dormir,16,5.5,,,3.75,,,,,FALSE,TRUE,10,FALSE,Es un problema,Típico
+117,Punta Arenas,17,15,Mal dormir,14,6,6,0,4,4,4,0,0,FALSE,FALSE,22,FALSE,Es un problema,SAD
+118,Punta Arenas,14,10,Mal dormir,11,12,10,-2,5,7,7,2,2,FALSE,FALSE,14,TRUE,No es un problema,Típico
+119,Punta Arenas,14,15,Mal dormir,21,9,10,1,2.5,4,3.64285714285714,1.5,1.5,FALSE,FALSE,12,FALSE,No es un problema,Típico
+120,Punta Arenas,15,3,Buen dormir,16,7.5,9.5,2,2.25,4.25,3.53571428571429,2,2,FALSE,FALSE,15,FALSE,No es un problema,Típico
+121,Punta Arenas,14,10,Mal dormir,11,5,7.5,2.5,5.5,6.75,5.85714285714286,1.25,1.25,FALSE,FALSE,23,FALSE,Es un problema,SAD
+122,Punta Arenas,14,3,Buen dormir,14,7.5,8.5,1,2.75,3.75,3.39285714285714,1,1,FALSE,FALSE,20,FALSE,Es un problema,SAD
+123,Punta Arenas,14,5,Buen dormir,13,8,10.5,2.5,2.5,8.25,7.35714285714286,5.75,5.75,FALSE,FALSE,0,FALSE,No es un problema,Típico
+124,Punta Arenas,14,14,Mal dormir,17,6.5,8,1.5,2.75,5.5,4.96428571428571,2.75,2.75,FALSE,FALSE,20,FALSE,Es un problema,Típico
+125,Punta Arenas,14,5,Buen dormir,19,10,10,0,1,5,5,4,4,FALSE,FALSE,7,FALSE,No es un problema,Típico
+126,Punta Arenas,15,7,Mal dormir,18,10,7,-3,1,2.5,2.5,1.5,1.5,FALSE,FALSE,23,FALSE,Es un problema,SAD
+127,Punta Arenas,16,3,Buen dormir,5,8.5,10,1.5,2.75,7,6.46428571428571,4.25,4.25,FALSE,FALSE,22,FALSE,Es un problema,Típico
+128,Punta Arenas,15,3,Buen dormir,16,9,8.5,-0.5,2,3.75,3.75,1.75,1.75,FALSE,FALSE,22,FALSE,Es un problema,SAD
+129,Punta Arenas,15,7,Mal dormir,9,6.5,11,4.5,3.25,7,5.39285714285714,3.75,3.75,FALSE,FALSE,8,FALSE,No es un problema,Típico
+130,Santiago,,,Buen dormir,20,7,7.5,0.500000000000001,2.75,3.75,3.57142857142857,1,1,FALSE,FALSE,1,FALSE,No es un problema,Típico
+131,Santiago,,,Mal dormir,19,8,9,1,3,4,3.64285714285714,1,1,FALSE,FALSE,18,FALSE,Es un problema,Típico
+132,Santiago,,,Mal dormir,21,5.91666666666667,11,5.08333333333333,5.5,4.5,2.68452380952381,1,-1,FALSE,FALSE,20,FALSE,Es un problema,SAD
+133,Santiago,,,Mal dormir,18,6.83333333333334,12,5.16666666666667,7.66666666666667,4.5,2.65476190476191,3.16666666666667,-3.16666666666667,FALSE,FALSE,24,FALSE,No es un problema,Típico
+134,Santiago,,,Mal dormir,15,7,10,3,4,6,4.92857142857143,2,2,FALSE,FALSE,11,FALSE,Es un problema,Típico
+135,Santiago,,,Buen dormir,13,7.75,8.5,0.75,4.08333333333333,4.75,4.48214285714286,0.66666666666667,0.66666666666667,FALSE,FALSE,24,FALSE,Es un problema,Típico
+136,Santiago,,,Buen dormir,13,7,10,3,5.5,6,4.92857142857143,0.5,0.5,FALSE,FALSE,,FALSE,,
+137,Santiago,,,Mal dormir,13,6.25,10,3.75,5.25,5,3.66071428571428,0.25,-0.25,FALSE,FALSE,24,FALSE,Es un problema,SAD
+138,Santiago,,,Buen dormir,20,8.83333333333333,8.75,-0.0833333333333339,2.375,3.625,3.625,1.25,1.25,FALSE,FALSE,13,FALSE,No es un problema,Típico
+139,Santiago,,,Mal dormir,11,5.5,10.75,5.25,5.375,3.375,1.5,2,-2,FALSE,FALSE,37,FALSE,Es un problema,SAD
+140,Santiago,,,Mal dormir,20,7.83333333333334,12,4.16666666666666,5.83333333333333,6,4.51190476190476,0.166666666666668,0.166666666666668,FALSE,FALSE,14,FALSE,Es un problema,Típico
+141,Santiago,,,Buen dormir,15,7,9,2,4.5,5.5,4.78571428571429,1,1,FALSE,FALSE,13,FALSE,No es un problema,Típico
+142,Santiago,,,Buen dormir,16,8,7,-1,2.5,4.5,4.5,2,2,FALSE,FALSE,,FALSE,,
+143,Santiago,,,Mal dormir,14,5.73333333333333,10,4.26666666666667,7,6,4.47619047619048,0.999999999999998,-0.999999999999998,FALSE,FALSE,18,FALSE,No es un problema,Típico
+144,Santiago,,,Mal dormir,16,6.75,6,-0.75,1,3,3,2,2,FALSE,FALSE,14,FALSE,No es un problema,Típico
+145,Santiago,,,Mal dormir,17,8,11,3,4,5.5,4.42857142857143,1.5,1.5,FALSE,FALSE,15,FALSE,No es un problema,Típico
+146,Santiago,,,Buen dormir,20,9.5,13,3.5,5,5,3.75,0,0,FALSE,FALSE,20,FALSE,Es un problema,Típico
+147,Santiago,,,Buen dormir,16,7.5,9,1.5,4,4,3.46428571428571,0,0,FALSE,FALSE,13,FALSE,Es un problema,Típico
+148,Santiago,,,Mal dormir,10,7.5,7,-0.5,3.5,4.5,4.5,1,1,FALSE,FALSE,7,FALSE,No es un problema,Típico
+149,Santiago,,,Mal dormir,19,5.67,9.5,3.83,5,5,3.63214285714286,0,0,FALSE,FALSE,13,FALSE,Es un problema,Típico
+150,Santiago,,,Mal dormir,19,5.5,8,2.5,3.5,3,2.10714285714286,0.5,-0.5,FALSE,FALSE,6,FALSE,Es un problema,Típico
+151,Santiago,,,Mal dormir,12,5.75,9,3.25,5.5,6.5,5.33928571428571,1,1,FALSE,FALSE,8,FALSE,Es un problema,Típico
+152,Santiago,,,Mal dormir,9,6,9,3,5.5,7.5,6.42857142857143,2,2,FALSE,FALSE,15,FALSE,No es un problema,Típico
+153,Santiago,,,Mal dormir,22,8.5,9,0.500000000000002,2,2.5,2.32142857142857,0.499999999999998,0.499999999999998,FALSE,FALSE,21,FALSE,Es un problema,SAD
+154,Santiago,,,Buen dormir,20,8.5,11,2.5,3.5,4.5,3.60714285714286,1,1,FALSE,FALSE,,FALSE,,
+155,Santiago,,,Buen dormir,15,7.66666666666667,11,3.33333333333334,5.16666666666667,7.5,6.30952380952381,2.33333333333333,2.33333333333333,FALSE,FALSE,20,FALSE,Es un problema,Típico
+156,Santiago,,,Buen dormir,17,7,10.5,3.5,5.25,5.75,4.5,0.5,0.5,FALSE,FALSE,10,FALSE,No es un problema,Típico
+157,Santiago,,,Mal dormir,13,5,9.5,4.5,7.25,8.25,6.64285714285714,1,1,FALSE,FALSE,16,FALSE,Es un problema,Típico
+158,Santiago,,,Buen dormir,15,8.5,10,1.5,3.5,4.5,3.96428571428571,1,1,FALSE,FALSE,24,FALSE,Es un problema,SAD
+159,Santiago,,,Mal dormir,9,4.75,8,3.25,6.5,8,6.83928571428572,1.5,1.5,FALSE,FALSE,28,FALSE,Es un problema,SAD
+160,Santiago,,,,,7.5,7.5,-1.77635683940025e-15,3.25,3.75,3.75,0.500000000000002,0.500000000000002,FALSE,FALSE,25,FALSE,Es un problema,Típico
+161,Santiago,,,,,6.33333333333333,7.5,1.16666666666667,4.41666666666667,3.91666666666667,3.5,0.5,-0.5,FALSE,FALSE,13,FALSE,No es un problema,Típico
+162,Santiago,,,Buen dormir,17,7.33333333333334,9,1.66666666666667,4,5.5,4.90476190476191,1.5,1.5,FALSE,FALSE,16,FALSE,Es un problema,Típico
+163,Santiago,,,Buen dormir,17,8.33333333333334,10,1.66666666666667,3,5,4.40476190476191,2,2,FALSE,FALSE,12,FALSE,,Típico
+164,Santiago,,,Buen dormir,12,8.33333333333333,13,4.66666666666667,5.5,6.5,4.83333333333333,1,1,FALSE,FALSE,26,FALSE,Es un problema,Típico
+165,Santiago,,,Buen dormir,17,11.75,11.25,-0.5,4.125,5.625,5.625,1.5,1.5,FALSE,FALSE,11,FALSE,,Típico
+166,Santiago,,,Mal dormir,11,8.25,8,-0.25,3,4,4,1,1,FALSE,FALSE,34,FALSE,Es un problema,SAD
+167,Santiago,,,Buen dormir,14,,,,,,,,,FALSE,FALSE,21,FALSE,Es un problema,SAD
+168,Santiago,,,Mal dormir,12,7.75,9,1.25,4,4.5,4.05357142857143,0.5,0.5,FALSE,FALSE,10,FALSE,No es un problema,Típico
+169,Santiago,,,Mal dormir,14,7.83333333333333,9.58333333333333,1.75,3.79166666666667,6.70833333333333,6.08333333333333,2.91666666666666,2.91666666666666,FALSE,FALSE,27,FALSE,Es un problema,SAD
+170,Santiago,,,Buen dormir,20,6.5,9.5,3,4.75,5.75,4.67857142857143,1,1,FALSE,FALSE,13,FALSE,No es un problema,Típico
+171,Santiago,,,Buen dormir,16,7,9,2,4.5,4.5,3.78571428571429,0,0,FALSE,FALSE,14,FALSE,No es un problema,Típico
+172,Santiago,,,Mal dormir,14,5.75,10,4.25,6,5,3.48214285714286,1,-1,FALSE,FALSE,,FALSE,,
+173,Santiago,,,Mal dormir,12,7,7,1.77635683940025e-15,2.5,5.5,5.5,3,3,FALSE,FALSE,,FALSE,,
+174,Santiago,,,Buen dormir,16,7,10.1666666666667,3.16666666666667,5.08333333333333,6.91666666666667,5.78571428571429,1.83333333333333,1.83333333333333,FALSE,FALSE,,FALSE,,
+175,Santiago,,,Mal dormir,19,6.66666666666667,11,4.33333333333333,5.16666666666667,4.5,2.95238095238095,0.666666666666666,-0.666666666666666,FALSE,FALSE,3,FALSE,Es un problema,Típico
+176,Santiago,,,Buen dormir,17,7,7,0,3.5,3.5,3.5,0,0,FALSE,FALSE,,FALSE,,
+177,Santiago,,,Mal dormir,11,,,,,,,,,FALSE,FALSE,13,FALSE,Es un problema,Típico
+178,Santiago,,,,,6,8,2,5,5,4.28571428571429,0,0,FALSE,FALSE,10,FALSE,No es un problema,Típico
+179,Santiago,,,,,3,4,1,5,5,4.64285714285714,0,0,FALSE,FALSE,18,FALSE,No es un problema,Típico
+180,Santiago,,,Buen dormir,16,7.5,8,0.5,4,5,4.82142857142857,1,1,FALSE,FALSE,4,FALSE,No es un problema,Típico
+181,Santiago,,,,,3.33333333333333,10,6.66666666666667,8.5,8,5.61904761904762,0.5,-0.5,FALSE,FALSE,,FALSE,,
+182,Santiago,,,Mal dormir,18,11,11,0,3.5,6,6,2.5,2.5,FALSE,FALSE,1,FALSE,No es un problema,Típico
+183,Santiago,,,Mal dormir,10,4.5,,,1.5,,,,,FALSE,TRUE,33,FALSE,Es un problema,SAD
+184,Santiago,,,,,7.5,12,4.5,5.5,5.5,3.89285714285714,0,0,FALSE,FALSE,10,FALSE,Es un problema,Típico
+185,Santiago,,,Mal dormir,11,7,9.5,2.5,4.5,5.75,4.85714285714286,1.25,1.25,FALSE,FALSE,27,FALSE,Es un problema,Típico
+186,Santiago,,,Buen dormir,13,8,9,1,4.5,5.5,5.14285714285714,1,1,FALSE,FALSE,,FALSE,,
+187,Santiago,,,Mal dormir,13,7,9,2,4.5,7.5,6.78571428571429,3,3,FALSE,FALSE,13,FALSE,No es un problema,Típico
+188,Santiago,,,Buen dormir,14,8.41666666666667,9.16666666666667,0.75,2.91666666666667,4.41666666666667,4.14880952380952,1.5,1.5,FALSE,FALSE,12,FALSE,No es un problema,Típico
+189,Santiago,,,Mal dormir,14,6,10,4,5,5.5,4.07142857142857,0.5,0.5,FALSE,FALSE,27,FALSE,Es un problema,Típico
+190,Santiago,,,Mal dormir,12,7.5,8,0.5,3.5,4.5,4.32142857142857,1,1,FALSE,FALSE,25,FALSE,Es un problema,SAD
+191,Santiago,,,Mal dormir,17,6.5,13,6.5,6.75,5,2.67857142857143,1.75,-1.75,FALSE,FALSE,27,FALSE,Es un problema,SAD
+192,Santiago,,,Mal dormir,14,,10,,,6,,,,TRUE,FALSE,29,FALSE,Es un problema,SAD
+193,Santiago,,,Mal dormir,21,8,9,1,3.5,4.5,4.14285714285714,1,1,FALSE,FALSE,14,FALSE,No es un problema,Típico
+194,Santiago,,,Buen dormir,13,5,7,2,3.5,4.5,3.78571428571429,1,1,FALSE,FALSE,29,FALSE,No es un problema,Típico
+195,Santiago,,,Mal dormir,17,6,4.83,-1.17,1.915,2.415,2.415,0.499999999999999,0.499999999999999,FALSE,FALSE,25,FALSE,Es un problema,Típico
+196,Santiago,,,,,7,7,0,3.25,4,4,0.75,0.75,FALSE,FALSE,16,FALSE,Es un problema,Típico
+197,Santiago,,,Mal dormir,14,6.67,13.5,6.83,6.75,6.25,3.81071428571429,0.5,-0.5,FALSE,FALSE,9,FALSE,Es un problema,Típico
+198,Santiago,,,Mal dormir,10,7,8,1,4.25,5.5,5.14285714285714,1.25,1.25,FALSE,FALSE,29,FALSE,Es un problema,SAD
+199,Santiago,,,Buen dormir,17,8.42,10.5,2.08,4.625,5.75,5.00714285714286,1.125,1.125,FALSE,FALSE,22,FALSE,No es un problema,Típico
+200,Santiago,,,Mal dormir,11,7.5,7,-0.5,3.5,4.5,4.5,1,1,FALSE,FALSE,,FALSE,,
+201,Santiago,,,Mal dormir,14,7,13,6,6,6.5,4.35714285714286,0.5,0.5,FALSE,FALSE,22,FALSE,Es un problema,Típico
+202,Santiago,,,Mal dormir,14,6,8,2,4.5,5.5,4.78571428571429,1,1,FALSE,FALSE,12,FALSE,No es un problema,Típico
+203,Santiago,,,Mal dormir,10,7,9,2,4.75,6.5,5.78571428571429,1.75,1.75,FALSE,FALSE,0,FALSE,No es un problema,Típico
+204,Santiago,,,Mal dormir,16,7,13,6,6.5,6.5,4.35714285714286,0,0,FALSE,FALSE,26,FALSE,No es un problema,Típico
+205,Santiago,,,Buen dormir,9,6.25,9.5,3.25,5.25,6.5,5.33928571428571,1.25,1.25,FALSE,FALSE,1,FALSE,No es un problema,Típico
+206,Santiago,,,,,7.67,11,3.33,5,5.25,4.06071428571429,0.25,0.25,FALSE,FALSE,7,FALSE,Es un problema,Típico
+207,Santiago,,,Mal dormir,13,7.5,10,2.5,4.5,5.5,4.60714285714286,1,1,FALSE,FALSE,7,FALSE,No es un problema,Típico
+208,Santiago,,,Mal dormir,13,7.17,10.5,3.33,5.165,6,4.81071428571429,0.835000000000001,0.835000000000001,FALSE,FALSE,17,FALSE,Es un problema,Típico
+209,Santiago,,,Mal dormir,18,8,8,0,4,4.5,4.5,0.5,0.5,FALSE,FALSE,,FALSE,,
+210,Santiago,,,,,8,9,1,3.5,5.5,5.14285714285714,2,2,FALSE,FALSE,,FALSE,,
+211,Santiago,,,Buen dormir,18,8.5,13,4.5,5.75,6,4.39285714285714,0.25,0.25,FALSE,FALSE,17,FALSE,No es un problema,Típico
+212,Santiago,,,Buen dormir,14,,,,,,,,,TRUE,TRUE,19,FALSE,Es un problema,Típico
+213,Santiago,,,Buen dormir,13,8.17,10,1.83,4.5,5.75,5.09642857142857,1.25,1.25,FALSE,FALSE,3,FALSE,No es un problema,Típico
+214,Santiago,,,Buen dormir,12,8,7,-1,3.25,3.5,3.5,0.25,0.25,FALSE,FALSE,13,FALSE,Es un problema,Típico
+215,Santiago,,,Mal dormir,15,7,7.5,0.5,3.25,4,3.82142857142857,0.75,0.75,FALSE,FALSE,17,FALSE,Es un problema,Típico
+216,Santiago,,,Mal dormir,12,4.92,9,4.08,4.375,5.75,4.29285714285714,1.375,1.375,FALSE,FALSE,17,FALSE,Es un problema,Típico
+217,Santiago,,,Mal dormir,12,7.17,9,1.83,4,5,4.34642857142857,1,1,FALSE,FALSE,18,FALSE,No es un problema,Típico
+218,Santiago,,,Mal dormir,11,7.44,10.74,3.3,5.235,5.835,4.65642857142857,0.6,0.6,FALSE,FALSE,24,FALSE,Es un problema,SAD
