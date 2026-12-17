@@ -1,130 +1,130 @@
-id,edad,psqi_global,psqi_cat,ho_score,munich_horas_semana,munich_horas_finde,munich_horas_diff,munich_msw,munich_msf,munich_msfsc,munich_sjl,munich_sjl_rel,mctq_excl_semana,mctq_excl_finde,spaq_gss,spaq_gss_prorrateado,spaq_problema_cat,spaq_sad_cat
-1,14,6,Mal dormir,15,8,9,1,2,6.5,6.14285714285714,4.5,4.5,FALSE,FALSE,3,FALSE,No es un problema,Típico
-2,15,2,Buen dormir,14,9.5,12.5,3,2.75,5.75,4.67857142857143,3,3,FALSE,FALSE,10,FALSE,Es un problema,Típico
-3,15,4,Buen dormir,18,8,11,3,2,6,4.92857142857143,4,4,FALSE,FALSE,15,TRUE,No es un problema,Típico
-4,16,12,Mal dormir,9,4.5,11,6.5,4.25,6,3.67857142857143,1.75,1.75,FALSE,FALSE,30,FALSE,Es un problema,SAD
-5,,12,Mal dormir,21,7.5,,,1.25,,,,,FALSE,TRUE,23,FALSE,No es un problema,Típico
-6,16,13,Mal dormir,9,4.5,12,7.5,3.25,7,4.32142857142857,3.75,3.75,FALSE,FALSE,15,FALSE,No es un problema,Típico
-7,17,3,Buen dormir,20,6.5,8.5,2,3.25,4.25,3.53571428571429,1,1,FALSE,FALSE,10,TRUE,Es un problema,Típico
-8,15,16,Mal dormir,15,6,8.5,2.5,3.5,4.75,3.85714285714286,1.25,1.25,FALSE,FALSE,23,FALSE,No es un problema,Típico
-9,14,3,Buen dormir,14,9,8,-1,2,4,4,2,2,FALSE,FALSE,2,FALSE,No es un problema,Típico
-10,14,8,Mal dormir,5,6.5,14.5,8,3.25,8.25,5.39285714285714,5,5,FALSE,FALSE,21,FALSE,No es un problema,Típico
-11,16,6,Mal dormir,10,6,6.5,0.5,3.5,6.75,6.57142857142857,3.25,3.25,FALSE,FALSE,5,FALSE,No es un problema,Típico
-12,16,7,Mal dormir,10,7,10.5,3.5,3,7.75,6.5,4.75,4.75,FALSE,FALSE,14,FALSE,Es un problema,Típico
-13,15,7,Mal dormir,11,6,11,5,3,7.5,5.71428571428571,4.5,4.5,FALSE,FALSE,16,FALSE,No es un problema,Típico
-14,16,10,Mal dormir,11,7.5,11,3.5,2.75,7.5,6.25,4.75,4.75,FALSE,FALSE,11,TRUE,Es un problema,Típico
-15,15,6,Mal dormir,13,6.5,9.75,3.25,3.25,5.625,4.46428571428571,2.375,2.375,FALSE,FALSE,23,FALSE,Es un problema,SAD
-16,16,2,Buen dormir,24,7,8,1,2.5,4,3.64285714285714,1.5,1.5,FALSE,FALSE,20,FALSE,No es un problema,Típico
-17,15,6,Mal dormir,7,5.5,10,4.5,2.75,10,8.39285714285714,7.25,7.25,FALSE,FALSE,21,FALSE,No es un problema,Típico
-18,15,10,Mal dormir,9,5.5,8,2.5,3.75,5.5,4.60714285714286,1.75,1.75,FALSE,FALSE,24,TRUE,Es un problema,SAD
-19,15,5,Buen dormir,16,6.5,9,2.5,2.75,5.5,4.60714285714286,2.75,2.75,FALSE,FALSE,11,FALSE,No es un problema,Típico
-20,15,6,Mal dormir,14,6,12,6,3,5.5,3.35714285714286,2.5,2.5,FALSE,FALSE,26,FALSE,Es un problema,SAD
-21,16,14,Mal dormir,10,7,8.5,1.5,3.5,7.25,6.71428571428571,3.75,3.75,FALSE,FALSE,30,TRUE,Es un problema,SAD
-22,15,7,Mal dormir,14,8.5,11.5,3,1.75,5.75,4.67857142857143,4,4,FALSE,FALSE,20,FALSE,Es un problema,SAD
-23,15,7,Mal dormir,9,6.5,8,1.5,3.75,8,7.46428571428571,4.25,4.25,FALSE,FALSE,30,FALSE,No es un problema,Típico
-24,,12,Mal dormir,16,6,,,1.5,,,,,FALSE,TRUE,26,TRUE,Es un problema,SAD
-25,16,8,Mal dormir,13,7,11.5,4.5,3.5,6.75,5.14285714285714,3.25,3.25,FALSE,FALSE,18,TRUE,Es un problema,Típico
-26,16,10,Mal dormir,12,7,12,5,2.5,5,3.21428571428571,2.5,2.5,FALSE,FALSE,13,FALSE,No es un problema,Típico
-27,16,7,Mal dormir,16,8,12.8333333333333,4.83333333333333,1,3.91666666666667,2.1904761904762,2.91666666666667,2.91666666666667,FALSE,FALSE,4,FALSE,No es un problema,Típico
-28,16,5,Buen dormir,16,7,6.5,-0.5,3,7.75,7.75,4.75,4.75,FALSE,FALSE,11,FALSE,No es un problema,Típico
-29,17,6,Mal dormir,23,5.5,5.5,0,2.25,2.25,2.25,0,0,FALSE,FALSE,20,FALSE,No es un problema,Típico
-30,16,11,Mal dormir,13,6.5,9.5,3,3.25,7.75,6.67857142857143,4.5,4.5,FALSE,FALSE,20,FALSE,Es un problema,SAD
-31,16,16,Mal dormir,13,6.5,15,8.5,2.75,5.5,2.46428571428571,2.75,2.75,FALSE,FALSE,12,FALSE,No es un problema,Típico
-32,16,10,Mal dormir,14,5.5,10.5,5,3.25,4.25,2.46428571428571,1,1,FALSE,FALSE,10,FALSE,No es un problema,Típico
-33,17,6,Mal dormir,16,6.5,8,1.5,2.75,7.5,6.96428571428571,4.75,4.75,FALSE,FALSE,9,FALSE,Es un problema,Típico
-34,18,12,Mal dormir,7,6,6,0,3,3.5,3.5,0.5,0.5,FALSE,FALSE,17,FALSE,Es un problema,Típico
-35,17,11,Mal dormir,16,5,9,4,3,7,5.57142857142857,4,4,FALSE,FALSE,10,FALSE,No es un problema,Típico
-36,17,13,Mal dormir,18,6.75,10.5,3.75,2.875,5.25,3.91071428571429,2.375,2.375,FALSE,FALSE,25,FALSE,Es un problema,SAD
-37,17,11,Mal dormir,13,8.5,11.5,3,1.75,6.25,5.17857142857143,4.5,4.5,FALSE,FALSE,4,FALSE,No es un problema,Típico
-38,18,4,Buen dormir,11,8,10.5,2.5,2,6.75,5.85714285714286,4.75,4.75,FALSE,FALSE,13,FALSE,No es un problema,Típico
-39,17,13,Mal dormir,14,5.75,9.25,3.5,2.875,4.375,3.125,1.5,1.5,FALSE,FALSE,17,FALSE,Es un problema,Típico
-40,17,5,Buen dormir,17,9,9,0,2.5,2.5,2.5,0,0,FALSE,FALSE,22,FALSE,No es un problema,Típico
-41,17,7,Mal dormir,7,7,12,5,3.5,8,6.21428571428571,4.5,4.5,FALSE,FALSE,7,FALSE,Es un problema,Típico
-42,17,8,Mal dormir,15,5.41666666666667,8,2.58333333333333,3.20833333333333,6.5,5.57738095238095,3.29166666666667,3.29166666666667,FALSE,FALSE,25,FALSE,No es un problema,Típico
-43,17,5,Buen dormir,21,6.5,9,2.5,2.75,3.5,2.60714285714286,0.75,0.75,FALSE,FALSE,5,FALSE,No es un problema,Típico
-44,17,8,Mal dormir,11,6.5,6.5,0,2.75,5.75,5.75,3,3,FALSE,FALSE,29,FALSE,Es un problema,SAD
-45,16,12,Mal dormir,17,7,10,3,2.5,1,-0.0714285714285716,1.5,-1.5,FALSE,FALSE,22,FALSE,Es un problema,Típico
-46,16,11,Mal dormir,15,8,8.5,0.5,2,6.25,6.07142857142857,4.25,4.25,FALSE,FALSE,29,FALSE,Es un problema,Típico
-47,15,7,Mal dormir,10,6.5,9.5,3,3.25,6.25,5.17857142857143,3,3,FALSE,FALSE,32,FALSE,No es un problema,Típico
-48,16,15,Mal dormir,15,5.5,7.5,2,3.75,6.25,5.53571428571429,2.5,2.5,FALSE,FALSE,30,FALSE,Es un problema,SAD
-49,17,6,Mal dormir,16,8,9,1,2,4.5,4.14285714285714,2.5,2.5,FALSE,FALSE,0,FALSE,No es un problema,Típico
-50,15,10,Mal dormir,14,5.5,10,4.5,4.25,8,6.39285714285714,3.75,3.75,FALSE,FALSE,7,FALSE,Es un problema,Típico
-51,16,5,Buen dormir,12,9,,,1.5,,,,,FALSE,TRUE,9,FALSE,Es un problema,Típico
-52,17,7,Mal dormir,19,8.5,10,1.5,1.75,2.5,1.96428571428571,0.75,0.75,FALSE,FALSE,24,FALSE,Es un problema,SAD
-53,17,9,Mal dormir,16,14,9,-5,5,7.5,7.5,2.5,2.5,FALSE,FALSE,31,FALSE,Es un problema,SAD
-54,17,3,Buen dormir,18,8.5,10.5,2,2.25,5.25,4.53571428571429,3,3,FALSE,FALSE,2,FALSE,No es un problema,Típico
-55,17,14,Mal dormir,11,7,10.5,3.5,3,5.25,4,2.25,2.25,FALSE,FALSE,8,FALSE,Es un problema,Típico
-56,17,9,Mal dormir,16,7,10.5,3.5,3,6.25,5,3.25,3.25,FALSE,FALSE,16,FALSE,Es un problema,Típico
-57,17,5,Buen dormir,13,6.5,10,3.5,3.75,6,4.75,2.25,2.25,FALSE,FALSE,10,FALSE,No es un problema,Típico
-58,17,8,Mal dormir,14,6,12,6,3.5,9,6.85714285714286,5.5,5.5,FALSE,FALSE,14,FALSE,No es un problema,Típico
-59,17,10,Mal dormir,13,7.5,9.5,2,2.75,6.75,6.03571428571429,4,4,FALSE,FALSE,34,FALSE,Es un problema,Típico
-60,17,10,Mal dormir,11,6,7,1,3.5,6,5.64285714285714,2.5,2.5,FALSE,FALSE,6,FALSE,No es un problema,Típico
-61,18,12,Mal dormir,21,8.5,11.5,3,1.75,3.25,2.17857142857143,1.5,1.5,FALSE,FALSE,17,FALSE,Es un problema,Típico
-62,17,10,Mal dormir,16,4.83333333333333,8,3.16666666666667,4.08333333333333,7,5.86904761904762,2.91666666666667,2.91666666666667,FALSE,FALSE,14,FALSE,Es un problema,Típico
-63,17,3,Buen dormir,17,7.5,11.5,4,2.75,4.75,3.32142857142857,2,2,FALSE,FALSE,7,FALSE,No es un problema,Típico
-64,17,8,Mal dormir,18,6.5,9,2.5,3.25,5.5,4.60714285714286,2.25,2.25,FALSE,FALSE,7,FALSE,Es un problema,Típico
-65,18,12,Mal dormir,14,8,10,2,3,4.5,3.78571428571429,1.5,1.5,FALSE,FALSE,13,FALSE,No es un problema,Típico
-66,17,8,Mal dormir,17,8,8.5,0.5,3,6.25,6.07142857142857,3.25,3.25,FALSE,FALSE,20,FALSE,No es un problema,Típico
-67,,16,Mal dormir,8,5.5,4.5,-1,4.75,8.75,8.75,4,4,FALSE,FALSE,4,FALSE,No es un problema,Típico
-68,18,10,Mal dormir,6,6.5,8.5,2,3.25,7.75,7.03571428571429,4.5,4.5,FALSE,FALSE,15,FALSE,No es un problema,Típico
-69,16,21,Mal dormir,5,3.5,12,8.5,2.75,9,5.96428571428571,6.25,6.25,FALSE,FALSE,25,FALSE,Es un problema,SAD
-70,16,6,Mal dormir,17,7.5,11,3.5,3.25,4.5,3.25,1.25,1.25,FALSE,FALSE,5,FALSE,No es un problema,Típico
-71,16,15,Mal dormir,8,4,10,6,4.5,8,5.85714285714286,3.5,3.5,FALSE,FALSE,6,FALSE,No es un problema,Típico
-72,16,6,Mal dormir,9,6,10,4,4,8,6.57142857142857,4,4,FALSE,FALSE,33,FALSE,No es un problema,Típico
-73,17,10,Mal dormir,8,6,,,3.5,,,,,FALSE,FALSE,19,FALSE,Es un problema,SAD
-74,17,9,Mal dormir,11,7.5,10,2.5,3.25,5,4.10714285714286,1.75,1.75,FALSE,FALSE,34,FALSE,Es un problema,SAD
-75,16,11,Mal dormir,18,8.5,9.5,1,2.25,6.25,5.89285714285714,4,4,FALSE,FALSE,21,FALSE,Es un problema,SAD
-76,17,2,Buen dormir,14,4.5,7.5,3,3.75,7.25,6.17857142857143,3.5,3.5,FALSE,FALSE,12,FALSE,No es un problema,Típico
-77,16,7,Mal dormir,19,6,8.5,2.5,0.5,6.25,5.35714285714286,5.75,5.75,FALSE,FALSE,8,FALSE,Es un problema,Típico
-78,16,5,Buen dormir,19,8.5,10.5,2,1.75,3.75,3.03571428571429,2,2,FALSE,FALSE,15,FALSE,Es un problema,Típico
-79,16,6,Mal dormir,14,10,10,0,1,1,1,0,0,FALSE,FALSE,10,FALSE,Es un problema,Típico
-80,16,9,Mal dormir,15,6,10,4,3,6,4.57142857142857,3,3,FALSE,FALSE,35,TRUE,Es un problema,SAD
-81,17,7,Mal dormir,16,5.5,8,2.5,3.25,7,6.10714285714286,3.75,3.75,FALSE,FALSE,7,FALSE,No es un problema,Típico
-82,17,10,Mal dormir,14,7,12,5,3.5,6,4.21428571428571,2.5,2.5,FALSE,FALSE,19,TRUE,Es un problema,SAD
-83,17,11,Mal dormir,14,6,10,4,3,5,3.57142857142857,2,2,FALSE,FALSE,32,FALSE,Es un problema,SAD
-84,16,3,Buen dormir,13,8.5,7,-1.5,2.25,5.5,5.5,3.25,3.25,FALSE,FALSE,16,FALSE,Es un problema,Típico
-85,16,12,Mal dormir,11,3.33333333333333,3.33333333333333,0,5.16666666666667,5.16666666666667,5.16666666666667,0,0,FALSE,FALSE,13,FALSE,Es un problema,Típico
-86,16,9,Mal dormir,7,5.66666666666667,9.75,4.08333333333333,2.83333333333333,7.375,5.91666666666667,4.54166666666667,4.54166666666667,FALSE,FALSE,14,FALSE,No es un problema,Típico
-87,16,9,Mal dormir,12,7,9,2,2.5,3.5,2.78571428571429,1,1,FALSE,FALSE,22,FALSE,Es un problema,SAD
-88,16,10,Mal dormir,4,5.5,5,-0.5,4.75,5,5,0.25,0.25,FALSE,FALSE,9,FALSE,Es un problema,Típico
-89,16,5,Buen dormir,12,9.5,11.5,2,1.75,3.75,3.03571428571429,2,2,FALSE,FALSE,7,FALSE,No es un problema,Típico
-90,17,11,Mal dormir,15,6.5,6,-0.5,3.25,3.5,3.5,0.25,0.25,FALSE,FALSE,11,FALSE,Es un problema,Típico
-91,16,12,Mal dormir,11,3.83333333333333,11,7.16666666666667,3.91666666666667,5.5,2.94047619047619,1.58333333333333,1.58333333333333,FALSE,FALSE,16,FALSE,Es un problema,Típico
-92,17,11,Mal dormir,15,6,6.5,0.5,3,5.25,5.07142857142857,2.25,2.25,FALSE,FALSE,12,FALSE,Es un problema,Típico
-93,17,8,Mal dormir,6,4,8,4,5,8,6.57142857142857,3,3,FALSE,FALSE,24,FALSE,No es un problema,Típico
-94,16,5,Buen dormir,12,7.5,11,3.5,2.25,6.5,5.25,4.25,4.25,FALSE,FALSE,1,FALSE,No es un problema,Típico
-95,15,5,Buen dormir,11,7.5,10.5,3,2.25,6.75,5.67857142857143,4.5,4.5,FALSE,FALSE,0,FALSE,Es un problema,Típico
-96,14,16,Mal dormir,16,8,,,2.5,,,,,FALSE,TRUE,17,FALSE,Es un problema,Típico
-97,15,7,Mal dormir,9,7.16666666666667,8.5,1.33333333333333,2.58333333333334,5.75,5.27380952380953,3.16666666666666,3.16666666666666,FALSE,FALSE,12,FALSE,No es un problema,Típico
-98,16,5,Buen dormir,14,6.5,7.5,1,3.25,7.25,6.89285714285714,4,4,FALSE,FALSE,6,TRUE,No es un problema,Típico
-99,14,11,Mal dormir,14,9.5,11,1.5,3.75,5.75,5.21428571428571,2,2,FALSE,FALSE,15,FALSE,Es un problema,Típico
-100,18,8,Mal dormir,10,7,9.5,2.5,2.5,4.75,3.85714285714286,2.25,2.25,FALSE,FALSE,23,FALSE,Es un problema,SAD
-101,14,10,Mal dormir,14,6,8.25,2.25,2.5,6.375,5.57142857142857,3.875,3.875,FALSE,FALSE,26,FALSE,Es un problema,SAD
-102,15,14,Mal dormir,10,6.5,10,3.5,2.75,8,6.75,5.25,5.25,FALSE,FALSE,19,FALSE,Es un problema,SAD
-103,15,8,Mal dormir,15,5,9.5,4.5,3,6.75,5.14285714285714,3.75,3.75,FALSE,FALSE,11,FALSE,Es un problema,Típico
-104,16,4,Buen dormir,14,7.5,10,2.5,2.75,5,4.10714285714286,2.25,2.25,FALSE,FALSE,24,TRUE,Es un problema,SAD
-105,16,5,Buen dormir,14,7.5,8,0.5,3.25,3,2.82142857142857,0.25,-0.25,FALSE,FALSE,25,FALSE,Es un problema,Típico
-106,16,10,Mal dormir,15,6.5,9,2.5,2.75,6,5.10714285714286,3.25,3.25,FALSE,FALSE,18,FALSE,Es un problema,Típico
-107,17,11,Mal dormir,12,5.5,8.5,3,3.25,6.75,5.67857142857143,3.5,3.5,FALSE,FALSE,34,FALSE,Es un problema,SAD
-108,17,7,Mal dormir,17,6,8.5,2.5,3,6.25,5.35714285714286,3.25,3.25,FALSE,FALSE,6,FALSE,No es un problema,Típico
-109,17,10,Mal dormir,14,5.5,9,3.5,3.75,5.5,4.25,1.75,1.75,FALSE,FALSE,23,TRUE,Es un problema,SAD
-110,17,7,Mal dormir,11,7,9,2,3,5.5,4.78571428571429,2.5,2.5,FALSE,FALSE,3,FALSE,No es un problema,Típico
-111,17,13,Mal dormir,16,5.5,10,4.5,2.25,5,3.39285714285714,2.75,2.75,FALSE,FALSE,13,FALSE,Es un problema,Típico
-112,17,15,Mal dormir,17,5.5,9,3.5,3.75,10.5,9.25,6.75,6.75,FALSE,FALSE,6,FALSE,Es un problema,Típico
-113,17,10,Mal dormir,15,7,12,5,2.5,6,4.21428571428571,3.5,3.5,FALSE,FALSE,12,FALSE,No es un problema,Típico
-114,17,6,Mal dormir,14,7.5,9.5,2,2.75,2.75,2.03571428571429,0,0,FALSE,FALSE,25,FALSE,No es un problema,Típico
-115,17,9,Mal dormir,14,7,9,2,2.5,6,5.28571428571429,3.5,3.5,FALSE,FALSE,18,FALSE,Es un problema,Típico
-116,17,6,Mal dormir,16,5.5,,,3.75,,,,,FALSE,TRUE,10,FALSE,Es un problema,Típico
-117,17,15,Mal dormir,14,6,6,0,4,4,4,0,0,FALSE,FALSE,22,FALSE,Es un problema,SAD
-118,14,10,Mal dormir,11,12,10,-2,5,7,7,2,2,FALSE,FALSE,14,TRUE,No es un problema,Típico
-119,14,15,Mal dormir,21,9,10,1,2.5,4,3.64285714285714,1.5,1.5,FALSE,FALSE,12,FALSE,No es un problema,Típico
-120,15,3,Buen dormir,16,7.5,9.5,2,2.25,4.25,3.53571428571429,2,2,FALSE,FALSE,15,FALSE,No es un problema,Típico
-121,14,10,Mal dormir,11,5,7.5,2.5,5.5,6.75,5.85714285714286,1.25,1.25,FALSE,FALSE,23,FALSE,Es un problema,SAD
-122,14,3,Buen dormir,14,7.5,8.5,1,2.75,3.75,3.39285714285714,1,1,FALSE,FALSE,20,FALSE,Es un problema,SAD
-123,14,5,Buen dormir,13,8,10.5,2.5,2.5,8.25,7.35714285714286,5.75,5.75,FALSE,FALSE,0,FALSE,No es un problema,Típico
-124,14,14,Mal dormir,17,6.5,8,1.5,2.75,5.5,4.96428571428571,2.75,2.75,FALSE,FALSE,20,FALSE,Es un problema,Típico
-125,14,5,Buen dormir,19,10,10,0,1,5,5,4,4,FALSE,FALSE,7,FALSE,No es un problema,Típico
-126,15,7,Mal dormir,18,10,7,-3,1,2.5,2.5,1.5,1.5,FALSE,FALSE,23,FALSE,Es un problema,SAD
-127,16,3,Buen dormir,5,8.5,10,1.5,2.75,7,6.46428571428571,4.25,4.25,FALSE,FALSE,22,FALSE,Es un problema,Típico
-128,15,3,Buen dormir,16,9,8.5,-0.5,2,3.75,3.75,1.75,1.75,FALSE,FALSE,22,FALSE,Es un problema,SAD
-129,15,7,Mal dormir,9,6.5,11,4.5,3.25,7,5.39285714285714,3.75,3.75,FALSE,FALSE,8,FALSE,No es un problema,Típico
+id,fecha,edad,comparte_dormitorio,actividad_fisica,pantallas,medicamento,diagnostico_sueno,psqi_global,psqi_cat,psqi_c1_calidad,psqi_c2_latencia,psqi_c3_duracion,psqi_c4_eficiencia,psqi_c5_alteraciones,psqi_c6_medicamentos,psqi_c7_disfuncion,ho_score,ho_cat,munich_dias_clases,munich_dormir_semana,munich_despertar_semana,munich_dormir_finde,munich_despertar_finde,munich_horas_semana,munich_horas_finde,munich_horas_diff,munich_msw,munich_msf,munich_msfsc,munich_sjl,munich_sjl_rel,mctq_excl_semana,mctq_excl_finde,spaq_gss,spaq_gss_prorrateado,spaq_problema_cat,spaq_sad_cat
+1,2024-06-06,14,Sí,No,Justo antes de dormir,No,No,6,Mal dormir,1,1,0,0,1,2,1,15,Intermedio,5,-2,6,2,11,8,9,1,2,6.5,6.14285714285714,4.5,4.5,FALSE,FALSE,3,FALSE,No es un problema,Típico
+2,2024-05-09,15,Sí,No,,No,No,2,Buen dormir,0,1,0,0,1,0,0,14,Intermedio,5,-2,7.5,-0.5,12,9.5,12.5,3,2.75,5.75,4.67857142857143,3,3,FALSE,FALSE,10,FALSE,Es un problema,Típico
+3,2024-05-10,15,No,No,Justo antes de dormir,Sí,No,4,Buen dormir,1,1,1,0,1,0,0,18,Moderadamente matutino,5,-2,6,0.5,11.5,8,11,3,2,6,4.92857142857143,4,4,FALSE,FALSE,15,TRUE,No es un problema,Típico
+4,2024-05-10,16,No,Sí,Justo antes de dormir,No,Sí,12,Mal dormir,2,2,3,0,2,0,3,9,Moderadamente vespertino,5,2,6.5,0.5,11.5,4.5,11,6.5,4.25,6,3.67857142857143,1.75,1.75,FALSE,FALSE,30,FALSE,Es un problema,SAD
+5,2024-05-09,,No,No,No usa o deja 5 min antes o más,No,,12,Mal dormir,1,0,2,3,1,3,2,21,Moderadamente matutino,5,-2.5,5,,,7.5,,,1.25,,,,,FALSE,TRUE,23,FALSE,No es un problema,Típico
+6,2024-05-10,16,No,Sí,Justo antes de dormir,Sí,Sí,13,Mal dormir,1,2,3,0,1,3,3,9,Moderadamente vespertino,5,1,5.5,1,13,4.5,12,7.5,3.25,7,4.32142857142857,3.75,3.75,FALSE,FALSE,15,FALSE,No es un problema,Típico
+7,2024-05-10,17,Sí,Sí,No usa o deja 5 min antes o más,No,No,3,Buen dormir,1,0,1,0,1,0,0,20,Moderadamente matutino,5,0,6.5,0,8.5,6.5,8.5,2,3.25,4.25,3.53571428571429,1,1,FALSE,FALSE,10,TRUE,Es un problema,Típico
+8,,15,No,Sí,No usa o deja 5 min antes o más,Sí,Sí,16,Mal dormir,3,2,3,1,2,3,2,15,Intermedio,5,0.5,6.5,0.5,9,6,8.5,2.5,3.5,4.75,3.85714285714286,1.25,1.25,FALSE,FALSE,23,FALSE,No es un problema,Típico
+9,2024-03-22,14,No,No,Justo antes de dormir,No,No,3,Buen dormir,1,0,0,0,1,,1,14,Intermedio,5,-2.5,6.5,0,8,9,8,-1,2,4,4,2,2,FALSE,FALSE,2,FALSE,No es un problema,Típico
+10,2024-04-22,14,Sí,No,No usa o deja 5 min antes o más,No,No,8,Mal dormir,1,1,1,0,2,0,3,5,Claramente vespertino,5,0,6.5,1,15.5,6.5,14.5,8,3.25,8.25,5.39285714285714,5,5,FALSE,FALSE,21,FALSE,No es un problema,Típico
+11,2024-05-10,16,Sí,No,Justo antes de dormir,No,No,6,Mal dormir,1,2,1,0,1,0,1,10,Moderadamente vespertino,5,0.5,6.5,3.5,10,6,6.5,0.5,3.5,6.75,6.57142857142857,3.25,3.25,FALSE,FALSE,5,FALSE,No es un problema,Típico
+12,2024-05-10,16,No,Sí,No usa o deja 5 min antes o más,No,No,7,Mal dormir,1,1,1,0,1,0,3,10,Moderadamente vespertino,5,-0.5,6.5,2.5,13,7,10.5,3.5,3,7.75,6.5,4.75,4.75,FALSE,FALSE,14,FALSE,Es un problema,Típico
+13,2024-05-10,15,No,No,Justo antes de dormir,No,No,7,Mal dormir,1,1,2,0,2,0,1,11,Moderadamente vespertino,5,0,6,2,13,6,11,5,3,7.5,5.71428571428571,4.5,4.5,FALSE,FALSE,16,FALSE,No es un problema,Típico
+14,2024-05-10,16,No,No,No usa o deja 5 min antes o más,No,No,10,Mal dormir,1,2,1,2,2,0,2,11,Moderadamente vespertino,5,-1,6.5,2,13,7.5,11,3.5,2.75,7.5,6.25,4.75,4.75,FALSE,FALSE,11,TRUE,Es un problema,Típico
+15,2024-05-10,15,Sí,Sí,Justo antes de dormir,No,No,6,Mal dormir,2,0,1,0,1,0,2,13,Intermedio,5,0,6.5,0.75,10.5,6.5,9.75,3.25,3.25,5.625,4.46428571428571,2.375,2.375,FALSE,FALSE,23,FALSE,Es un problema,SAD
+16,2024-05-10,16,No,No,No usa o deja 5 min antes o más,No,No,2,Buen dormir,0,0,1,0,0,0,1,24,Claramente matutino,5,-1,6,0,8,7,8,1,2.5,4,3.64285714285714,1.5,1.5,FALSE,FALSE,20,FALSE,No es un problema,Típico
+17,2024-05-10,15,No,No,Justo antes de dormir,No,No,6,Mal dormir,1,2,0,1,1,0,1,7,Claramente vespertino,4,0,5.5,5,15,5.5,10,4.5,2.75,10,8.71428571428572,7.25,7.25,FALSE,FALSE,21,FALSE,No es un problema,Típico
+18,2024-05-10,15,No,No,Justo antes de dormir,No,No,10,Mal dormir,2,2,2,0,1,0,3,9,Moderadamente vespertino,4,1,6.5,1.5,9.5,5.5,8,2.5,3.75,5.5,4.78571428571429,1.75,1.75,FALSE,FALSE,24,TRUE,Es un problema,SAD
+19,2024-05-10,15,No,No,No usa o deja 5 min antes o más,No,No,5,Buen dormir,1,1,1,0,1,0,1,16,Intermedio,5,-0.5,6,1,10,6.5,9,2.5,2.75,5.5,4.60714285714286,2.75,2.75,FALSE,FALSE,11,FALSE,No es un problema,Típico
+20,2024-05-10,15,No,Sí,Justo antes de dormir,No,No,6,Mal dormir,1,,2,0,1,0,2,14,Intermedio,5,0,6,-0.5,11.5,6,12,6,3,5.5,3.35714285714286,2.5,2.5,FALSE,FALSE,26,FALSE,Es un problema,SAD
+21,2024-05-10,16,No,Sí,Justo antes de dormir,Sí,No,14,Mal dormir,2,3,2,1,1,3,2,10,Moderadamente vespertino,5,0,7,3,11.5,7,8.5,1.5,3.5,7.25,6.71428571428571,3.75,3.75,FALSE,FALSE,30,TRUE,Es un problema,SAD
+22,2024-05-10,15,No,No,No usa o deja 5 min antes o más,No,No,7,Mal dormir,1,2,0,0,2,0,2,14,Intermedio,5,-2.5,6,0,11.5,8.5,11.5,3,1.75,5.75,4.67857142857143,4,4,FALSE,FALSE,20,FALSE,Es un problema,SAD
+23,2024-05-10,15,No,No,Justo antes de dormir,No,No,7,Mal dormir,1,1,1,1,1,0,2,9,Moderadamente vespertino,5,0.5,7,4,12,6.5,8,1.5,3.75,8,7.46428571428571,4.25,4.25,FALSE,FALSE,30,FALSE,No es un problema,Típico
+24,2024-05-10,,No,Sí,Justo antes de dormir,No,No,12,Mal dormir,1,3,3,2,1,0,2,16,Intermedio,5,-1.5,4.5,,,6,,,1.5,,,,,FALSE,TRUE,26,TRUE,Es un problema,SAD
+25,2024-05-24,16,No,No,No usa o deja 5 min antes o más,No,No,8,Mal dormir,2,0,1,0,2,0,3,13,Intermedio,5,0,7,1,12.5,7,11.5,4.5,3.5,6.75,5.14285714285714,3.25,3.25,FALSE,FALSE,18,TRUE,Es un problema,Típico
+26,2024-05-24,16,No,No,Justo antes de dormir,No,No,10,Mal dormir,1,2,1,0,2,2,2,12,Intermedio,5,-1,6,-1,11,7,12,5,2.5,5,3.21428571428571,2.5,2.5,FALSE,FALSE,13,FALSE,No es un problema,Típico
+27,2024-05-24,16,No,No,Justo antes de dormir,Sí,No,7,Mal dormir,2,2,0,0,2,0,1,16,Intermedio,5,-3,5,-2.5,10.3333333333333,8,12.8333333333333,4.83333333333333,1,3.91666666666667,2.1904761904762,2.91666666666667,2.91666666666667,FALSE,FALSE,4,FALSE,No es un problema,Típico
+28,2024-05-24,16,No,Sí,No usa o deja 5 min antes o más,No,No,5,Buen dormir,1,,1,0,1,0,2,16,Intermedio,5,-0.5,6.5,4.5,11,7,6.5,-0.5,3,7.75,7.75,4.75,4.75,FALSE,FALSE,11,FALSE,No es un problema,Típico
+29,2024-05-24,17,No,No,No usa o deja 5 min antes o más,No,No,6,Mal dormir,0,3,2,0,1,0,0,23,Claramente matutino,5,-0.5,5,-0.5,5,5.5,5.5,0,2.25,2.25,2.25,0,0,FALSE,FALSE,20,FALSE,No es un problema,Típico
+30,2024-05-24,16,No,No,Justo antes de dormir,Sí,No,11,Mal dormir,1,1,1,3,2,0,3,13,Intermedio,5,0,6.5,3,12.5,6.5,9.5,3,3.25,7.75,6.67857142857143,4.5,4.5,FALSE,FALSE,20,FALSE,Es un problema,SAD
+31,2024-05-24,16,No,No,Justo antes de dormir,No,No,16,Mal dormir,1,2,3,3,1,3,3,13,Intermedio,5,-0.5,6,-2,13,6.5,15,8.5,2.75,5.5,2.46428571428571,2.75,2.75,FALSE,FALSE,12,FALSE,No es un problema,Típico
+32,2024-05-24,16,No,Sí,No usa o deja 5 min antes o más,No,No,10,Mal dormir,1,2,2,0,1,2,2,14,Intermedio,7,0.5,6,-1,9.5,5.5,10.5,5,3.25,4.25,1.75,1,1,FALSE,FALSE,10,FALSE,No es un problema,Típico
+33,2024-05-09,17,Sí,No,Justo antes de dormir,No,No,6,Mal dormir,1,1,1,0,1,0,2,16,Intermedio,5,-0.5,6,3.5,11.5,6.5,8,1.5,2.75,7.5,6.96428571428571,4.75,4.75,FALSE,FALSE,9,FALSE,Es un problema,Típico
+34,2024-05-10,18,No,No,No usa o deja 5 min antes o más,No,No,12,Mal dormir,1,1,3,2,2,0,3,7,Claramente vespertino,5,0,6,0.5,6.5,6,6,0,3,3.5,3.5,0.5,0.5,FALSE,FALSE,17,FALSE,Es un problema,Típico
+35,2024-05-22,17,No,No,Justo antes de dormir,No,No,11,Mal dormir,1,2,2,2,1,0,3,16,Intermedio,5,0.5,5.5,2.5,11.5,5,9,4,3,7,5.57142857142857,4,4,FALSE,FALSE,10,FALSE,No es un problema,Típico
+36,2024-05-24,17,No,No,No usa o deja 5 min antes o más,Sí,Sí,13,Mal dormir,2,2,1,1,2,3,2,18,Moderadamente matutino,5,-0.5,6.25,0,10.5,6.75,10.5,3.75,2.875,5.25,3.91071428571429,2.375,2.375,FALSE,FALSE,25,FALSE,Es un problema,SAD
+37,2024-05-22,17,Sí,No,No usa o deja 5 min antes o más,Sí,Sí,11,Mal dormir,1,2,0,0,2,3,3,13,Intermedio,5,-2.5,6,0.5,12,8.5,11.5,3,1.75,6.25,5.17857142857143,4.5,4.5,FALSE,FALSE,4,FALSE,No es un problema,Típico
+38,2024-05-24,18,Sí,No,Justo antes de dormir,No,No,4,Buen dormir,1,0,0,0,2,0,1,11,Moderadamente vespertino,5,-2,6,1.5,12,8,10.5,2.5,2,6.75,5.85714285714286,4.75,4.75,FALSE,FALSE,13,FALSE,No es un problema,Típico
+39,2024-05-22,17,No,No,No usa o deja 5 min antes o más,No,No,13,Mal dormir,2,3,2,1,2,0,3,14,Intermedio,5,0,5.75,-0.25,9,5.75,9.25,3.5,2.875,4.375,3.125,1.5,1.5,FALSE,FALSE,17,FALSE,Es un problema,Típico
+40,2024-05-22,17,No,No,No usa o deja 5 min antes o más,No,No,5,Buen dormir,1,1,1,0,1,0,1,17,Intermedio,5,-2,7,-2,7,9,9,0,2.5,2.5,2.5,0,0,FALSE,FALSE,22,FALSE,No es un problema,Típico
+41,2024-05-22,17,Sí,No,Justo antes de dormir,No,No,7,Mal dormir,2,2,1,0,1,0,1,7,Claramente vespertino,4,0,7,2,14,7,12,5,3.5,8,6.57142857142857,4.5,4.5,FALSE,FALSE,7,FALSE,Es un problema,Típico
+42,2024-05-24,17,Sí,Sí,Justo antes de dormir,Sí,No,8,Mal dormir,1,2,1,0,1,1,2,15,Intermedio,5,0.5,5.91666666666667,2.5,10.5,5.41666666666667,8,2.58333333333333,3.20833333333333,6.5,5.57738095238095,3.29166666666667,3.29166666666667,FALSE,FALSE,25,FALSE,No es un problema,Típico
+43,,17,Sí,No,No usa o deja 5 min antes o más,No,No,5,Buen dormir,0,1,1,1,1,0,1,21,Moderadamente matutino,5,-0.5,6,-1,8,6.5,9,2.5,2.75,3.5,2.60714285714286,0.75,0.75,FALSE,FALSE,5,FALSE,No es un problema,Típico
+44,2024-05-10,17,No,No,Justo antes de dormir,No,No,8,Mal dormir,2,2,1,0,2,0,1,11,Moderadamente vespertino,5,-0.5,6,2.5,9,6.5,6.5,0,2.75,5.75,5.75,3,3,FALSE,FALSE,29,FALSE,Es un problema,SAD
+45,2024-05-10,16,No,Sí,No usa o deja 5 min antes o más,No,No,12,Mal dormir,1,2,2,3,2,0,2,17,Intermedio,5,-1,6,-4,6,7,10,3,2.5,1,-0.0714285714285716,1.5,-1.5,FALSE,FALSE,22,FALSE,Es un problema,Típico
+46,2024-05-10,16,No,No,No usa o deja 5 min antes o más,Sí,No,11,Mal dormir,1,2,0,3,2,0,3,15,Intermedio,5,-2,6,2,10.5,8,8.5,0.5,2,6.25,6.07142857142857,4.25,4.25,FALSE,FALSE,29,FALSE,Es un problema,Típico
+47,2024-04-21,15,Sí,No,No usa o deja 5 min antes o más,No,No,7,Mal dormir,1,1,1,0,2,0,2,10,Moderadamente vespertino,5,0,6.5,1.5,11,6.5,9.5,3,3.25,6.25,5.17857142857143,3,3,FALSE,FALSE,32,FALSE,No es un problema,Típico
+48,2024-05-10,16,No,No,Justo antes de dormir,No,No,15,Mal dormir,3,3,2,3,2,0,2,15,Intermedio,5,1,6.5,2.5,10,5.5,7.5,2,3.75,6.25,5.53571428571429,2.5,2.5,FALSE,FALSE,30,FALSE,Es un problema,SAD
+49,2024-05-10,17,No,No,No usa o deja 5 min antes o más,No,No,6,Mal dormir,1,1,1,1,1,0,1,16,Intermedio,5,-2,6,0,9,8,9,1,2,4.5,4.14285714285714,2.5,2.5,FALSE,FALSE,0,FALSE,No es un problema,Típico
+50,2024-05-10,15,No,No,Justo antes de dormir,No,No,10,Mal dormir,1,2,3,1,1,0,2,14,Intermedio,5,1.5,7,3,13,5.5,10,4.5,4.25,8,6.39285714285714,3.75,3.75,FALSE,FALSE,7,FALSE,Es un problema,Típico
+51,2024-05-10,16,No,No,Justo antes de dormir,No,No,5,Buen dormir,1,1,0,0,1,0,2,12,Intermedio,5,-3,6,,,9,,,1.5,,,,,FALSE,TRUE,9,FALSE,Es un problema,Típico
+52,2024-05-22,17,No,Sí,No usa o deja 5 min antes o más,No,No,7,Mal dormir,0,1,1,0,2,1,2,19,Moderadamente matutino,5,-2.5,6,-2.5,7.5,8.5,10,1.5,1.75,2.5,1.96428571428571,0.75,0.75,FALSE,FALSE,24,FALSE,Es un problema,SAD
+53,2024-05-22,17,No,No,No usa o deja 5 min antes o más,No,No,9,Mal dormir,2,3,1,0,2,0,1,16,Intermedio,4,-2,12,3,12,14,9,-5,5,7.5,7.5,2.5,2.5,FALSE,FALSE,31,FALSE,Es un problema,SAD
+54,2024-05-22,17,No,Sí,No usa o deja 5 min antes o más,No,No,3,Buen dormir,0,0,1,1,1,0,0,18,Moderadamente matutino,5,-2,6.5,0,10.5,8.5,10.5,2,2.25,5.25,4.53571428571429,3,3,FALSE,FALSE,2,FALSE,No es un problema,Típico
+55,2024-05-22,17,No,Sí,Justo antes de dormir,Sí,No,14,Mal dormir,3,3,1,1,1,2,3,11,Moderadamente vespertino,5,-0.5,6.5,0,10.5,7,10.5,3.5,3,5.25,4,2.25,2.25,FALSE,FALSE,8,FALSE,Es un problema,Típico
+56,2024-05-22,17,No,No,No usa o deja 5 min antes o más,No,No,9,Mal dormir,1,2,1,2,1,0,2,16,Intermedio,5,-0.5,6.5,1,11.5,7,10.5,3.5,3,6.25,5,3.25,3.25,FALSE,FALSE,16,FALSE,Es un problema,Típico
+57,2024-05-22,17,No,No,Justo antes de dormir,Sí,No,5,Buen dormir,1,0,1,0,1,0,2,13,Intermedio,5,0.5,7,1,11,6.5,10,3.5,3.75,6,4.75,2.25,2.25,FALSE,FALSE,10,FALSE,No es un problema,Típico
+58,2024-05-22,17,No,No,No usa o deja 5 min antes o más,No,No,8,Mal dormir,1,2,2,1,1,0,1,14,Intermedio,5,0.5,6.5,3,15,6,12,6,3.5,9,6.85714285714286,5.5,5.5,FALSE,FALSE,14,FALSE,No es un problema,Típico
+59,2024-05-22,17,No,No,Justo antes de dormir,No,No,10,Mal dormir,2,3,1,0,1,0,3,13,Intermedio,5,-1,6.5,2,11.5,7.5,9.5,2,2.75,6.75,6.03571428571429,4,4,FALSE,FALSE,34,FALSE,Es un problema,Típico
+60,2024-05-22,17,No,No,Justo antes de dormir,No,No,10,Mal dormir,1,3,1,1,2,0,2,11,Moderadamente vespertino,5,0.5,6.5,2.5,9.5,6,7,1,3.5,6,5.64285714285714,2.5,2.5,FALSE,FALSE,6,FALSE,No es un problema,Típico
+61,2024-05-22,18,Sí,No,Justo antes de dormir,No,No,12,Mal dormir,2,1,3,3,1,0,2,21,Moderadamente matutino,5,-2.5,6,-2.5,9,8.5,11.5,3,1.75,3.25,2.17857142857143,1.5,1.5,FALSE,FALSE,17,FALSE,Es un problema,Típico
+62,2024-05-22,17,No,No,Justo antes de dormir,No,No,10,Mal dormir,2,1,3,1,1,0,2,16,Intermedio,5,1.66666666666667,6.5,3,11,4.83333333333333,8,3.16666666666667,4.08333333333333,7,5.86904761904762,2.91666666666667,2.91666666666667,FALSE,FALSE,14,FALSE,Es un problema,Típico
+63,2024-05-22,17,No,No,Justo antes de dormir,No,No,3,Buen dormir,1,1,0,0,1,0,0,17,Intermedio,5,-1,6.5,-1,10.5,7.5,11.5,4,2.75,4.75,3.32142857142857,2,2,FALSE,FALSE,7,FALSE,No es un problema,Típico
+64,2024-05-22,17,No,No,No usa o deja 5 min antes o más,No,No,8,Mal dormir,1,2,1,1,1,0,2,18,Moderadamente matutino,5,0,6.5,1,10,6.5,9,2.5,3.25,5.5,4.60714285714286,2.25,2.25,FALSE,FALSE,7,FALSE,Es un problema,Típico
+65,2024-05-22,18,No,Sí,Justo antes de dormir,No,No,12,Mal dormir,2,3,1,3,2,0,1,14,Intermedio,5,-1,7,-0.5,9.5,8,10,2,3,4.5,3.78571428571429,1.5,1.5,FALSE,FALSE,13,FALSE,No es un problema,Típico
+66,2024-05-24,17,No,No,No usa o deja 5 min antes o más,No,No,8,Mal dormir,2,3,1,0,1,0,1,17,Intermedio,5,-1,7,2,10.5,8,8.5,0.5,3,6.25,6.07142857142857,3.25,3.25,FALSE,FALSE,20,FALSE,No es un problema,Típico
+67,2024-05-22,,No,No,Justo antes de dormir,Sí,No,16,Mal dormir,3,3,2,0,2,3,3,8,Moderadamente vespertino,3,2,7.5,6.5,11,5.5,4.5,-1,4.75,8.75,8.75,4,4,FALSE,FALSE,4,FALSE,No es un problema,Típico
+68,2024-05-22,18,No,No,No usa o deja 5 min antes o más,Sí,No,10,Mal dormir,2,2,1,0,1,1,3,6,Claramente vespertino,4,0,6.5,3.5,12,6.5,8.5,2,3.25,7.75,7.17857142857143,4.5,4.5,FALSE,FALSE,15,FALSE,No es un problema,Típico
+69,2024-05-24,16,Sí,Sí,Justo antes de dormir,Sí,No,21,Mal dormir,3,3,3,3,3,3,3,5,Claramente vespertino,5,1,4.5,3,15,3.5,12,8.5,2.75,9,5.96428571428571,6.25,6.25,FALSE,FALSE,25,FALSE,Es un problema,SAD
+70,2024-05-24,16,Sí,No,No usa o deja 5 min antes o más,No,No,6,Mal dormir,1,1,0,0,2,0,2,17,Intermedio,5,-0.5,7,-1,10,7.5,11,3.5,3.25,4.5,3.25,1.25,1.25,FALSE,FALSE,5,FALSE,No es un problema,Típico
+71,2024-05-24,16,No,No,,No,No,15,Mal dormir,2,3,2,2,1,2,3,8,Moderadamente vespertino,5,2.5,6.5,3,13,4,10,6,4.5,8,5.85714285714286,3.5,3.5,FALSE,FALSE,6,FALSE,No es un problema,Típico
+72,2024-05-24,16,No,No,No usa o deja 5 min antes o más,No,Sí,6,Mal dormir,1,1,0,0,2,0,2,9,Moderadamente vespertino,5,1,7,3,13,6,10,4,4,8,6.57142857142857,4,4,FALSE,FALSE,33,FALSE,No es un problema,Típico
+73,2024-05-24,17,No,No,Justo antes de dormir,Sí,No,10,Mal dormir,1,3,2,1,1,0,2,8,Moderadamente vespertino,4,0.5,6.5,,,6,,,3.5,,,,,FALSE,FALSE,19,FALSE,Es un problema,SAD
+74,2024-05-24,17,No,No,No usa o deja 5 min antes o más,No,No,9,Mal dormir,1,1,2,1,1,2,1,11,Moderadamente vespertino,5,-0.5,7,0,10,7.5,10,2.5,3.25,5,4.10714285714286,1.75,1.75,FALSE,FALSE,34,FALSE,Es un problema,SAD
+75,2024-05-24,16,No,No,Justo antes de dormir,No,No,11,Mal dormir,1,2,1,1,2,2,2,18,Moderadamente matutino,5,-2,6.5,1.5,11,8.5,9.5,1,2.25,6.25,5.89285714285714,4,4,FALSE,FALSE,21,FALSE,Es un problema,SAD
+76,2024-05-10,17,No,No,No usa o deja 5 min antes o más,No,No,2,Buen dormir,0,0,1,0,1,0,0,14,Intermedio,5,1.5,6,3.5,11,4.5,7.5,3,3.75,7.25,6.17857142857143,3.5,3.5,FALSE,FALSE,12,FALSE,No es un problema,Típico
+77,2024-05-10,16,Sí,No,No usa o deja 5 min antes o más,No,No,7,Mal dormir,1,1,2,0,1,0,2,19,Moderadamente matutino,5,-2.5,3.5,2,10.5,6,8.5,2.5,0.5,6.25,5.35714285714286,5.75,5.75,FALSE,FALSE,8,FALSE,Es un problema,Típico
+78,2024-05-10,16,No,No,Justo antes de dormir,No,No,5,Buen dormir,1,1,0,0,2,0,1,19,Moderadamente matutino,5,-2.5,6,-1.5,9,8.5,10.5,2,1.75,3.75,3.03571428571429,2,2,FALSE,FALSE,15,FALSE,Es un problema,Típico
+79,2024-05-10,16,Sí,No,No usa o deja 5 min antes o más,No,No,6,Mal dormir,0,1,0,1,3,0,1,14,Intermedio,5,-4,6,-4,6,10,10,0,1,1,1,0,0,FALSE,FALSE,10,FALSE,Es un problema,Típico
+80,2024-05-10,16,Sí,No,No usa o deja 5 min antes o más,No,No,9,Mal dormir,1,2,2,1,1,0,2,15,Intermedio,5,0,6,1,11,6,10,4,3,6,4.57142857142857,3,3,FALSE,FALSE,35,TRUE,Es un problema,SAD
+81,2024-05-24,17,Sí,No,Justo antes de dormir,No,No,7,Mal dormir,1,2,1,0,1,0,2,16,Intermedio,5,0.5,6,3,11,5.5,8,2.5,3.25,7,6.10714285714286,3.75,3.75,FALSE,FALSE,7,FALSE,No es un problema,Típico
+82,2024-05-24,17,No,Sí,No usa o deja 5 min antes o más,Sí,Sí,10,Mal dormir,1,1,1,1,2,2,2,14,Intermedio,5,0,7,0,12,7,12,5,3.5,6,4.21428571428571,2.5,2.5,FALSE,FALSE,19,TRUE,Es un problema,SAD
+83,2024-05-24,17,No,Sí,Justo antes de dormir,No,No,11,Mal dormir,2,3,2,2,1,0,1,14,Intermedio,5,0,6,0,10,6,10,4,3,5,3.57142857142857,2,2,FALSE,FALSE,32,FALSE,Es un problema,SAD
+84,2024-05-24,16,,No,Justo antes de dormir,No,No,3,Buen dormir,1,1,0,0,1,0,0,13,Intermedio,5,-2,6.5,2,9,8.5,7,-1.5,2.25,5.5,5.5,3.25,3.25,FALSE,FALSE,16,FALSE,Es un problema,Típico
+85,2024-05-24,16,Sí,No,Justo antes de dormir,No,No,12,Mal dormir,2,3,3,1,2,0,1,11,Moderadamente vespertino,4,3.5,6.83333333333333,3.5,6.83333333333333,3.33333333333333,3.33333333333333,0,5.16666666666667,5.16666666666667,5.16666666666667,0,0,FALSE,FALSE,13,FALSE,Es un problema,Típico
+86,2024-05-24,16,Sí,Sí,No usa o deja 5 min antes o más,No,No,9,Mal dormir,2,2,2,0,1,0,2,7,Claramente vespertino,5,0,5.66666666666667,2.5,12.25,5.66666666666667,9.75,4.08333333333333,2.83333333333333,7.375,5.91666666666667,4.54166666666667,4.54166666666667,FALSE,FALSE,14,FALSE,No es un problema,Típico
+87,2024-05-24,16,Sí,Sí,No usa o deja 5 min antes o más,No,No,9,Mal dormir,1,1,2,1,1,0,3,12,Intermedio,5,-1,6,-1,8,7,9,2,2.5,3.5,2.78571428571429,1,1,FALSE,FALSE,22,FALSE,Es un problema,SAD
+88,2024-05-10,16,Sí,No,Justo antes de dormir,No,No,10,Mal dormir,3,0,2,0,1,2,2,4,Claramente vespertino,5,2,7.5,2.5,7.5,5.5,5,-0.5,4.75,5,5,0.25,0.25,FALSE,FALSE,9,FALSE,Es un problema,Típico
+89,2024-05-24,16,No,No,No usa o deja 5 min antes o más,No,No,5,Buen dormir,1,1,0,0,1,0,2,12,Intermedio,5,-3,6.5,-2,9.5,9.5,11.5,2,1.75,3.75,3.03571428571429,2,2,FALSE,FALSE,7,FALSE,No es un problema,Típico
+90,2024-05-22,17,No,Sí,No usa o deja 5 min antes o más,No,No,11,Mal dormir,1,1,2,1,2,2,2,15,Intermedio,5,0,6.5,0.5,6.5,6.5,6,-0.5,3.25,3.5,3.5,0.25,0.25,FALSE,FALSE,11,FALSE,Es un problema,Típico
+91,2024-05-24,16,No,No,Justo antes de dormir,No,No,12,Mal dormir,2,1,3,3,1,0,2,11,Moderadamente vespertino,5,2,5.83333333333333,0,11,3.83333333333333,11,7.16666666666667,3.91666666666667,5.5,2.94047619047619,1.58333333333333,1.58333333333333,FALSE,FALSE,16,FALSE,Es un problema,Típico
+92,2024-05-22,17,No,No,No usa o deja 5 min antes o más,No,No,11,Mal dormir,2,2,2,2,1,0,2,15,Intermedio,5,0,6,2,8.5,6,6.5,0.5,3,5.25,5.07142857142857,2.25,2.25,FALSE,FALSE,12,FALSE,Es un problema,Típico
+93,2024-05-24,17,No,Sí,Justo antes de dormir,No,No,8,Mal dormir,2,1,2,0,1,1,1,6,Claramente vespertino,5,3,7,4,12,4,8,4,5,8,6.57142857142857,3,3,FALSE,FALSE,24,FALSE,No es un problema,Típico
+94,2024-04-15,16,Sí,No,Justo antes de dormir,No,No,5,Buen dormir,0,0,1,2,1,0,1,12,Intermedio,5,-1.5,6,1,12,7.5,11,3.5,2.25,6.5,5.25,4.25,4.25,FALSE,FALSE,1,FALSE,No es un problema,Típico
+95,2024-04-15,15,Sí,No,Justo antes de dormir,No,No,5,Buen dormir,1,1,0,0,1,0,2,11,Moderadamente vespertino,5,-1.5,6,1.5,12,7.5,10.5,3,2.25,6.75,5.67857142857143,4.5,4.5,FALSE,FALSE,0,FALSE,Es un problema,Típico
+96,2024-05-15,14,No,No,No usa o deja 5 min antes o más,Sí,No,16,Mal dormir,2,3,2,2,1,3,3,16,Intermedio,5,-1.5,6.5,,,8,,,2.5,,,,,FALSE,TRUE,17,FALSE,Es un problema,Típico
+97,2024-04-15,15,No,No,Justo antes de dormir,No,No,7,Mal dormir,2,2,1,0,1,0,1,9,Moderadamente vespertino,5,-1,6.16666666666667,1.5,10,7.16666666666667,8.5,1.33333333333333,2.58333333333334,5.75,5.27380952380953,3.16666666666666,3.16666666666666,FALSE,FALSE,12,FALSE,No es un problema,Típico
+98,2024-04-15,16,No,Sí,No usa o deja 5 min antes o más,No,No,5,Buen dormir,1,0,1,0,1,0,2,14,Intermedio,5,0,6.5,3.5,11,6.5,7.5,1,3.25,7.25,6.89285714285714,4,4,FALSE,FALSE,6,TRUE,No es un problema,Típico
+99,2024-04-15,14,Sí,No,Justo antes de dormir,No,No,11,Mal dormir,1,1,1,3,2,0,3,14,Intermedio,6,-1,8.5,0.25,11.25,9.5,11,1.5,3.75,5.75,5.10714285714286,2,2,FALSE,FALSE,15,FALSE,Es un problema,Típico
+100,2024-04-15,18,No,No,Justo antes de dormir,No,No,8,Mal dormir,1,3,1,0,2,0,1,10,Moderadamente vespertino,4,-1,6,0,9.5,7,9.5,2.5,2.5,4.75,4.03571428571429,2.25,2.25,FALSE,FALSE,23,FALSE,Es un problema,SAD
+101,2024-04-15,14,Sí,Sí,No usa o deja 5 min antes o más,Sí,No,10,Mal dormir,1,1,1,0,2,3,2,14,Intermedio,5,-0.5,5.5,2.25,10.5,6,8.25,2.25,2.5,6.375,5.57142857142857,3.875,3.875,FALSE,FALSE,26,FALSE,Es un problema,SAD
+102,2024-04-15,15,No,No,Justo antes de dormir,No,No,14,Mal dormir,2,3,1,3,2,0,3,10,Moderadamente vespertino,5,-0.5,6,3,13,6.5,10,3.5,2.75,8,6.75,5.25,5.25,FALSE,FALSE,19,FALSE,Es un problema,SAD
+103,2024-04-15,15,Sí,No,Justo antes de dormir,No,No,8,Mal dormir,1,2,2,0,1,0,2,15,Intermedio,5,0.5,5.5,2,11.5,5,9.5,4.5,3,6.75,5.14285714285714,3.75,3.75,FALSE,FALSE,11,FALSE,Es un problema,Típico
+104,2024-04-15,16,No,Sí,Justo antes de dormir,No,No,4,Buen dormir,1,0,1,0,1,0,1,14,Intermedio,5,-1,6.5,0,10,7.5,10,2.5,2.75,5,4.10714285714286,2.25,2.25,FALSE,FALSE,24,TRUE,Es un problema,SAD
+105,2024-04-15,16,No,No,Justo antes de dormir,No,Sí,5,Buen dormir,1,,1,0,1,0,2,14,Intermedio,5,-0.5,7,-1,7,7.5,8,0.5,3.25,3,2.82142857142857,0.25,-0.25,FALSE,FALSE,25,FALSE,Es un problema,Típico
+106,2024-04-15,16,Sí,Sí,No usa o deja 5 min antes o más,No,No,10,Mal dormir,2,1,2,2,2,0,1,15,Intermedio,5,-0.5,6,1.5,10.5,6.5,9,2.5,2.75,6,5.10714285714286,3.25,3.25,FALSE,FALSE,18,FALSE,Es un problema,Típico
+107,2024-04-15,17,No,No,Justo antes de dormir,Sí,No,11,Mal dormir,2,2,2,0,2,0,3,12,Intermedio,5,0.5,6,2.5,11,5.5,8.5,3,3.25,6.75,5.67857142857143,3.5,3.5,FALSE,FALSE,34,FALSE,Es un problema,SAD
+108,2024-04-15,17,Sí,No,No usa o deja 5 min antes o más,No,No,7,Mal dormir,1,1,2,1,1,0,1,17,Intermedio,5,0,6,2,10.5,6,8.5,2.5,3,6.25,5.35714285714286,3.25,3.25,FALSE,FALSE,6,FALSE,No es un problema,Típico
+109,2024-04-15,17,No,No,No usa o deja 5 min antes o más,No,No,10,Mal dormir,2,2,2,0,2,0,2,14,Intermedio,5,1,6.5,1,10,5.5,9,3.5,3.75,5.5,4.25,1.75,1.75,FALSE,FALSE,23,TRUE,Es un problema,SAD
+110,2024-04-15,17,No,Sí,Justo antes de dormir,No,No,7,Mal dormir,1,1,2,0,1,0,2,11,Moderadamente vespertino,5,-0.5,6.5,1,10,7,9,2,3,5.5,4.78571428571429,2.5,2.5,FALSE,FALSE,3,FALSE,No es un problema,Típico
+111,2024-04-15,17,No,Sí,Justo antes de dormir,Sí,No,13,Mal dormir,1,1,3,3,1,2,2,16,Intermedio,5,-0.5,5,0,10,5.5,10,4.5,2.25,5,3.39285714285714,2.75,2.75,FALSE,FALSE,13,FALSE,Es un problema,Típico
+112,2024-04-15,17,No,Sí,Justo antes de dormir,No,No,15,Mal dormir,3,1,3,3,2,0,3,17,Intermedio,5,1,6.5,6,15,5.5,9,3.5,3.75,10.5,9.25,6.75,6.75,FALSE,FALSE,6,FALSE,Es un problema,Típico
+113,2024-04-15,17,No,Sí,No usa o deja 5 min antes o más,No,No,10,Mal dormir,1,2,2,3,1,0,1,15,Intermedio,5,-1,6,0,12,7,12,5,2.5,6,4.21428571428571,3.5,3.5,FALSE,FALSE,12,FALSE,No es un problema,Típico
+114,2024-04-15,17,Sí,Sí,No usa o deja 5 min antes o más,No,No,6,Mal dormir,1,1,1,0,2,0,1,14,Intermedio,5,-1,6.5,-2,7.5,7.5,9.5,2,2.75,2.75,2.03571428571429,0,0,FALSE,FALSE,25,FALSE,No es un problema,Típico
+115,2024-04-15,17,No,No,No usa o deja 5 min antes o más,No,No,9,Mal dormir,1,2,1,0,2,0,3,14,Intermedio,5,-1,6,1.5,10.5,7,9,2,2.5,6,5.28571428571429,3.5,3.5,FALSE,FALSE,18,FALSE,Es un problema,Típico
+116,2024-04-15,17,No,No,No usa o deja 5 min antes o más,No,No,6,Mal dormir,1,1,2,0,1,0,1,16,Intermedio,5,1,6.5,,,5.5,,,3.75,,,,,FALSE,TRUE,10,FALSE,Es un problema,Típico
+117,2024-05-10,17,No,No,Justo antes de dormir,No,No,15,Mal dormir,2,2,2,3,1,3,2,14,Intermedio,5,1,7,1,7,6,6,0,4,4,4,0,0,FALSE,FALSE,22,FALSE,Es un problema,SAD
+118,2024-05-10,14,No,Sí,Justo antes de dormir,No,No,10,Mal dormir,0,1,3,3,2,0,1,11,Moderadamente vespertino,5,-1,11,2,12,12,10,-2,5,7,7,2,2,FALSE,FALSE,14,TRUE,No es un problema,Típico
+119,2024-05-10,14,Sí,No,No usa o deja 5 min antes o más,No,No,15,Mal dormir,1,2,3,3,2,2,2,21,Moderadamente matutino,5,-2,7,-1,9,9,10,1,2.5,4,3.64285714285714,1.5,1.5,FALSE,FALSE,12,FALSE,No es un problema,Típico
+120,2024-05-10,15,No,No,No usa o deja 5 min antes o más,No,No,3,Buen dormir,1,0,1,0,1,0,0,16,Intermedio,5,-1.5,6,-0.5,9,7.5,9.5,2,2.25,4.25,3.53571428571429,2,2,FALSE,FALSE,15,FALSE,No es un problema,Típico
+121,2024-05-10,14,No,No,Justo antes de dormir,No,No,10,Mal dormir,3,1,2,0,2,0,2,11,Moderadamente vespertino,4,3,8,3,10.5,5,7.5,2.5,5.5,6.75,6.03571428571429,1.25,1.25,FALSE,FALSE,23,FALSE,Es un problema,SAD
+122,2024-05-10,14,Sí,No,Justo antes de dormir,No,No,3,Buen dormir,0,1,1,0,1,0,0,14,Intermedio,5,-1,6.5,-0.5,8,7.5,8.5,1,2.75,3.75,3.39285714285714,1,1,FALSE,FALSE,20,FALSE,Es un problema,SAD
+123,2024-05-10,14,Sí,No,No usa o deja 5 min antes o más,No,No,5,Buen dormir,1,2,0,0,1,0,1,13,Intermedio,5,-1.5,6.5,3,13.5,8,10.5,2.5,2.5,8.25,7.35714285714286,5.75,5.75,FALSE,FALSE,0,FALSE,No es un problema,Típico
+124,2024-05-10,14,Sí,No,Justo antes de dormir,No,No,14,Mal dormir,1,2,3,3,2,0,3,17,Intermedio,5,-0.5,6,1.5,9.5,6.5,8,1.5,2.75,5.5,4.96428571428571,2.75,2.75,FALSE,FALSE,20,FALSE,Es un problema,Típico
+125,2024-05-10,14,No,,No usa o deja 5 min antes o más,No,No,5,Buen dormir,0,2,0,1,1,0,1,19,Moderadamente matutino,5,-4,6,0,10,10,10,0,1,5,5,4,4,FALSE,FALSE,7,FALSE,No es un problema,Típico
+126,2024-05-10,15,Sí,No,No usa o deja 5 min antes o más,No,No,7,Mal dormir,0,0,0,0,2,2,3,18,Moderadamente matutino,5,-4,6,-1,6,10,7,-3,1,2.5,2.5,1.5,1.5,FALSE,FALSE,23,FALSE,Es un problema,SAD
+127,2024-05-10,16,No,Sí,No usa o deja 5 min antes o más,No,No,3,Buen dormir,0,0,0,0,1,0,2,5,Claramente vespertino,5,-1.5,7,2,12,8.5,10,1.5,2.75,7,6.46428571428571,4.25,4.25,FALSE,FALSE,22,FALSE,Es un problema,Típico
+128,2024-05-10,15,Sí,No,Justo antes de dormir,No,No,3,Buen dormir,0,1,0,1,1,0,0,16,Intermedio,5,-2.5,6.5,-0.5,8,9,8.5,-0.5,2,3.75,3.75,1.75,1.75,FALSE,FALSE,22,FALSE,Es un problema,SAD
+129,2024-05-10,15,No,Sí,Justo antes de dormir,No,No,7,Mal dormir,1,1,1,2,1,0,1,9,Moderadamente vespertino,5,0,6.5,1.5,12.5,6.5,11,4.5,3.25,7,5.39285714285714,3.75,3.75,FALSE,FALSE,8,FALSE,No es un problema,Típico

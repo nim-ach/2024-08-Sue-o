@@ -1,12 +1,14 @@
 ---
-title: "Sueño, cronotipo y estacionalidad en adolescentes de Punta Arenas y Santiago"
+title: "Entre el tiempo biológico y el tiempo social: sueño en días de clases y fin de semana en adolescentes de Punta Arenas"
 subtitle: "Reporte de resultados para el manuscrito"
 author: "Matías Castillo-Aguilar"
 date: today
 date-format: "D [de] MMMM, YYYY"
 lang: es
 format:
-  docx: default
+  docx:
+    fig-format: png
+    fig-dpi: 300
   html:
     embed-resources: true
     toc: true
@@ -14,9 +16,9 @@ format:
     code-tools:
       source: true
       toggle: false
-    fig-width: 7
-    fig-height: 4.5
     fig-format: svg
+fig-width: 7
+fig-height: 4.5
 execute:
   echo: false
   warning: false
@@ -30,31 +32,38 @@ library(data.table)
 library(ggplot2)
 library(knitr)
 library(writR)
+library(MASS, include.only = "polr")
 
 load(file = "../data/sleep.RData")
 d <- as.data.frame(sleep)
+options(writR.math = "unicode")
 
 etiquetas_es <- c(
-  comuna              = "Ciudad",
-  psqi_cat            = "Mal dormir (PSQI > 5)",
-  ho_score            = "Matutinidad (Horne-Östberg)",
-  munich_horas_semana = "Duración de sueño, días de clases (h)",
-  munich_horas_finde  = "Duración de sueño, fin de semana (h)",
-  munich_horas_diff   = "Diferencia fin de semana - clases (h)",
-  munich_msw          = "Punto medio, días de clases (MSW)",
-  munich_msfsc        = "Punto medio corregido, fin de semana (MSFsc)",
-  munich_sjl          = "Jetlag social (h)",
-  spaq_gss            = "Estacionalidad global (GSS)",
-  spaq_problema_cat   = "Estacionalidad percibida como problema",
-  spaq_sad_cat        = "Criterio SAD"
+  edad                 = "Edad (años)",
+  psqi_global          = "Calidad de sueño (PSQI global)",
+  ho_score             = "Matutinidad (Horne-Östberg)",
+  munich_horas_semana  = "Duración de sueño, días de clases (h)",
+  munich_horas_finde   = "Duración de sueño, fin de semana (h)",
+  munich_horas_diff    = "Diferencia de sueño, fin de semana - clases (h)",
+  munich_msw           = "Punto medio, días de clases (MSW)",
+  munich_msfsc         = "Punto medio corregido, fin de semana (MSFsc)",
+  munich_sjl           = "Jetlag social (h)",
+  spaq_gss             = "Estacionalidad global (GSS)",
+  comparte_dormitorio  = "Comparte dormitorio",
+  actividad_fisica     = "Actividad física antes de dormir",
+  pantallas            = "Pantallas hasta justo antes de dormir",
+  medicamento          = "Medicamento que puede afectar el sueño",
+  diagnostico_sueno    = "Trastorno del sueño diagnosticado"
 )
 options(writR.labels = etiquetas_es)
 
-vars_comp <- c("psqi_cat", "ho_score", "munich_horas_semana", "munich_horas_finde",
-               "munich_horas_diff", "munich_msw", "munich_msfsc", "munich_sjl",
-               "spaq_gss", "spaq_problema_cat", "spaq_sad_cat")
-num <- c("ho_score", "munich_horas_semana", "munich_horas_finde", "munich_horas_diff",
+num <- c("edad", "psqi_global", "ho_score", "munich_horas_semana", "munich_horas_finde",
          "munich_msw", "munich_msfsc", "munich_sjl", "spaq_gss")
+desenlaces <- setdiff(num, "edad")
+factores <- c("comparte_dormitorio", "actividad_fisica", "pantallas", "medicamento",
+              "diagnostico_sueno")
+covariables <- c("ho_score", "edad", "pantallas", "medicamento", "comparte_dormitorio",
+                 "actividad_fisica")
 
 ## Resultados de writR como tabla simple
 plano <- function(x) { x <- copy(x); class(x) <- c("data.table", "data.frame"); x }
@@ -66,204 +75,401 @@ fr <- function(x) {
   sub("^(-?)0\\.", "\\1.", sprintf("%.2f", x))
 }
 f1 <- function(x) formatC(x, format = "f", digits = 1)
+f2 <- function(x) formatC(x, format = "f", digits = 2)
+sin_igual <- function(p) sub("^= ", "", p)
 
-## Hora decimal a reloj (4.5 = 04:30)
+## Hora decimal a reloj (-0.5 = 23:30)
 reloj <- function(h) {
   m <- round((h %% 24) * 60)
   sprintf("%02d:%02d", (m %/% 60) %% 24, m %% 60)
 }
-mediana <- function(v, g) median(d[d$comuna == g, v], na.rm = TRUE)
+med <- function(v, data = d) median(data[[v]], na.rm = TRUE)
+ric <- function(v, data = d) IQR(data[[v]], na.rm = TRUE)
+n_pct <- function(v, nivel) {
+  x <- d[[v]][!is.na(d[[v]])]
+  sprintf("%d (%.0f%%)", sum(x %in% nivel), 100 * mean(x %in% nivel))
+}
+## Proporción con intervalo de Wilson
+prop_ic <- function(x) {
+  x <- x[!is.na(x)]
+  ic <- prop.test(sum(x), length(x), correct = FALSE)$conf.int
+  list(k = sum(x), n = length(x), txt = sprintf("%.0f%%, IC 95%% [%.0f, %.0f]", 100 * mean(x), 100 * ic[1], 100 * ic[2]))
+}
 
-## Figuras: etiquetas cortas en las matrices, subtítulos en español y horas de reloj
-etiquetas_cortas <- c(ho_score = "Matutinidad", munich_horas_semana = "Sueño, clases",
-  munich_horas_finde = "Sueño, fin de semana", munich_horas_diff = "Diferencia de sueño",
+## Cronotipo en tres grupos
+d$cronotipo <- factor(fcase(grepl("vespertino", d$ho_cat), "Vespertino",
+                            d$ho_cat == "Intermedio", "Intermedio",
+                            grepl("matutino", d$ho_cat), "Matutino"),
+                      levels = c("Matutino", "Intermedio", "Vespertino"))
+
+## Figuras: etiquetas cortas en la matriz
+etiquetas_cortas <- c(edad = "Edad", psqi_global = "PSQI", ho_score = "Matutinidad",
+  munich_horas_semana = "Sueño, clases", munich_horas_finde = "Sueño, fin de semana",
   munich_msw = "MSW", munich_msfsc = "MSFsc", munich_sjl = "Jetlag social", spaq_gss = "GSS")
 cortas <- setNames(etiquetas_cortas, etiquetas_es[names(etiquetas_cortas)])
 acortar <- function(z) unname(ifelse(z %in% names(etiquetas_cortas), etiquetas_cortas[z], cortas[z]))
-
-grafico_cor <- function(x, titulo) {
-  plot(x, title = titulo) +
-    scale_x_discrete(labels = acortar) +
-    scale_y_discrete(labels = acortar) +
-    labs(subtitle = "* p ajustado por Holm < .05") +
-    theme(axis.text.x = element_text(angle = 35, hjust = 1), axis.text = element_text(size = 11))
-}
-
-grafico_ciudad <- function(v, titulo, eje, hora = FALSE) {
-  g <- plot(res[[v]], title = titulo) +
-    labs(subtitle = paste0(gsub("\\*", "", efecto(v)), "; p ajustado ", padj(v)), y = eje) +
-    theme(axis.text = element_text(size = 11), axis.title = element_text(size = 12))
-  if (hora) g <- g + scale_y_continuous(labels = reloj, breaks = seq(0, 10, 2))
-  g
-}
+colores_dia <- c("Días de clases" = "#3B6FB6", "Fin de semana" = "#E07B39")
 ```
 
 ```{r}
 #| label: analisis
-## Comparación entre ciudades: pruebas por rangos en todas las variables
-t1 <- table_one(d, "comuna", vars_comp, type = "np", p.adjust.method = "holm")
-pruebas <- plano(attr(t1, "tests"))
-res <- attr(attr(t1, "tests"), "results")
-
-simbolo <- function(v) ifelse(pruebas[variable == v, effectsize] == "Cramer's V", "*V*", "*r*")
-efecto <- function(v) {
-  p <- pruebas[variable == v]
-  sprintf("%s = %s, IC 95%% [%s, %s]", simbolo(v), fr(p$estimate), fr(p$conf.low), fr(p$conf.high))
+## 1. Comparación pareada entre días de clases y fin de semana --------------
+## Casos con ambas noches válidas. El fin de semana va primero, así que
+## r > 0 indica valores más altos el fin de semana.
+pareados <- d[!is.na(d$munich_horas_finde), ]
+n_par <- nrow(pareados)
+medidas <- c(duracion  = "munich_horas_",
+             dormir    = "munich_dormir_",
+             despertar = "munich_despertar_",
+             medio     = "munich_ms")
+nombres_medidas <- c(duracion = "Duración de sueño (h)", dormir = "Hora de acostarse",
+                     despertar = "Hora de despertar", medio = "Punto medio de sueño")
+columnas <- function(m) if (m == "munich_ms") c("munich_msf", "munich_msw") else paste0(m, c("finde", "semana"))
+largo <- function(m, dias = c("Fin de semana", "Días de clases")) {
+  cols <- columnas(medidas[[m]])
+  data.frame(id = rep(pareados$id, 2),
+             dia = factor(rep(dias, each = n_par), levels = dias),
+             valor = c(pareados[[cols[1]]], pareados[[cols[2]]]))
 }
-padj <- function(v) style_p(pruebas[variable == v, p.adjusted])
-pcru <- function(v) style_p(pruebas[variable == v, p.value])
+par_res <- lapply(setNames(names(medidas), names(medidas)), function(m)
+  two_sample(largo(m), dia, valor, rowid = id, paired = TRUE, type = "np"))
+par_p <- p.adjust(sapply(par_res, `[[`, "p.value"), "holm")
 
-## Correlaciones de Spearman
+dif <- function(m) { cols <- columnas(medidas[[m]]); pareados[[cols[1]]] - pareados[[cols[2]]] }
+cambio_despertar <- dif("despertar")
+cambio_dormir <- dif("dormir")
+
+## Déficit respecto de la recomendación de 8 a 10 h
+bajo8_clases <- prop_ic(d$munich_horas_semana < 8)
+bajo8_finde <- prop_ic(d$munich_horas_finde < 8)
+bajo7_clases <- prop_ic(d$munich_horas_semana < 7)
+recupera <- sum(pareados$munich_horas_diff > 0)
+pierde <- sum(pareados$munich_horas_diff < 0)
+
+## 2. Cronotipo y tipo de día: matutinidad con el sueño de cada tipo de día
+vars_crono <- c("munich_horas_semana", "munich_horas_finde", "munich_horas_diff", "munich_sjl")
+crono_res <- lapply(setNames(vars_crono, vars_crono), function(v)
+  do.call(corr_test, list(d, "ho_score", v, type = "np")))
+crono_p <- p.adjust(sapply(crono_res, `[[`, "p.value"), "holm")
+rho_crono <- function(v) {
+  r <- crono_res[[v]]
+  sprintf("ρ = %s, IC 95%% [%s, %s]; *p* ajustado %s", fr(r$estimate), fr(r$conf.low),
+          fr(r$conf.high), style_p(crono_p[[v]]))
+}
+med_grupo <- function(v, g) median(d[[v]][d$cronotipo %in% g], na.rm = TRUE)
+
+## 3. Modelos ajustados -----------------------------------------------------
+dm <- d
+for (f in factores) dm[[f]] <- factor(dm[[f]], levels = levels(dm[[f]]),
+                                      labels = c("No", "Sí"))
+modelos <- list(
+  sueno = linear_reg(dm, x = covariables, y = "munich_horas_semana"),
+  sjl   = linear_reg(dm, x = covariables, y = "munich_sjl"),
+  psqi  = linear_reg(dm, x = c("munich_horas_semana", "munich_sjl", covariables), y = "psqi_global")
+)
+coef_mod <- function(m, termino) plano(modelos[[m]])[x == termino]
+b_txt <- function(m, termino) {
+  k <- coef_mod(m, termino)
+  sprintf("*b* = %s, IC 95%% [%s, %s]; *p* %s", f2(k$estimate), f2(k$conf.low), f2(k$conf.high),
+          style_p(k$p.value))
+}
+
+## 4. Disfunción diurna (componente 7 del PSQI), regresión ordinal ----------
+dm$c7 <- factor(dm$psqi_c7_disfuncion, ordered = TRUE)
+ordinal <- polr(c7 ~ munich_horas_semana + munich_sjl + ho_score + edad + pantallas + medicamento,
+                data = dm, Hess = TRUE)
+b_ord <- coef(ordinal)
+se_ord <- sqrt(diag(vcov(ordinal)))[names(b_ord)]
+tab_ord <- data.table(termino = names(b_ord), or = exp(b_ord),
+                      low = exp(b_ord - qnorm(.975) * se_ord), high = exp(b_ord + qnorm(.975) * se_ord),
+                      p = 2 * pnorm(-abs(b_ord / se_ord)))
+or_txt <- function(t) {
+  k <- tab_ord[termino == t]
+  sprintf("OR = %s, IC 95%% [%s, %s]; *p* %s", f2(k$or), f2(k$low), f2(k$high), style_p(k$p))
+}
+n_ord <- nrow(model.frame(ordinal))
+
+## 5. Correlaciones y hábitos ---------------------------------------------
 cm <- corr_matrix(d, num, type = "np")
 par_cor <- function(a, b) plano(cm)[(x == a & y == b) | (x == b & y == a)]
 rho <- function(a, b) {
   r <- par_cor(a, b)
   sprintf("ρ = %s, IC 95%% [%s, %s]", fr(r$estimate), fr(r$conf.low), fr(r$conf.high))
 }
+padj_cor <- function(a, b) style_p(par_cor(a, b)$p.adjusted)
 
-## Sensibilidad
-tp <- test_many(d, "comuna", num, type = "p", p.adjust.method = "holm")
-pp <- function(v) style_p(plano(tp)[variable == v, p.adjusted])
-cp <- corr_matrix(d, num, type = "p")
-pearson <- function(a, b) {
-  r <- plano(cp)[(x == a & y == b) | (x == b & y == a)]
-  sprintf("r = %s", fr(r$estimate))
+dg <- d
+for (f in factores) dg[[f]] <- factor(dg[[f]], levels = rev(levels(dg[[f]])))
+levels(dg$pantallas) <- c("Justo antes", "Antes o no usa")
+comp <- lapply(setNames(factores, factores), function(f)
+  test_many(dg, f, desenlaces, type = "np", p.adjust.method = "holm"))
+prueba <- function(f, v) plano(comp[[f]])[variable == v]
+efecto <- function(f, v) {
+  p <- prueba(f, v)
+  sprintf("*r* = %s, IC 95%% [%s, %s]", fr(p$estimate), fr(p$conf.low), fr(p$conf.high))
 }
-cm_puq <- corr_matrix(d[d$comuna == "Punta Arenas", ], num, type = "np")
-cm_scl <- corr_matrix(d[d$comuna == "Santiago", ], num, type = "np")
-rho_ciudad <- function(cmx, a, b) fr(plano(cmx)[(x == a & y == b) | (x == b & y == a), estimate])
-gss_sp <- two_sample(d[!d$spaq_gss_prorrateado, ], comuna, spaq_gss, type = "np")
+padj <- function(f, v) style_p(prueba(f, v)$p.adjusted)
+mediana_grupo <- function(f, v, nivel) median(dg[[v]][dg[[f]] %in% nivel], na.rm = TRUE)
 
-n_ciudad <- table(d$comuna)
-edad <- d$edad[d$comuna == "Punta Arenas"]
-excl <- plano(as.data.table(d)[, .(semana = sum(mctq_excl_semana), finde = sum(mctq_excl_finde)), by = comuna])
+## 6. Sensibilidad ----------------------------------------------------------
+dg$psqi_sin_c6 <- dg$psqi_global - dg$psqi_c6_medicamentos
+med_sin_c6 <- two_sample(dg, medicamento, psqi_sin_c6, type = "np")
+cp <- corr_matrix(d, num, type = "p")
+pearson <- function(a, b) fr(plano(cp)[(x == a & y == b) | (x == b & y == a), estimate])
+cinco <- pareados[pareados$munich_dias_clases == 5, ]
+dur5 <- median(cinco$munich_horas_diff)
+
+n <- nrow(d)
 ```
 
 ## Resumen
 
-Se analizaron `r sum(n_ciudad)` adolescentes de enseñanza media, `r n_ciudad[["Punta Arenas"]]` de Punta Arenas y `r n_ciudad[["Santiago"]]` de Santiago. Después de calcular el Cuestionario de Cronotipo de Munich (MCTQ) con las mismas fórmulas en ambas ciudades y de ajustar por comparaciones múltiples, las dos ciudades difieren solo en el horario de sueño. En días de clases, los adolescentes de Punta Arenas tienen el punto medio de sueño más temprano (`r reloj(mediana("munich_msw", "Punta Arenas"))` contra `r reloj(mediana("munich_msw", "Santiago"))`) y un jetlag social mayor (mediana de `r f1(mediana("munich_sjl", "Punta Arenas"))` h contra `r f1(mediana("munich_sjl", "Santiago"))` h). No difieren en duración del sueño, matutinidad, calidad de sueño ni estacionalidad. La matutinidad se asocia a dormir más en la semana y a un horario más temprano el fin de semana, mientras que la estacionalidad no se asocia con ninguna variable de sueño. El punto que más condiciona la interpretación es el horario de clases del liceo de Santiago, que aún hay que confirmar.
+Se analizaron `r n` adolescentes de enseñanza media de Punta Arenas. En días de clases duermen una mediana de `r f1(med("munich_horas_semana"))` h, y `r bajo8_clases$k` de `r bajo8_clases$n` (`r sub(",.*", "", bajo8_clases$txt)`) duermen menos de las 8 h recomendadas para su edad. El fin de semana duermen `r f1(median(pareados$munich_horas_diff))` h más, y `r recupera` de los `r n_par` con datos de ambos tipos de día alargan su sueño. Esa diferencia se debe sobre todo a la hora de despertar: el fin de semana se acuestan `r f1(median(cambio_dormir))` h más tarde, pero se despiertan `r f1(median(cambio_despertar))` h más tarde, y ninguno se despierta antes que en días de clases. El cronotipo modula este desajuste entre el horario biológico y el escolar. Los adolescentes más vespertinos duermen menos en días de clases, aunque duermen lo mismo que el resto el fin de semana, y por eso tienen más diferencia entre tipos de día y más jetlag social. Estas asociaciones se mantienen al ajustar por edad, uso de pantallas, medicamentos, dormitorio compartido y actividad física. Una peor calidad de sueño se asocia a dormir menos en días de clases y al uso de medicamentos, y la disfunción diurna, a ser más vespertino y al uso de medicamentos.
 
 ## Datos
 
-Los participantes de Punta Arenas fueron evaluados entre marzo y junio de 2024 y tenían entre `r min(edad, na.rm = TRUE)` y `r max(edad, na.rm = TRUE)` años (media `r f1(mean(edad, na.rm = TRUE))`). Los de Santiago cursaban 3° y 4° medio en el Liceo Gabriela Mistral en 2022-2023; esa base no trae edad, sexo ni fecha de evaluación. Se midieron la calidad de sueño con el PSQI (mal dormir = puntaje global > 5), la matutinidad con la escala de Horne-Östberg, el horario de sueño con el MCTQ y la estacionalidad con el SPAQ infanto-juvenil.
+Los participantes fueron evaluados entre marzo y junio de 2024 (`r sum(months(d$fecha) == "mayo", na.rm = TRUE)` de ellos en mayo) y tenían entre `r min(d$edad, na.rm = TRUE)` y `r max(d$edad, na.rm = TRUE)` años. Respondieron un registro general sobre hábitos antes de dormir y salud, el Índice de Calidad de Sueño de Pittsburgh (PSQI; mal dormir = puntaje global > 5), la versión reducida de 5 ítems de la escala de matutinidad de Horne-Östberg, el Cuestionario de Cronotipo de Munich (MCTQ) y el Cuestionario de Perfil Estacional infanto-juvenil (SPAQ). La base no registra el sexo de los participantes.
 
-El MCTQ se calculó igual en ambas ciudades con las fórmulas de Roenneberg et al. (2003, 2012) y Wittmann et al. (2006): duración y punto medio de sueño en días de clases (MSW) y de fin de semana (MSF), punto medio del fin de semana corregido por deuda de sueño (MSFsc, el marcador de cronotipo) y jetlag social como la diferencia absoluta entre MSF y MSW, asumiendo cinco días de clases por semana. En Punta Arenas se partió de los horarios de acostarse y despertar. La planilla de Santiago no trae horarios, sino puntos medios a los que ya se había aplicado una corrección por deuda de sueño, incluso al de días de clases. Esa corrección se revirtió para recuperar MSF y MSW. La reconstrucción se puede verificar, porque el 92% a 95% de los puntos medios recuperados cae en la grilla de 5 minutos con que se reportan los horarios, contra el 22% de los valores originales. El jetlag social que traía la planilla no se usó, porque en 32 de 87 casos tenía el signo invertido o estaba expresado en fracción de día. Con el cálculo anterior, el jetlag social medio era de 3.00 h en Punta Arenas y 0.14 h en Santiago; buena parte de esa diferencia venía del cálculo y no de los datos.
-
-Las duraciones de sueño menores a 3 h o mayores a 15 h se consideraron errores de registro y se dejaron como faltantes junto con las variables que dependen de ellas, sin imputar horarios. Esto afectó a `r excl[comuna == "Punta Arenas", finde]` noches de fin de semana en Punta Arenas y a `r excl[comuna == "Santiago", semana + finde]` noches en Santiago. El índice global de estacionalidad (GSS, 11 ítems, rango 0 a 44) se prorrateó cuando faltaba un solo ítem, lo que recuperó `r sum(d$spaq_gss_prorrateado)` casos de Punta Arenas, y el criterio SAD (GSS > 18 con gravedad al menos moderada) quedó como faltante cuando faltaba el GSS, en vez de contarse como típico. Se eliminaron dos filas vacías de Santiago. Los faltantes que quedan son de origen y se concentran en Santiago (detalle en el [Anexo B](#anexo-b-tablas-complementarias)); cada análisis usa los casos completos de sus variables. El código está en `data-raw/prep-data.r`.
+El MCTQ entrega la hora de acostarse y de despertar en días de clases y en fin de semana. A partir de ellas se calcularon, con las fórmulas de Roenneberg et al. (2003, 2012) y Wittmann et al. (2006), la duración y el punto medio de sueño de cada tipo de día (MSW y MSF), el punto medio del fin de semana corregido por deuda de sueño (MSFsc, el marcador de cronotipo) y el jetlag social, la diferencia absoluta entre MSF y MSW. La duración semanal promedio se ponderó con los días de clases que declaró cada participante (`r sum(d$munich_dias_clases != 5)` declararon una cantidad distinta de cinco). Las duraciones de sueño menores a 3 h o mayores a 15 h se consideraron errores de registro y se dejaron como faltantes junto con las variables que dependen de ellas, lo que afectó a `r sum(d$mctq_excl_finde)` noches de fin de semana. El índice global de estacionalidad (GSS, 11 ítems, rango 0 a 44) se prorrateó cuando faltaba un solo ítem (`r sum(d$spaq_gss_prorrateado)` casos), y el criterio de trastorno afectivo estacional (SAD) se definió como GSS > 18 con el cambio estacional percibido como un problema al menos moderado. La categoría de matutinidad se recalculó desde el puntaje con los puntos de corte de Adan y Almirall (1991), porque la que estaba marcada en la base no coincidía con el puntaje en 3 casos, y se agrupó en vespertino, intermedio y matutino. El uso de pantallas se resumió en dos grupos: quienes las usan hasta justo antes de dormir y quienes las dejan al menos 5 minutos antes o no las usan. El código está en `data-raw/prep-data.r`.
 
 ## Análisis estadístico
 
-Varias variables continuas no siguen una distribución normal (prueba de Shapiro-Wilk), por lo que todos los análisis principales usan métodos basados en rangos y así todas las comparaciones se leen en la misma escala. Las ciudades se compararon con la prueba de Mann-Whitney y la correlación biserial por rangos (*r*) como tamaño del efecto, y las variables categóricas con χ² con corrección de Yates y la *V* de Cramér. Las asociaciones entre variables continuas se estimaron con la correlación de Spearman (ρ). Los valores *p* se ajustaron con el método de Holm dentro de cada familia de pruebas: las `r length(vars_comp)` comparaciones entre ciudades y los `r nrow(cm)` pares de correlaciones. Como análisis de sensibilidad se repitieron las comparaciones con la prueba *t* de Welch y la *g* de Hedges, las correlaciones con Pearson y las correlaciones por separado en cada ciudad. Todo se analizó en R `r as.character(getRversion())` con el paquete writR `r as.character(packageVersion("writR"))`.
+Varias variables continuas no siguen una distribución normal (prueba de Shapiro-Wilk), por lo que las comparaciones y correlaciones usan métodos basados en rangos. El sueño de días de clases y de fin de semana se comparó dentro de cada adolescente con la prueba de rangos con signo de Wilcoxon y la correlación biserial por rangos pareada (*r*; positiva cuando el valor es mayor el fin de semana) como tamaño del efecto. La proporción que duerme menos de 8 h, el mínimo recomendado entre los 13 y los 18 años (Paruthi et al., 2016), se informa con intervalos de confianza de Wilson. Como la diferencia de sueño entre tipos de día es exactamente el atraso de la hora de despertar menos el atraso de la hora de acostarse, ambos atrasos se describen por separado para ver cuál la explica. La relación del cronotipo con el tipo de día se evaluó con la correlación de Spearman (ρ) entre la matutinidad y el sueño de cada tipo de día, la diferencia entre ambos y el jetlag social.
+
+Para estimar asociaciones independientes se ajustaron modelos de regresión lineal para la duración de sueño en días de clases, el jetlag social y el PSQI global, con la matutinidad, la edad, el uso de pantallas, los medicamentos, el dormitorio compartido y la actividad física como predictores (el modelo del PSQI incluye además la duración de sueño en días de clases y el jetlag social). Los supuestos se revisaron en cada modelo, y se usaron errores estándar HC3 cuando la varianza de los residuos no era constante. La disfunción diurna (componente 7 del PSQI, de 0 a 3) se modeló con una regresión logística ordinal de odds proporcionales (Venables y Ripley, 2002) con la duración de sueño en días de clases, el jetlag social, la matutinidad, la edad, las pantallas y los medicamentos, y se informa como odds ratio (OR). Las asociaciones entre todas las variables continuas y las diferencias según hábitos (prueba de Mann-Whitney) se presentan como análisis complementarios. Los valores *p* se ajustaron con el método de Holm dentro de cada familia de pruebas: las `r length(medidas)` comparaciones pareadas, las `r length(vars_crono)` correlaciones de la matutinidad con el sueño de cada tipo de día, los `r nrow(cm)` pares de la matriz de correlaciones y las `r length(desenlaces)` variables comparadas para cada hábito; los coeficientes de los modelos no se ajustaron. Todo se analizó en R `r as.character(getRversion())` con el paquete writR `r as.character(packageVersion("writR"))` y, para el modelo ordinal, el paquete MASS.
 
 ## Resultados
 
-### Diferencias entre ciudades
+### Descripción de la muestra
 
 ```{r}
-#| label: tbl-ciudades
-#| tbl-cap: "Comparación entre ciudades. Variables continuas: mediana (RIC); categóricas: n (%) de la categoría nombrada. Puntos medios en horas desde la medianoche. p ajustado por Holm sobre las 11 comparaciones."
-focal <- c(psqi_cat = "Mal dormir", spaq_problema_cat = "Es un problema", spaq_sad_cat = "SAD")
-describir <- function(v, g) {
-  x <- d[d$comuna == g, v]
-  if (v %in% names(focal)) {
-    x <- x[!is.na(x)]
-    k <- sum(x == focal[[v]])
-    sprintf("%d (%.1f%%)", k, 100 * k / length(x))
-  } else {
-    sprintf("%s (%s)", f1(median(x, na.rm = TRUE)), f1(IQR(x, na.rm = TRUE)))
-  }
-}
-tabla <- data.frame(
-  Variable = etiquetas_es[vars_comp],
-  PUQ = sapply(vars_comp, describir, g = "Punta Arenas"),
-  SCL = sapply(vars_comp, describir, g = "Santiago"),
-  Efecto = sapply(vars_comp, function(v) gsub("\\*", "", efecto(v))),
-  p = sapply(vars_comp, function(v) sub("^= ", "", padj(v)))
+#| label: tbl-muestra
+#| tbl-cap: "Características de la muestra. Variables continuas: mediana (RIC); categóricas: n (%). Los horarios se expresan como hora del día."
+fila <- function(variable, valor, v) data.frame(Variable = variable, n = sum(!is.na(d[[v]])), Valor = valor)
+continua <- function(etq, v) fila(etq, sprintf("%s (%s)", f1(med(v)), f1(ric(v))), v)
+hora <- function(etq, v) fila(etq, sprintf("%s (%s h)", reloj(med(v)), f1(ric(v))), v)
+tabla <- rbind(
+  continua("Edad (años)", "edad"),
+  fila("Comparte dormitorio", n_pct("comparte_dormitorio", "Sí"), "comparte_dormitorio"),
+  fila("Actividad física antes de dormir", n_pct("actividad_fisica", "Sí"), "actividad_fisica"),
+  fila("Pantallas hasta justo antes de dormir", n_pct("pantallas", "Justo antes de dormir"), "pantallas"),
+  fila("Medicamento que puede afectar el sueño", n_pct("medicamento", "Sí"), "medicamento"),
+  fila("Trastorno del sueño diagnosticado", n_pct("diagnostico_sueno", "Sí"), "diagnostico_sueno"),
+  continua("PSQI global", "psqi_global"),
+  fila("Mal dormir (PSQI > 5)", n_pct("psqi_cat", "Mal dormir"), "psqi_cat"),
+  continua("Matutinidad (Horne-Östberg, 4 a 25)", "ho_score"),
+  fila("Tipo vespertino", n_pct("cronotipo", "Vespertino"), "cronotipo"),
+  fila("Tipo intermedio", n_pct("cronotipo", "Intermedio"), "cronotipo"),
+  fila("Tipo matutino", n_pct("cronotipo", "Matutino"), "cronotipo"),
+  hora("Punto medio corregido, fin de semana (MSFsc)", "munich_msfsc"),
+  continua("Jetlag social (h)", "munich_sjl"),
+  continua("Estacionalidad global (GSS, 0 a 44)", "spaq_gss"),
+  fila("Cambio estacional percibido como problema", n_pct("spaq_problema_cat", "Es un problema"), "spaq_problema_cat"),
+  fila("Criterio SAD", n_pct("spaq_sad_cat", "SAD"), "spaq_sad_cat")
 )
-kable(tabla, row.names = FALSE,
-      col.names = c("Variable", sprintf("Punta Arenas (n = %d)", n_ciudad[["Punta Arenas"]]),
-                    sprintf("Santiago (n = %d)", n_ciudad[["Santiago"]]),
-                    "Tamaño del efecto", "p ajustado"))
+kable(tabla, row.names = FALSE, col.names = c("Variable", "n", "Valor"))
 ```
 
-Lo que distingue a las dos ciudades es el horario de sueño y no su duración. En días de clases, el punto medio de sueño es más temprano en Punta Arenas que en Santiago (`r efecto("munich_msw")`; *p* ajustado `r padj("munich_msw")`). El fin de semana la diferencia se invierte y se achica: el punto medio corregido es de `r reloj(mediana("munich_msfsc", "Punta Arenas"))` en Punta Arenas y `r reloj(mediana("munich_msfsc", "Santiago"))` en Santiago, una diferencia que no se sostiene tras el ajuste (*p* ajustado `r padj("munich_msfsc")`). Como resultado, los adolescentes de Punta Arenas cambian mucho más su horario entre la semana y el fin de semana, y su jetlag social es claramente mayor (`r efecto("munich_sjl")`; *p* ajustado `r padj("munich_sjl")`). Las horas de sueño, en cambio, son similares en ambas ciudades tanto en días de clases como el fin de semana (@fig-horario).
+Cuatro de cada cinco adolescentes tienen un puntaje de PSQI compatible con mal dormir, y el componente con peor puntaje es la disfunción diurna: `r n_pct("psqi_c7_disfuncion", 2:3)` puntúan 2 o más (@tbl-psqi). En matutinidad predomina el tipo intermedio y, entre los extremos, el vespertino es más frecuente que el matutino. Casi todos usan pantallas antes de dormir, y la mitad lo hace hasta el momento de dormirse.
 
-La proporción de mal dormir y la matutinidad mostraron diferencias sin ajustar (*p* = `r sub("^= ", "", pcru("psqi_cat"))` y *p* = `r sub("^= ", "", pcru("ho_score"))`) que desaparecen al corregir por comparaciones múltiples, por lo que conviene presentarlas como tendencias. La estacionalidad no difiere entre ciudades en ninguno de sus tres indicadores.
+### Sueño en días de clases y fin de semana
 
 ```{r}
-#| label: fig-horario
-#| fig-cap: "Horario de sueño por ciudad: punto medio en días de clases y jetlag social. El rombo marca la mediana."
-#| layout-ncol: 2
-#| fig-subcap: ["Punto medio, días de clases", "Jetlag social"]
-#| fig-width: 4.5
-#| fig-height: 4.5
-grafico_ciudad("munich_msw", "Punto medio de sueño, días de clases", "Hora", hora = TRUE)
-grafico_ciudad("munich_sjl", "Jetlag social", "Horas")
+#| label: tbl-pareada
+#| tbl-cap: "Sueño en días de clases y fin de semana en los adolescentes con datos de ambos tipos de día. Mediana (RIC); horarios como hora del día. r: correlación biserial por rangos pareada, positiva cuando el valor es mayor el fin de semana; p ajustado por Holm sobre las 4 comparaciones."
+valor_dia <- function(m, cual) {
+  v <- columnas(medidas[[m]])[cual]
+  if (m == "duracion") sprintf("%s (%s)", f1(med(v, pareados)), f1(ric(v, pareados)))
+  else sprintf("%s (%s h)", reloj(med(v, pareados)), f1(ric(v, pareados)))
+}
+ic_r <- function(r) if (round(r$conf.low, 2) == round(r$conf.high, 2)) "no estimable" else sprintf("[%s, %s]", fr(r$conf.low), fr(r$conf.high))
+tab_par <- data.frame(
+  Medida = nombres_medidas,
+  Clases = sapply(names(medidas), valor_dia, cual = 2),
+  Finde = sapply(names(medidas), valor_dia, cual = 1),
+  Cambio = sapply(names(medidas), function(m) sprintf("%s h", f1(median(dif(m))))),
+  r = sapply(par_res, function(r) fr(r$estimate)),
+  IC = sapply(par_res, ic_r),
+  p = sapply(par_p, function(p) sin_igual(style_p(p)))
+)
+kable(tab_par, row.names = FALSE,
+      col.names = c("Medida", sprintf("Días de clases (n = %d)", n_par), "Fin de semana",
+                    "Cambio (mediana)", "r", "IC 95%", "p ajustado"))
 ```
 
-### Correlaciones
+Entre semana y fin de semana cambian todas las medidas de sueño (@tbl-pareada). En días de clases los adolescentes duermen una mediana de `r f1(med("munich_horas_semana", pareados))` h y el fin de semana `r f1(med("munich_horas_finde", pareados))` h (*r* = `r fr(par_res$duracion$estimate)`, IC 95% [`r fr(par_res$duracion$conf.low)`, `r fr(par_res$duracion$conf.high)`]; *p* ajustado `r style_p(par_p[["duracion"]])`). De los `r n_par` adolescentes, `r recupera` duermen más el fin de semana, la mitad de ellos al menos `r f1(median(pareados$munich_horas_diff[pareados$munich_horas_diff > 0]))` h más, y solo `r pierde` duermen menos (@fig-pareada).
 
-La matutinidad es la variable que más se relaciona con el sueño (@fig-correlaciones). Los adolescentes más matutinos duermen más en días de clases (`r rho("ho_score", "munich_horas_semana")`), tienen un punto medio corregido del fin de semana más temprano (`r rho("ho_score", "munich_msfsc")`) y menos jetlag social (`r rho("ho_score", "munich_sjl")`), todas con *p* ajustado < .01. La estacionalidad, en cambio, no se correlaciona con ninguna variable de sueño ni con la matutinidad (*p* ajustado = 1 en todos los pares). Las correlaciones fuertes entre variables del MCTQ, como la de las horas del fin de semana con la diferencia de horas, se deben en buena parte a que unas se calculan a partir de otras.
+El déficit de sueño se concentra en los días de clases. De los `r bajo8_clases$n` adolescentes, `r bajo8_clases$k` duermen menos de 8 h en días de clases (`r bajo8_clases$txt`) y `r bajo7_clases$k` menos de 7 h (`r bajo7_clases$txt`), mientras que el fin de semana solo `r bajo8_finde$k` de `r bajo8_finde$n` duermen menos de 8 h (`r bajo8_finde$txt`).
+
+```{r}
+#| label: fig-pareada
+#| fig-cap: "Duración de sueño de cada adolescente en días de clases y fin de semana. Cada línea une las dos noches de un adolescente; la banda gris marca las 8 a 10 h recomendadas entre los 13 y los 18 años, y el rombo, la mediana."
+#| fig-width: 5.5
+#| fig-height: 4.8
+dur <- data.frame(id = rep(pareados$id, 2),
+                  dia = factor(rep(c("Días de clases", "Fin de semana"), each = n_par),
+                               levels = c("Días de clases", "Fin de semana")),
+                  horas = c(pareados$munich_horas_semana, pareados$munich_horas_finde))
+set.seed(1)
+dur$x <- as.numeric(dur$dia) + rep(runif(n_par, -0.08, 0.08), 2)
+medianas <- aggregate(horas ~ dia, dur, median)
+ggplot(dur, aes(x, horas)) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 8, ymax = 10, fill = "grey85", alpha = 0.6) +
+  geom_line(aes(group = id), colour = "grey55", alpha = 0.35, linewidth = 0.35) +
+  geom_point(aes(colour = dia), size = 1.4, alpha = 0.7) +
+  geom_point(data = medianas, aes(as.numeric(dia), horas), shape = 23, size = 4, fill = "white",
+             colour = "black", stroke = 0.8) +
+  scale_colour_manual(values = colores_dia, guide = "none") +
+  scale_x_continuous(breaks = 1:2, labels = levels(dur$dia), expand = expansion(add = 0.4)) +
+  scale_y_continuous(breaks = seq(0, 16, 2)) +
+  labs(x = NULL, y = "Horas de sueño") +
+  theme_writr() +
+  theme(axis.text = element_text(size = 11), axis.title = element_text(size = 12))
+```
+
+### Acostarse tarde o despertar temprano
+
+La diferencia de sueño entre los dos tipos de día es igual al atraso de la hora de despertar menos el atraso de la hora de acostarse, y en esta muestra la hora de despertar es la que más se mueve. El fin de semana los adolescentes se acuestan una mediana de `r f1(median(cambio_dormir))` h más tarde (de las `r reloj(med("munich_dormir_semana", pareados))` a la `r reloj(med("munich_dormir_finde", pareados))`), pero se despiertan `r f1(median(cambio_despertar))` h más tarde (de las `r reloj(med("munich_despertar_semana", pareados))` a las `r reloj(med("munich_despertar_finde", pareados))`). En promedio, el atraso al despertar (`r f1(mean(cambio_despertar))` h) supera al atraso al acostarse (`r f1(mean(cambio_dormir))` h) en las `r f1(mean(pareados$munich_horas_diff))` h que duermen de más. Ninguno se despierta antes el fin de semana que en días de clases: `r sum(cambio_despertar > 0)` lo hacen más tarde y `r sum(cambio_despertar == 0)` a la misma hora, por lo que el tamaño del efecto de la hora de despertar es máximo y su intervalo no se puede estimar. En días de clases, el sueño queda limitado por una hora de despertar temprana y poco variable (RIC de `r f1(ric("munich_despertar_semana", pareados))` h), que contrasta con una hora de acostarse tardía y más dispersa (@fig-ventana).
+
+```{r}
+#| label: fig-ventana
+#| fig-cap: "Horario de sueño según el tipo de día y el cronotipo, en los adolescentes con datos de ambos tipos de día. Cada barra va de la mediana de la hora de acostarse a la mediana de la hora de despertar; el número es la mediana de horas de sueño."
+#| fig-width: 7
+#| fig-height: 3.8
+ventana <- rbindlist(lapply(levels(d$cronotipo), function(g) {
+  x <- pareados[pareados$id %in% d$id[d$cronotipo %in% g], ]
+  data.table(cronotipo = g,
+             dia = c("Días de clases", "Fin de semana"),
+             inicio = c(median(x$munich_dormir_semana), median(x$munich_dormir_finde)),
+             fin = c(median(x$munich_despertar_semana), median(x$munich_despertar_finde)),
+             horas = c(median(x$munich_horas_semana), median(x$munich_horas_finde)),
+             n = nrow(x))
+}))
+ventana[, cronotipo := factor(sprintf("%s (n = %d)", cronotipo, n),
+                              levels = rev(unique(sprintf("%s (n = %d)", cronotipo, n))))]
+ventana[, dia := factor(dia, levels = c("Fin de semana", "Días de clases"))]
+ggplot(ventana, aes(y = dia, colour = dia)) +
+  geom_segment(aes(x = inicio, xend = fin, yend = dia), linewidth = 7, lineend = "butt") +
+  geom_text(aes(x = (inicio + fin) / 2, label = paste(f1(horas), "h")), colour = "white",
+            size = 3.6, fontface = "bold") +
+  facet_wrap(~ cronotipo, ncol = 1, strip.position = "left") +
+  scale_colour_manual(values = colores_dia, guide = "none") +
+  scale_x_continuous(breaks = seq(-2, 12, 2), labels = reloj, limits = c(-2.5, 12)) +
+  labs(x = "Hora del día", y = NULL) +
+  theme_writr() +
+  theme(strip.placement = "outside", strip.text.y.left = element_text(angle = 0, hjust = 1, size = 10),
+        axis.text = element_text(size = 10), panel.spacing = unit(0.4, "lines"))
+```
+
+### Cronotipo y tipo de día
+
+El cronotipo pesa en días de clases y no el fin de semana. Los adolescentes más matutinos duermen más en días de clases (`r rho_crono("munich_horas_semana")`), pero su sueño del fin de semana no difiere del de los vespertinos (`r rho_crono("munich_horas_finde")`). Por eso los más vespertinos tienen una diferencia mayor entre tipos de día (`r rho_crono("munich_horas_diff")`) y más jetlag social (`r rho_crono("munich_sjl")`). En los grupos de cronotipo, los vespertinos duermen una mediana de `r f1(med_grupo("munich_horas_semana", "Vespertino"))` h en días de clases, contra `r f1(med_grupo("munich_horas_semana", "Matutino"))` h los matutinos, y su jetlag social es de `r f1(med_grupo("munich_sjl", "Vespertino"))` h, contra `r f1(med_grupo("munich_sjl", "Matutino"))` h (@fig-ventana). La matutinidad también se asocia a un punto medio más temprano en días de clases (`r rho("ho_score", "munich_msw")`) y el fin de semana (`r rho("ho_score", "munich_msfsc")`), ambos con *p* ajustado < .001 en la matriz de correlaciones (@fig-correlaciones).
+
+### Asociaciones ajustadas
+
+```{r}
+#| label: tbl-modelos
+#| tbl-cap: "Regresiones lineales: coeficiente b (IC 95%) de cada predictor, con los demás constantes. Matutinidad por punto de la escala; edad por año; hábitos y medicamentos, Sí contra No. En negrita, p < .05."
+nombres_pred <- c(munich_horas_semana = "Duración de sueño, días de clases (h)",
+                  munich_sjl = "Jetlag social (h)", ho_score = "Matutinidad (punto)",
+                  edad = "Edad (año)", `pantallas [Sí]` = "Pantallas hasta justo antes de dormir",
+                  `medicamento [Sí]` = "Medicamento que puede afectar el sueño",
+                  `comparte_dormitorio [Sí]` = "Comparte dormitorio",
+                  `actividad_fisica [Sí]` = "Actividad física antes de dormir")
+celda_b <- function(m, t) {
+  k <- coef_mod(m, t)
+  if (nrow(k) == 0) return("")
+  txt <- sprintf("%s (%s, %s)", f2(k$estimate), f2(k$conf.low), f2(k$conf.high))
+  if (k$p.value < .05) paste0("**", txt, "**") else txt
+}
+tab_mod <- data.frame(Predictor = nombres_pred,
+                      sapply(names(modelos), function(m) sapply(names(nombres_pred), celda_b, m = m)))
+ajuste <- sapply(modelos, function(m) { f <- attr(m, "info")$fit; sprintf("%d / %s", f$n, fr(f$adj.r2)) })
+tab_mod <- rbind(tab_mod, data.frame(Predictor = "n / R² ajustado", t(ajuste)))
+kable(tab_mod, row.names = FALSE,
+      col.names = c("Predictor", "Sueño en días de clases (h)", "Jetlag social (h)", "PSQI global"))
+```
+
+Las asociaciones del cronotipo se mantienen al ajustar por edad, uso de pantallas, medicamentos, dormitorio compartido y actividad física (@tbl-modelos). Cada punto de matutinidad se asocia a dormir más en días de clases (`r b_txt("sueno", "ho_score")`) y a menos jetlag social (`r b_txt("sjl", "ho_score")`). Una vez que se considera la matutinidad, el uso de pantallas ya no se asocia con el sueño en días de clases (`r b_txt("sueno", "pantallas [Sí]")`). En el modelo del PSQI, dormir menos en días de clases (`r b_txt("psqi", "munich_horas_semana")`) y tomar medicamentos que pueden afectar el sueño (`r b_txt("psqi", "medicamento [Sí]")`) se asocian de forma independiente a peor calidad de sueño, mientras que el jetlag social y la matutinidad no. La edad no se asocia con ninguno de los tres desenlaces.
+
+### Disfunción diurna
+
+```{r}
+#| label: tbl-ordinal
+#| tbl-cap: "Regresión logística ordinal de la disfunción diurna (componente 7 del PSQI, 0 a 3). OR > 1 indica más disfunción. En negrita, p < .05."
+nombres_ord <- c(munich_horas_semana = "Duración de sueño, días de clases (h)",
+                 munich_sjl = "Jetlag social (h)", ho_score = "Matutinidad (punto)",
+                 edad = "Edad (año)", pantallasSí = "Pantallas hasta justo antes de dormir",
+                 medicamentoSí = "Medicamento que puede afectar el sueño")
+tab_o <- tab_ord[match(names(nombres_ord), termino)]
+negrita <- function(txt, p) ifelse(p < .05, paste0("**", txt, "**"), txt)
+kable(data.frame(Predictor = nombres_ord,
+                 OR = negrita(sprintf("%s (%s, %s)", f2(tab_o$or), f2(tab_o$low), f2(tab_o$high)), tab_o$p),
+                 p = sin_igual(sapply(tab_o$p, style_p))),
+      row.names = FALSE, col.names = c("Predictor", "OR (IC 95%)", "p"))
+```
+
+La disfunción diurna, que agrupa la somnolencia durante actividades y la falta de ánimo para hacer las cosas, se asocia al cronotipo y a los medicamentos (@tbl-ordinal, n = `r n_ord`). Cada punto de matutinidad reduce las odds de un nivel mayor de disfunción (`r or_txt("ho_score")`), y tomar medicamentos que pueden afectar el sueño las aumenta (`r or_txt("medicamentoSí")`). Dormir más en días de clases va en la dirección de menos disfunción, aunque sin alcanzar significación (`r or_txt("munich_horas_semana")`), y el jetlag social, la edad y el uso de pantallas no se asocian.
+
+### Otras asociaciones
 
 ```{r}
 #| label: fig-correlaciones
-#| fig-cap: "Correlaciones de Spearman entre las variables continuas. Sueño: duración de sueño (h); MSW: punto medio en días de clases; MSFsc: punto medio corregido del fin de semana; GSS: índice global de estacionalidad."
+#| fig-cap: "Correlaciones de Spearman entre las variables continuas. PSQI: puntaje global (más alto, peor calidad); Sueño: duración de sueño (h); MSW: punto medio en días de clases; MSFsc: punto medio corregido del fin de semana; GSS: índice global de estacionalidad."
 #| fig-width: 6.5
 #| fig-height: 5.5
-grafico_cor(cm, "Correlaciones de Spearman")
+plot(cm, title = "Correlaciones de Spearman") +
+  scale_x_discrete(labels = acortar) +
+  scale_y_discrete(labels = acortar) +
+  labs(subtitle = "* p ajustado por Holm < .05") +
+  theme(axis.text.x = element_text(angle = 35, hjust = 1), axis.text = element_text(size = 11))
 ```
+
+En la matriz de correlaciones (@fig-correlaciones), un PSQI más alto se asocia a dormir menos (`r rho("psqi_global", "munich_horas_semana")`; *p* ajustado `r padj_cor("psqi_global", "munich_horas_semana")`) y más tarde (`r rho("psqi_global", "munich_msw")`; *p* ajustado `r padj_cor("psqi_global", "munich_msw")`) en días de clases. La estacionalidad no se asocia con ninguna variable del horario de sueño, y la edad, con ninguna variable. Las correlaciones entre variables del MCTQ que se calculan unas a partir de otras, como la del punto medio corregido del fin de semana con el jetlag social, son altas por construcción.
+
+Entre los hábitos (@tbl-factores), quienes usan pantallas hasta el momento de dormirse son menos matutinos (mediana de `r mediana_grupo("pantallas", "ho_score", "Justo antes")` contra `r mediana_grupo("pantallas", "ho_score", "Antes o no usa")` puntos; `r efecto("pantallas", "ho_score")`; *p* ajustado `r padj("pantallas", "ho_score")`), y quienes toman medicamentos que pueden afectar el sueño tienen peor PSQI (mediana de `r mediana_grupo("medicamento", "psqi_global", "Sí")` contra `r mediana_grupo("medicamento", "psqi_global", "No")`; `r efecto("medicamento", "psqi_global")`; *p* ajustado `r padj("medicamento", "psqi_global")`). Compartir dormitorio, la actividad física antes de dormir y tener un trastorno del sueño diagnosticado no se asocian con ninguna variable tras el ajuste.
 
 ### Análisis de sensibilidad
 
-Los resultados no dependen del método. Con la prueba *t* de Welch, las únicas diferencias entre ciudades que se sostienen siguen siendo el punto medio en días de clases y el jetlag social (ambas con *p* ajustado `r pp("munich_sjl")`), mientras que la matutinidad (*p* ajustado `r pp("ho_score")`) y el punto medio corregido del fin de semana (*p* ajustado `r pp("munich_msfsc")`) quedan sobre .05. Con Pearson, las correlaciones de la matutinidad mantienen su tamaño (`r pearson("ho_score", "munich_horas_semana")` con la duración en días de clases, `r pearson("ho_score", "munich_msfsc")` con MSFsc y `r pearson("ho_score", "munich_sjl")` con el jetlag social). Analizada cada ciudad por separado, la asociación entre matutinidad y MSFsc aparece en ambas (ρ = `r rho_ciudad(cm_puq, "ho_score", "munich_msfsc")` en Punta Arenas y ρ = `r rho_ciudad(cm_scl, "ho_score", "munich_msfsc")` en Santiago) y la estacionalidad sigue sin correlacionarse con el sueño. Excluir los casos con GSS prorrateado tampoco cambia la comparación de estacionalidad (*r* = `r fr(gss_sp$estimate)`, IC 95% [`r fr(gss_sp$conf.low)`, `r fr(gss_sp$conf.high)`], *p* `r style_p(gss_sp$p.value)`). Las tablas están en el [Anexo B](#anexo-b-tablas-complementarias).
+Los resultados no dependen de las decisiones de análisis. Restringida a los `r nrow(cinco)` adolescentes que declararon cinco días de clases, la mediana de la diferencia de sueño entre tipos de día es la misma (`r f1(dur5)` h). Con Pearson, las correlaciones de la matutinidad con el punto medio en días de clases (*r* = `r pearson("ho_score", "munich_msw")`) y el fin de semana (*r* = `r pearson("ho_score", "munich_msfsc")`) mantienen su tamaño, igual que las del PSQI con la duración (*r* = `r pearson("psqi_global", "munich_horas_semana")`) y el punto medio en días de clases (*r* = `r pearson("psqi_global", "munich_msw")`). El PSQI incluye un componente sobre uso de medicamentos para dormir; al restarlo del puntaje global, la diferencia según medicamentos se mantiene (*r* = `r fr(med_sin_c6$estimate)`, IC 95% [`r fr(med_sin_c6$conf.low)`, `r fr(med_sin_c6$conf.high)`], *p* `r style_p(med_sin_c6$p.value)`).
 
 ## Anexo A: texto para el manuscrito {#anexo-a-texto-para-el-manuscrito}
 
-Texto generado por writR a partir de los mismos análisis, en inglés y listo para adaptar.
+Texto generado por writR a partir de los mismos análisis, en inglés y listo para adaptar. La oración sobre el modelo ordinal se escribió a mano, porque writR no ajusta ese modelo.
 
 ```{r}
 #| label: ingles
-d_en <- d
-d_en$psqi_cat <- factor(d_en$psqi_cat, labels = c("Good sleeper", "Poor sleeper"))
-d_en$spaq_problema_cat <- factor(d_en$spaq_problema_cat, labels = c("No", "Yes"))
-d_en$spaq_sad_cat <- factor(d_en$spaq_sad_cat, labels = c("No", "Yes"))
-
 etiquetas_en <- c(
-  comuna = "city", psqi_cat = "PSQI category", ho_score = "morningness (Horne-Östberg score)",
-  munich_horas_semana = "sleep duration on school days", munich_horas_finde = "sleep duration on free days",
-  munich_horas_diff = "free minus school-day sleep duration", munich_msw = "mid-sleep on school days",
-  munich_msfsc = "sleep-corrected mid-sleep on free days", munich_sjl = "social jetlag",
-  spaq_gss = "global seasonality score", spaq_problema_cat = "seasonal changes perceived as a problem",
-  spaq_sad_cat = "SAD criterion"
+  valor = "sleep duration", dia = "type of day",
+  ho_score = "morningness (Horne-Östberg score)", edad = "age",
+  munich_horas_semana = "sleep duration on school days", munich_sjl = "social jetlag",
+  pantallas = "screen use until sleep onset", medicamento = "medication that may affect sleep",
+  comparte_dormitorio = "sharing a bedroom", actividad_fisica = "physical activity before bed",
+  psqi_global = "PSQI global score"
 )
 options(writR.labels = etiquetas_en)
-
-## methods_text() no aplica las etiquetas: se reemplazan los nombres
-## y se corrige una concordancia ("counts was checked") de writR 2.0.0
-etiquetar <- function(txt) {
-  for (v in names(etiquetas_en)[order(-nchar(names(etiquetas_en)))]) {
-    txt <- gsub(v, etiquetas_en[[v]], txt, fixed = TRUE)
-  }
-  gsub("expected cell counts was checked", "expected cell counts were checked", txt, fixed = TRUE)
-}
+dur_en <- largo("duracion", dias = c("free days", "school days"))
+par_en <- two_sample(dur_en, dia, valor, rowid = id, paired = TRUE, type = "np")
+dm_en <- dm
+mod_en <- linear_reg(dm_en, x = covariables, y = "munich_sjl")
+mt_par <- methods_text(par_en)
+mt_mod <- methods_text(mod_en)
 sin_software <- function(txt) sub(" Analyses were run in R[^.]*\\.\\d[^.]*\\.\\d[^)]*\\)[^.]*\\.\\d[^.]*\\.\\d[^)]*\\)\\.", "", txt)
-
-t1_en <- table_one(d_en, "comuna", vars_comp, type = "np", p.adjust.method = "holm")
-cm_en <- corr_matrix(d_en, num, type = "np")
-res_en <- attr(attr(t1_en, "tests"), "results")
-mt_comp <- methods_text(t1_en)
-mt_cor <- methods_text(cm_en)
+k_ho <- coef_mod("sjl", "ho_score")
 ```
 
-**Statistical analysis.** `r sin_software(etiquetar(mt_comp$text))` `r etiquetar(mt_cor$text)`
+**Statistical analysis.** `r sin_software(mt_par$text)` The proportion of adolescents sleeping less than the recommended 8 h (Paruthi et al., 2016) was reported with Wilson confidence intervals. `r mt_mod$text` Daytime dysfunction (PSQI component 7) was modelled with a proportional-odds ordinal logistic regression (Venables & Ripley, 2002) and reported as odds ratios.
 
-**Results.** `r results_text(res_en[["munich_msw"]], markdown = TRUE)` `r results_text(res_en[["munich_sjl"]], markdown = TRUE)`
+**Results.** `r results_text(par_en, markdown = TRUE)` Overall, `r sub(",.*", "", bajo8_clases$txt)` of adolescents slept less than 8 h on school days (95% CI [`r sub(".*\\[", "", sub("\\]", "", bajo8_clases$txt))`]), compared with `r sub(",.*", "", bajo8_finde$txt)` on free days. Holding age and the other covariates constant, each point of morningness was associated with `r f2(abs(k_ho$estimate))` h less social jetlag (*b* = `r f2(k_ho$estimate)`, 95% CI [`r f2(k_ho$conf.low)`, `r f2(k_ho$conf.high)`], *p* `r style_p(k_ho$p.value)`).
 
 **References.**
 
 ```{r}
 #| results: asis
-refs <- sort(unique(c(mt_comp$references, mt_cor$references)))
+extra <- c("Paruthi, S., Brooks, L. J., D'Ambrosio, C., Hall, W. A., Kotagal, S., Lloyd, R. M., Malow, B. A., Maski, K., Nichols, C., Quan, S. F., Rosen, C. L., Troester, M. M., & Wise, M. S. (2016). Recommended amount of sleep for pediatric populations: A consensus statement of the American Academy of Sleep Medicine. *Journal of Clinical Sleep Medicine*, 12(6), 785-786. https://doi.org/10.5664/jcsm.5866",
+           "Venables, W. N., & Ripley, B. D. (2002). *Modern applied statistics with S* (4th ed.). Springer. https://doi.org/10.1007/978-0-387-21706-2",
+           "Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association*, 22(158), 209-212. https://doi.org/10.1080/01621459.1927.10502953")
+refs <- sort(unique(c(mt_par$references, mt_mod$references, extra)))
 cat(paste0("- ", refs), sep = "\n")
 options(writR.labels = etiquetas_es)
 ```
@@ -271,36 +477,38 @@ options(writR.labels = etiquetas_es)
 ## Anexo B: tablas complementarias {#anexo-b-tablas-complementarias}
 
 ```{r}
-#| label: tbl-completitud
-#| tbl-cap: "Casos con dato válido por variable y ciudad."
-compl <- as.data.table(d)[, lapply(.SD, function(x) sum(!is.na(x))), by = comuna, .SDcols = vars_comp]
-compl <- dcast(melt(compl, id.vars = "comuna"), variable ~ comuna)
-compl$variable <- etiquetas_es[as.character(compl$variable)]
-kable(compl, col.names = c("Variable", "Punta Arenas", "Santiago"))
+#| label: tbl-psqi
+#| tbl-cap: "Componentes del PSQI (0 a 3, más alto es peor): media y n (%) con puntaje de 2 o más."
+comp_psqi <- c(psqi_c1_calidad = "Calidad subjetiva", psqi_c2_latencia = "Latencia",
+               psqi_c3_duracion = "Duración", psqi_c4_eficiencia = "Eficiencia habitual",
+               psqi_c5_alteraciones = "Alteraciones", psqi_c6_medicamentos = "Uso de medicamentos",
+               psqi_c7_disfuncion = "Disfunción diurna")
+kable(data.frame(
+  Componente = comp_psqi,
+  Media = sapply(names(comp_psqi), function(v) f1(mean(d[[v]], na.rm = TRUE))),
+  Alto = sapply(names(comp_psqi), function(v) n_pct(v, 2:3))
+), row.names = FALSE, col.names = c("Componente", "Media", "Puntaje ≥ 2"))
 ```
 
 ```{r}
-#| label: tbl-welch
-#| tbl-cap: "Sensibilidad: comparación entre ciudades con la prueba t de Welch y g de Hedges (p ajustado por Holm)."
-kable(report_table(tp, markdown = TRUE)[, -2],
-      col.names = c("Variable", "Estadístico", "p ajustado", "Tamaño del efecto", "IC 95%"))
+#| label: tbl-factores
+#| tbl-cap: "Diferencias según hábitos y características (prueba de Mann-Whitney): correlación biserial por rangos (r) y p ajustado por Holm sobre las 8 variables de cada columna. r > 0 indica valores más altos en el grupo expuesto. En negrita, p ajustado < .05."
+celda <- function(f, v) {
+  p <- prueba(f, v)
+  txt <- sprintf("%s (%s)", fr(p$estimate), sin_igual(style_p(p$p.adjusted)))
+  if (p$p.adjusted < .05) paste0("**", txt, "**") else txt
+}
+n_expuestos <- sapply(factores, function(f) sum(dg[[f]] == levels(dg[[f]])[1], na.rm = TRUE))
+tab_f <- data.frame(Variable = etiquetas_es[desenlaces],
+                    sapply(factores, function(f) sapply(desenlaces, celda, f = f)))
+kable(tab_f, row.names = FALSE,
+      col.names = c("Variable", sprintf("%s (n = %d)", c("Comparte dormitorio", "Actividad física",
+                    "Pantallas justo antes", "Medicamento", "Diagnóstico"), n_expuestos)))
 ```
 
 ```{r}
 #| label: tbl-spearman
-#| tbl-cap: "Correlaciones de Spearman, muestra completa (p ajustado por Holm)."
-tab_cor <- report_table(cm, markdown = TRUE)[, -2]
-tab_cor$Effect <- sub(" and ", " y ", tab_cor$Effect, fixed = TRUE)
-kable(tab_cor,
-      col.names = c("Par de variables", "Estadístico", "p ajustado", "Tamaño del efecto", "IC 95%"))
-```
-
-```{r}
-#| label: fig-cor-ciudad
-#| fig-cap: "Sensibilidad: correlaciones de Spearman en cada ciudad (abreviaturas como en la Figura 2)."
-#| fig-subcap: ["Punta Arenas", "Santiago"]
-#| fig-width: 6.5
-#| fig-height: 5.5
-grafico_cor(cm_puq, "Punta Arenas")
-grafico_cor(cm_scl, "Santiago")
+#| tbl-cap: "Correlaciones de Spearman entre las variables continuas (p ajustado por Holm sobre los 36 pares). Las correlaciones de la matutinidad con el sueño de cada tipo de día y el jetlag social se ajustaron además como una familia propia de 4 pruebas en la sección Cronotipo y tipo de día."
+tab_cor <- report_table(cm, markdown = TRUE, lang = "es")
+kable(tab_cor[, c(1, 4, 5, 6)])
 ```
