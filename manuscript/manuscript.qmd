@@ -1,0 +1,271 @@
+---
+title: ""
+bibliography: "misc/ref.bib"
+csl: "misc/taylor-and-francis-council-of-science-editors-author-date.csl"
+format:
+  docx:
+    reference-doc: "ref.docx"
+---
+
+**Title**: Sleeping Against the Clock: Chronotype-Related Sleep Restriction in Adolescents Living in Subantarctic Patagonia
+
+**Running title**: Chronotype and school-day sleep in Patagonia
+
+**Authors**: Evelyn Vanessa Heffling Runco^1^, Constanza Nicol Castillo Riffo^1^, David Enrique Paillán Raipane^1^, Catalina Isidora Díaz Villegas^1^, Claudia Estada-Goic^2^, Matías Castillo-Aguilar^1^, Cristian Núñez-Espinosa^1^ \*
+
+::: {custom-style="Afiliation"}
+^1^ Escuela de Medicina, Universidad de Magallanes (UMAG), Punta Arenas, Chile.
+
+^2^ Departamento de Psicología, Facultad de Ciencias Sociales, Universidad de Magallanes (UMAG), Punta Arenas, Chile.
+:::
+
+### \*Correspondence
+
+Cristian Núñez-Espinosa, Escuela de Medicina, Universidad de Magallanes, Punta Arenas, Chile. e-mail: [cristian.nunez\@umag.cl](mailto:cristian.nunez@umag.cl). Address: Avenida Bulnes 01855, Box 113-D. Phone: +56 61 2201411.
+
+{{< pagebreak >}}
+
+## Abstract
+
+Adolescents with later circadian preferences may be particularly vulnerable to sleep restriction when social schedules require early awakening. We examined school-day and weekend sleep patterns, chronotype, social jetlag, and daytime dysfunction in 129 adolescents aged 14–18 years residing in Punta Arenas, Chile (approximately 53°S). This cross-sectional questionnaire study used the Munich ChronoType Questionnaire, the reduced Morningness–Eveningness Questionnaire, the Pittsburgh Sleep Quality Index (PSQI), and the child/adolescent Seasonal Pattern Assessment Questionnaire. We performed paired comparisons and multivariable regression. Median reported sleep duration was 6.5 h on school days and 9.5 h on weekends (n = 123; median paired increase, 2.5 h; rank-biserial r = 0.92; adjusted p \< 0.001). The proportion reporting \<8 h was 75% on school days and 15% on weekends. Mean wake-up delay on weekends (4.1 h) exceeded bedtime delay (1.6 h). Greater morningness was independently associated with longer school-day sleep (b = 0.09 h/point, 95% CI 0.02–0.16) and less social jetlag (b = −0.11 h/point, 95% CI −0.19 to −0.04). Longer school-day sleep was associated with lower PSQI scores (b = −0.52 points/h, 95% CI −0.94 to −0.11), and greater morningness with lower odds of more severe daytime dysfunction (OR = 0.89 per point, 95% CI 0.81–0.99). These findings are consistent with a mismatch between circadian preferences and school-day schedules, particularly among evening-oriented adolescents. Longitudinal studies with objective sleep and light measurements and documented school schedules are needed to establish the mechanisms underlying these patterns.
+
+**Keywords**: adolescence; chronotype; social jetlag; sleep duration; school days; circadian preference; high southern latitudes
+
+{{< pagebreak >}}
+
+# Introduction
+
+Adolescence is a developmental period characterized by changes in the temporal regulation of sleep. During puberty, sleep timing shifts later as homeostatic sleep pressure accumulates more slowly, while sleep requirements remain substantial. Social opportunities and academic obligations can further constrain the time available for sleep [@carskadon2011; @crowley2018]. The American Academy of Sleep Medicine recommends 8–10 h of sleep per 24 h for individuals aged 13–18 years [@paruthi2016].
+
+The distinction between biological and social time provides a useful framework for understanding this vulnerability. Chronotype reflects interindividual variation in temporal preference and habitual sleep timing, whereas social schedules can impose sleep–wake patterns that do not align with those preferences. The discrepancy in midsleep between days with and without social obligations is commonly operationalized as social jetlag [@roenneberg2003; @wittmann2006]. In adolescents, relatively early school schedules may impose a greater constraint on those with later circadian preferences. A recent systematic review and meta-analysis linked later school start times to longer sleep and lower social jetlag [@rodriguezferrante2024meta]. Yet sleep timing and sleep duration need not represent the same dimension of circadian vulnerability.
+
+A school-day–weekend contrast can help identify the temporal characteristics of sleep restriction. Extended sleep on weekends may reflect deferred awakening when school-related obligations ease, even when bedtime is delayed. Quantifying changes in bedtime and wake-up time separately describes this pattern rather than attributing insufficient sleep solely to late bedtime. In Argentina, school shift and chronotype were associated with perceived sleep quality in adolescents, and the association between later chronotype and poorer quality varied across school shifts [@rodriguezferrante2024quality; @leong2024].
+
+At high latitudes, seasonal changes in photoperiod create an additional environmental context for the regulation of sleep timing. Studies of adolescents residing in the European Arctic have discussed links among environmental light exposure, daily schedules and sleep characteristics [@kolomeichuk2024]. The interaction between solar and social time remains an important research question [@rodriguezferrante2024solar]. Southern high-latitude communities provide a complementary setting for examining these patterns. Punta Arenas, in subantarctic Patagonia, experiences pronounced seasonal variation in daylight; however, living at a high latitude does not, by itself, establish that photoperiod causes differences in sleep [@brockmann2017; @ramirezcontreras2026].
+
+This study aimed to characterize differences in reported sleep duration and timing between school days and weekends and to examine their associations with circadian preference, social jetlag, sleep quality, and daytime dysfunction in adolescents living in Punta Arenas. We additionally examined seasonal sensitivity and bedtime-related habits as secondary correlates. The analysis addressed whether greater evening preference was associated with a larger school-day–weekend difference in sleep duration and higher social jetlag, and whether sleep and circadian preference were associated with perceived daytime functioning.
+
+# Materials and methods
+
+## Study design and participants
+
+This cross-sectional observational study included 129 secondary-school students aged 14–18 years from Punta Arenas, Chile (53°S), located in subantarctic Patagonia. The study was part of a broader exploratory investigation of seasonal sensitivity, circadian preferences, and sleep quality among Chilean adolescents in the Magallanes and Metropolitan regions.
+
+Participants were recruited through non-probability convenience sampling, in collaboration with local educational institutions and through voluntary participation. Eligibility criteria were being between 14 and 18 years of age and having resided in the study region for at least one year. The original pilot study targeted approximately 200 participants, based on its exploratory nature, recruitment feasibility, and the accessibility of the target population.
+
+Data were collected between March and June 2024; 101 participants were assessed in May. After informed consent and assent, participants completed a battery of self-administered online questionnaires, with research team members available to provide instructions and clarify questions during administration. The research team coded all participant records to protect confidentiality. Age was available for 126 participants, whereas sex was not recorded in the analytical dataset.
+
+The present study analyzes the Punta Arenas subsample, examining school-day and weekend sleep patterns, chronotype-related sleep restriction, social jetlag, and their associations with sleep quality and daytime dysfunction.
+
+## Ethical considerations
+
+Before data collection, all participants and their parents or legal guardians were fully informed about the study objectives, procedures, potential risks and benefits, and the voluntary nature of participation. Written informed consent was obtained from the parents or legal guardians of participants under 18 years of age, together with written informed assent from the adolescents themselves. Participants aged 18 years provided their own written informed consent.
+
+All personal information was treated confidentially, and participant records were coded to protect individual identity and privacy. The study protocol was reviewed and approved by the Scientific Ethics Committee of the Universidad de Magallanes (Comité de Ética Científico, CEC-UMAG; approval certificate No. 37/CEC-UMAG/2023). The study was conducted in accordance with the ethical principles of the Declaration of Helsinki and the ethical standards for biological rhythm research involving human participants established by @portaluppi2010.
+
+## Sleep timing and social jetlag
+
+Habitual sleep timing was assessed using the Munich ChronoType Questionnaire (MCTQ) [@roenneberg2003]. Reported sleep-onset and wake-up times for school days and weekends were used to calculate sleep duration and midsleep on school days (MSW) and weekends (MSF). Social jetlag was calculated as the absolute difference between MSF and MSW [@wittmann2006]. Sleep-corrected midsleep on weekends (MSFsc) was computed following the approach of @roenneberg2012; mean weekly sleep duration was weighted according to each participant's reported number of school days. Sleep intervals shorter than 3 h or longer than 15 h were treated as invalid, and derived variables were set to missing. Five weekend intervals were excluded under this rule; overall, 123 participants had paired sleep-duration data.
+
+The questionnaire captured self-reported sleep onset and awakening times rather than bedtime and time spent in bed. We therefore calculated sleep duration as the elapsed time between reported sleep onset and awakening for both school days and weekends, which estimates habitual sleep duration independently of the time spent in bed before falling asleep. Participants reporting less than 8 h of sleep were classified as having insufficient sleep duration according to age-specific recommendations [@paruthi2016].
+
+## Circadian preference
+
+Circadian preference was assessed using the five-item reduced Horne–Östberg Morningness–Eveningness Questionnaire (rMEQ) [@adan1991]. Scores range from 4 to 25, with higher scores indicating greater morningness. We recalculated categories of evening, intermediate, and morning preference from the score using published cutoffs, and corrected three records in which the recorded category and the score were inconsistent. Continuous scores were used in the main association analyses, and chronotype categories were used for descriptive comparisons.
+
+## Sleep quality and daytime dysfunction
+
+The Pittsburgh Sleep Quality Index (PSQI) assesses perceived sleep quality over the preceding month using seven components [@buysse1989]. Global scores range from 0 to 21, with higher values indicating poorer perceived sleep quality. For descriptive purposes, scores \>5 were classified as poor sleep quality; this threshold does not establish a clinical sleep disorder. We examined the daytime dysfunction component (0–3) separately as an ordinal outcome, capturing self-reported difficulty staying awake during activities and maintaining enthusiasm.
+
+## Seasonal sensitivity and bedtime-related factors
+
+Seasonal sensitivity was assessed using a child/adolescent version of the Seasonal Pattern Assessment Questionnaire (SPAQ). The global seasonality score (GSS) comprised 11 items (range 0–44). Scores were prorated when one item was missing (13 participants). We used a GSS \>18 together with at least a moderate perceived seasonal problem as a screening criterion for seasonal affective disorder (SAD); this was not treated as a clinical diagnosis. A general questionnaire recorded whether participants shared a bedroom, performed physical activity before bedtime, used screens until immediately before sleep, took medication reported as potentially affecting sleep, or had a diagnosed sleep disorder. We grouped screen-use responses as use until immediately before sleep versus stopping at least five minutes beforehand or not using screens.
+
+## Statistical analysis
+
+We summarized continuous variables using medians and interquartile ranges (IQRs) and categorical variables using counts and percentages. We checked distributions using the Shapiro–Wilk test [@shapiro1965]. We compared school-day and weekend measures within participants using Wilcoxon signed-rank tests [@wilcoxon1945]; paired rank-biserial correlations and 95% confidence intervals (CIs) quantified effect size [@kerby2014]. Proportions reporting \<8 h were presented with Wilson 95% CIs [@wilson1927]. The within-person difference in duration was decomposed arithmetically into the weekend delay in wake-up time minus the weekend delay in bedtime. Spearman correlations assessed associations between morningness and duration on school days and weekends, the paired difference in duration, and social jetlag.
+
+Multiple linear regressions were fitted for school-day sleep duration, social jetlag and global PSQI. Predictors were rMEQ score, age, screen use until immediately before sleep, medication potentially affecting sleep, bedroom sharing, and physical activity before bedtime. The PSQI model additionally included school-day sleep duration and social jetlag. We evaluated model assumptions and used HC3 heteroscedasticity-consistent standard errors when indicated. Daytime dysfunction was examined using proportional-odds ordinal logistic regression [@venables2002], including duration on school days, social jetlag, morningness, age, screen use and medication. Model estimates are reported as unstandardized coefficients (b) or odds ratios (ORs), with 95% CIs.
+
+Complementary analyses included a Spearman correlation matrix and Mann–Whitney tests comparing sleep variables by bedtime-related characteristics. Holm adjustment [@holm1979] was applied separately to four paired comparisons, four focal correlations with morningness, 36 pairwise correlations in the full matrix and eight outcomes per behavioral characteristic. Regression coefficients were not multiplicity-adjusted and should be interpreted as exploratory. Models used complete cases; pairwise correlations used available complete pairs. Sensitivity analyses restricted paired duration comparisons to participants reporting five school days, repeated selected correlations using Pearson coefficients, and compared PSQI scores by medication status after removing the PSQI medication component. Analyses were performed in R (version 4.6.1) [@rcore2026], using the writR (version 2.1.0) [@castilloaguilar2026writr] and MASS [@venables2002] packages.
+
+# Results
+
+## Participant characteristics
+
+Median age was 16 years (IQR 2). Among the 129 participants, 39 (30%) were classified as evening, 73 (57%) as intermediate and 17 (13%) as morning types. Median global PSQI was 8.0 (IQR 5.0), with 100 participants (77.5%) scoring \>5. The daytime dysfunction component was ≥2 in 81 (63%). Median social jetlag was 2.9 h (IQR 2.2). Fifty-six percent perceived seasonal changes as problematic, and 32 (25%) met the SAD screening criterion. Table 1 summarizes participant characteristics.
+
+## School-day sleep restriction and weekend sleep extension
+
+Among the 123 participants with paired data, the median reported duration was 6.5 h (IQR 1.5) on school days and 9.5 h (IQR 2.0) on weekends; the median within-person increase was 2.5 h (r = 0.92, 95% CI 0.88–0.94, Holm-adjusted p \< 0.001). Sleep duration increased in 105 participants (85.4%), decreased in 10 (8.1%) and remained unchanged in eight (6.5%). On school days, 97 of 129 (75%, 95% CI 67–82%) reported \<8 h and 67 (52%, 95% CI 43–60%) reported \<7 h. On weekends, 18 of 123 (15%, 95% CI 9–22%) reported \<8 h (Figure 1).
+
+## Bedtime and wake-up time
+
+Bedtime, wake-up time and midsleep were all later on weekends (all Holm-adjusted p \< 0.001; Table 2). Median bedtime shifted from 23:30 to 01:00 and median wake-up time from 06:30 to 10:30. The median paired delay in bedtime was 1.5 h, compared with 4.5 h for wake-up time. On average, the 4.1-h wake-up delay exceeded the 1.6-h bedtime delay by 2.5 h, which arithmetically accounts for the mean weekend extension of reported duration. Of the 123 participants, 112 (91.1%) woke later on weekends and 11 woke at the same time; none woke earlier. Wake-up time on school days showed less dispersion (IQR 0.5 h) than on weekends (IQR 2.5 h).
+
+## Circadian preference, sleep duration and social jetlag
+
+Greater morningness was associated with longer school-day duration (ρ = 0.27, 95% CI 0.10–0.43, Holm-adjusted p = 0.007), whereas the association with weekend duration was not statistically significant (ρ = −0.09, 95% CI −0.26 to 0.09, adjusted p = 0.325). Greater morningness was associated with a smaller weekend increase in duration (ρ = −0.22, 95% CI −0.39 to −0.05, adjusted p = 0.025) and less social jetlag (ρ = −0.27, 95% CI −0.43 to −0.09, adjusted p = 0.008). Morningness was also associated with earlier MSW (ρ = −0.41, 95% CI −0.55 to −0.24) and MSFsc (ρ = −0.39, 95% CI −0.53 to −0.22; both adjusted p \< 0.001 in the full correlation matrix). In the paired sample, median durations on school days and weekends were 6.5 and 10.0 h among evening types, 7.0 and 9.2 h among intermediate types, and 8.2 and 9.8 h among morning types (Figure 2). Median social jetlag was 3.6 h in evening types and 1.8 h in morning types.
+
+After adjustment for age and bedtime-related characteristics, each one-point increase in morningness was associated with 0.09 h longer school-day sleep (95% CI 0.02–0.16; p = 0.017) and 0.11 h less social jetlag (95% CI −0.19 to −0.04; p = 0.004). Adjusted R² was 0.08 for both models (Table 3).
+
+## Sleep quality and daytime dysfunction
+
+In the adjusted model, longer school-day duration was associated with lower global PSQI scores (b = −0.52 points/h, 95% CI −0.94 to −0.11; p = 0.014). Medication potentially affecting sleep was associated with higher PSQI scores (b = 2.79, 95% CI 1.05–4.53; p = 0.002). Morningness and social jetlag were not independently associated with global PSQI (Table 3; adjusted R² = 0.15).
+
+In the ordinal regression of daytime dysfunction (n = 120), greater morningness was associated with lower odds of being in a higher dysfunction category (OR = 0.89 per point, 95% CI 0.81–0.99; p = 0.025). Medication use was associated with greater odds (OR = 3.79, 95% CI 1.41–10.24; p = 0.008). School-day duration showed an inverse association that did not reach the conventional significance threshold (OR = 0.80, 95% CI 0.63–1.00; p = 0.051). Social jetlag was not associated with daytime dysfunction (OR = 1.10, 95% CI 0.87–1.40; p = 0.426; Table 4).
+
+## Secondary and sensitivity analyses
+
+Screen use immediately before sleep was associated with lower morningness (median 13 vs 15; rank-biserial r = −0.36, adjusted p = 0.003), but was not independently associated with school-day duration (b = −0.46 h, 95% CI −1.02 to 0.10; p = 0.108). GSS showed no statistically significant association with sleep measures after matrix-wide adjustment, including global PSQI (ρ = 0.25, 95% CI 0.07–0.40, adjusted p = 0.131). The median paired increase in duration remained 2.5 h when the comparison was restricted to the 112 participants who reported five school days. Selected Pearson correlations were similar to the Spearman estimates. The unadjusted medication–PSQI group difference persisted after excluding the medication component (r = 0.38, 95% CI 0.13–0.59; p = 0.005).
+
+# Discussion
+
+This study identifies a marked difference in habitual sleep duration and timing between school days and weekends in adolescents residing in subantarctic Patagonia. Three findings are particularly informative. First, three-quarters of adolescents reported less than 8 h of sleep on school days. Second, weekend sleep extension was characterized primarily by later awakening rather than by an earlier bedtime. Third, lower morningness was associated with shorter school-day sleep, greater weekend extension, and greater social jetlag. Morningness was also associated with perceived daytime dysfunction, but not independently with global sleep quality. Together, these findings support differential vulnerability to the temporal demands of school days.
+
+## Timing constraints and weekend sleep extension
+
+The limited dispersion of school-day wake-up time, together with the absence of earlier weekend waking in the paired sample, is noteworthy. The increase in reported duration was arithmetically attributable to the difference between the shifts in waking and bedtime, rather than to a change in bedtime alone. This pattern is compatible with restricted sleep opportunity during school days and subsequent extension on weekends. It does not demonstrate that school start times caused the restriction or that weekend sleep fully compensated for cumulative sleep debt [@lo2016]. Sleep opportunities, transportation routines, family schedules and other obligations were not directly measured.
+
+These observations are consistent with research linking school schedules to adolescent sleep [@rodriguezferrante2024quality; @rodriguezferrante2024solar]. Our contribution is to describe the within-person timing contrast, including the separate shifts in bedtime and awakening, in a southern high-latitude population. The present design does not include information on alternative school schedules and therefore cannot estimate the magnitude of a school-start-time intervention.
+
+## Circadian preference as a marker of vulnerability
+
+The association of greater morningness with longer school-day sleep and lower social jetlag persisted after adjustment for available covariates. Moreover, its correlation with the paired difference in duration supports the interpretation that evening-oriented adolescents experience a larger school-day–weekend contrast. The absence of a significant association with weekend duration should not be interpreted as evidence of equivalent sleep requirements across chronotypes. A formal adjusted model of the paired change, or of a chronotype-by-day-type interaction, would further test whether circadian preference is associated with differential restriction [@zerbini2017].
+
+Our results are consistent with the biological–social time framework introduced by @roenneberg2003 and @wittmann2006. We measured circadian preference with a questionnaire rather than an endogenous phase marker; therefore, the findings characterize reported preferences and sleep timing, not directly measured circadian phase or physiological misalignment. Social jetlag is likewise a behavioral timing metric and should not be conflated with objectively established circadian disruption.
+
+## Sleep quality and daytime functioning
+
+Shorter school-day duration was associated with worse global PSQI, while the daytime dysfunction component was associated with morningness after accounting for duration and social jetlag. These findings suggest that the correlates of perceived sleep quality and of daytime functioning may not be identical. However, the PSQI global score incorporates a sleep duration component, which may inflate associations with duration, and the daytime component captures self-perceived symptoms rather than objective cognition or academic performance. The associations do not establish a causal pathway from morningness or school-day sleep restriction to functional impairment.
+
+Neither social jetlag nor morningness was independently associated with global PSQI, and social jetlag was not associated with daytime dysfunction. These results caution against treating all sleep-related variables as interchangeable indicators of a single underlying phenotype. The medication associations may also reflect confounding by indication, underlying health conditions, medication effects or measurement overlap. Although the between-group association persisted when the medication component was removed, adjusted models without the overlapping duration and medication components would help assess robustness [@buysse1989; @raniti2018].
+
+## Seasonal sensitivity and relevance to high-latitude health
+
+The high-latitude setting provides a distinctive environmental context but does not establish a latitude-specific effect. Although more than half of participants perceived seasonal changes as problematic, GSS was not significantly associated with reported sleep variables after adjustment for multiple comparisons. Because data collection was concentrated in May, the design offers limited coverage of seasonal variation. Furthermore, the SPAQ measures self-reported seasonal sensitivity rather than measured light exposure. These findings should therefore not be interpreted as evidence against a seasonal influence on sleep. Studies comparing seasons within individuals and using objective measures of light exposure and circadian phase would be especially informative [@lo2016; @moraes2023].
+
+## Strengths and limitations
+
+Strengths include the within-participant comparison, the separation of bedtime and wake-up timing, convergent measures of sleep behavior and circadian preference, the reporting of effect sizes and uncertainty, and the multivariable analyses. The high southern latitude of the study setting adds geographic diversity to the evidence base.
+
+Several limitations require consideration. The cross-sectional design precludes causal inference, and sleep variables and outcomes were self-reported. The interpretation of estimated sleep duration depends on whether participants reported actual sleep onset or bedtime. The absence of sex information prevents control for sex-related differences in circadian preference and sleep need [@tonetti2008]. Pubertal stage, socioeconomic characteristics, mental health, school start times, alarm use, objective light exposure and sleep disorders were not fully characterized in the available dataset. The limited sample size, especially among morning types and medication users, constrains precision and generalizability. Recruitment and school-level clustering need to be documented. The models explained modest proportions of variance, and coefficients were not adjusted for multiple comparisons. The focal analyses were part of a secondary examination of an existing dataset and should be interpreted as exploratory unless prespecification can be established. Finally, the single setting and temporally concentrated sampling limit inference about differences between latitudes or seasons.
+
+# Conclusions
+
+Among adolescents in Punta Arenas, reported sleep was substantially shorter on school days than on weekends, a difference that largely reflected later wake-up times on weekends. Evening preference was associated with shorter school-day sleep, greater weekend extension and greater social jetlag. Morningness was also associated with less perceived daytime dysfunction. These observations support further investigation of the alignment between adolescent circadian preferences and social schedules in high-latitude environments, including longitudinal assessments and objective measures of sleep and light exposure.
+
+# Acknowledgments
+
+The authors sincerely thank all students who voluntarily participated in this study, as well as the educational institutions in Punta Arenas, Chile, for their valuable collaboration and support in recruiting participants and collecting data. Their commitment and willingness to contribute were essential to the successful completion of this research.
+
+# Disclosure statement
+
+The authors declare no conflicts of interest related to the research, authorship, or publication of this article.
+
+# Funding
+
+This research was funded by the authors' own resources and received no external financial support.
+
+# Author contributions
+
+All authors contributed equally to the research and preparation of this manuscript. All authors critically reviewed and approved the final version and agreed to be accountable for the integrity and accuracy of the published work.
+
+# Data availability statement
+
+The data supporting the findings of this study are available from the corresponding author upon reasonable request, subject to applicable ethical and confidentiality requirements.
+
+# Use of generative AI
+
+During the preparation of this manuscript, the authors used ChatGPT (OpenAI) to assist with English language editing, improve grammatical accuracy, and enhance the clarity and readability of the text. The authors critically reviewed, edited, and approved all AI-assisted content and take full responsibility for the scientific integrity, accuracy, and final content of the manuscript.
+
+# References
+
+<div id="refs"></div>
+
+{{< pagebreak >}}
+
+[**Table 1**]{#tab-1}. Participant characteristics and self-reported sleep measures.
+
+| Characteristic                                | n available | Value          |
+|:----------------------------------------------|:-----------:|:--------------:|
+| Age (years)                                   | 126         | 16.0 (2.0)     |
+| Global PSQI                                   | 129         | 8.0 (5.0)      |
+| PSQI \>5                                      | 129         | 100 (77.5%)    |
+| Daytime dysfunction component ≥2              | 129         | 81 (63%)       |
+| rMEQ score                                    | 129         | 14.0 (5.0)     |
+| Evening preference                            | 129         | 39 (30%)       |
+| Intermediate preference                       | 129         | 73 (57%)       |
+| Morning preference                            | 129         | 17 (13%)       |
+| MSFsc (clock time)                            | 123         | 05:00 (2.3 h)  |
+| Social jetlag (h)                             | 123         | 2.9 (2.2)      |
+| Global seasonality score                      | 129         | 15.0 (13.0)    |
+| Seasonal change a perceived problem           | 129         | 72 (56%)       |
+| SAD screening criterion met                   | 129         | 32 (25%)       |
+| Screen use until immediately before sleep     | 127         | 67 (53%)       |
+| Medication potentially affecting sleep        | 129         | 21 (16%)       |
+| Shared bedroom                                | 128         | 38 (30%)       |
+| Physical activity before bedtime              | 128         | 36 (28%)       |
+| Diagnosed sleep disorder                      | 128         | 8 (6%)         |
+
+Values are median (IQR) or n (%); percentages use available observations. PSQI, Pittsburgh Sleep Quality Index; rMEQ, reduced Morningness–Eveningness Questionnaire; MSFsc, sleep-corrected weekend midsleep; SAD, seasonal affective disorder screening.
+
+{{< pagebreak >}}
+
+[**Table 2**]{#tab-2}. Paired comparisons between school days and weekends (n = 123).
+
+| Measure      | School days    | Weekends       | Median paired change | r (95% CI)        | Adjusted p |
+|:------------|:--------------:|:--------------:|:-----------:|:------------------:|:-----------:|
+| Duration (h) | 6.5 (1.5)      | 9.5 (2.0)      | 2.5 h                | 0.92 (0.88–0.94)  | \<0.001    |
+| Bedtime      | 23:30 (1.2 h)  | 01:00 (2.5 h)  | 1.5 h                | 0.88 (0.83–0.92)  | \<0.001    |
+| Wake-up time | 06:30 (0.5 h)  | 10:30 (2.5 h)  | 4.5 h                | 1.00 (NE)         | \<0.001    |
+| Midsleep     | 03:00 (0.8 h)  | 06:00 (2.2 h)  | 2.9 h                | 0.99 (0.99–1.00)  | \<0.001    |
+
+Values in day-type columns are median (IQR). r, paired rank-biserial correlation; NE, not estimable; p values are Holm-adjusted. Median paired changes need not equal the differences between marginal medians.
+
+{{< pagebreak >}}
+
+[**Table 3**]{#tab-3}. Multiple linear regressions of reported school-day sleep duration, social jetlag and global PSQI score.
+
+| Predictor                                   | School-day duration (h) | Social jetlag (h)    | PSQI score           |
+|:--------------------------|:------------------------:|:------------------------:|:------------------------:|
+| School-day duration (h)                     | —                       | —                    | −0.52 (−0.94, −0.11) |
+| Social jetlag (h)                           | —                       | —                    | −0.19 (−0.61, 0.23)  |
+| Morningness (point)                         | 0.09 (0.02, 0.16)       | −0.11 (−0.19, −0.04) | −0.08 (−0.25, 0.09)  |
+| Age (year)                                  | −0.26 (−0.52, 0.00)     | −0.15 (−0.42, 0.12)  | 0.10 (−0.51, 0.71)   |
+| Screen use until immediately before sleep   | −0.46 (−1.02, 0.10)     | 0.02 (−0.55, 0.59)   | 0.60 (−0.67, 1.87)   |
+| Medication potentially affecting sleep      | −0.22 (−0.95, 0.52)     | 0.76 (−0.01, 1.54)   | 2.79 (1.05, 4.53)    |
+| Shared bedroom                              | −0.11 (−0.71, 0.49)     | 0.08 (−0.52, 0.68)   | −0.46 (−1.79, 0.87)  |
+| Activity before bedtime                     | −0.26 (−0.86, 0.35)     | −0.27 (−0.88, 0.34)  | 0.46 (−0.90, 1.82)   |
+| n; adjusted R²                              | 122; 0.08               | 118; 0.08            | 118; 0.15            |
+
+Values are unstandardized b (95% CI). Binary predictors contrast presence versus absence. Coefficients are not multiplicity-adjusted. PSQI, Pittsburgh Sleep Quality Index.
+
+{{< pagebreak >}}
+
+[**Table 4**]{#tab-4}. Proportional-odds model of daytime dysfunction (n = 120).
+
+| Predictor                                   | OR (95% CI)          | p     |
+|:--------------------------------------------|:--------------------:|:-----:|
+| School-day duration (h)                     | 0.80 (0.63–1.00)     | 0.051 |
+| Social jetlag (h)                           | 1.10 (0.87–1.40)     | 0.426 |
+| Morningness (point)                         | 0.89 (0.81–0.99)     | 0.025 |
+| Age (year)                                  | 0.98 (0.70–1.37)     | 0.915 |
+| Screen use until immediately before sleep   | 0.63 (0.31–1.28)     | 0.198 |
+| Medication potentially affecting sleep      | 3.79 (1.41–10.24)    | 0.008 |
+
+Outcome: PSQI daytime dysfunction component (0–3). OR \>1 indicates higher odds of a higher category. p values are unadjusted.
+
+{{< pagebreak >}}
+
+# Figures
+
+![](../figures/fig1-paired-duration.png){width=5.5in}
+
+[**Figure 1**]{#fig-1}. Reported sleep duration on school days and weekends (n = 123). Each grey line connects one adolescent's school-day and weekend values; coloured points are individual observations and white diamonds mark the medians (6.5 h on school days and 9.5 h on weekends). The shaded band marks the 8–10 h recommended for adolescents aged 13–18 years [@paruthi2016]; points below it correspond to reported sleep shorter than 8 h.
+
+{{< pagebreak >}}
+
+![](../figures/fig2-sleep-window.png){width=6.5in}
+
+[**Figure 2**]{#fig-2}. Median sleep window on school days and weekends according to circadian preference in the paired sample (evening, n = 38; intermediate, n = 69; morning, n = 16). Each bar runs from the median sleep-onset time to the median wake-up time, and the label shows the median reported sleep duration (h). Because the bar ends and the label are separate medians, the length of a bar need not equal the labelled duration.
